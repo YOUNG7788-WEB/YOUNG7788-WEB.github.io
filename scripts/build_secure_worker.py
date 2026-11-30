@@ -35,7 +35,13 @@ def build(output_root=ROOT):
   if not parser.policy:raise ValueError('Missing prevalidated CSP: '+str(p))
   resources.update(parser.urls);add(p,parser.policy)
  for name in ['app.js','article.js','search-index.json','favicon.svg','feed.xml']:add(ROOT/name)
- for name in sorted(resources):add(ROOT/name.lstrip('/'))
+ # These large photographs are already available at the public origin.
+ # Serve them through the existing fixed-origin artwork allowlist.
+ original_photos = {
+  '/assets/articles/20261122/aws-sydney-night.webp',
+  '/assets/articles/20261122/aws-sydney-night-en.webp',
+ }
+ for name in sorted(resources - original_photos):add(ROOT/name.lstrip('/'))
  original=[]
  for p in sorted((ROOT/'assets').rglob('*')):
   if not p.is_file():continue

@@ -113,7 +113,7 @@ def head(title, description, path, alternate, lang, image=''):
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<meta name="theme-color" content="#f6f4ed">'
+        '<meta name="theme-color" content="#f5f3eb">'
         f'<meta name="description" content="{escape(description)}"><title>{escape(title)}</title>'
         f'<link rel="canonical" href="{root+path}">'
         f'<link rel="alternate" hreflang="{lang}" href="{root+path}">'
@@ -148,12 +148,10 @@ def render_article(item, language):
         if not (source / cover_path).is_file():
             raise ValueError('Missing English cover: ' + cover_path)
         art_url = '/' + cover_path
-        preview = ''
         width, height = 768, 512
     else:
         cover_path = item['image']
         art_url = art['thumb']
-        preview = f' style="--preview:url({art["tiny"]})"'
         width, height = 1200, 800
     category = next(c[language] for c in cats if c['id'] == item['category'])
     minutes = max(1, (len(text.split()) + 219) // 220 if english else (len(text) + 449) // 450)
@@ -161,22 +159,24 @@ def render_article(item, language):
     switch = '<a href="/' + alternate + '" lang="' + label('en', 'zh-CN') + '">' + label('English', '中文') + '</a>'
     html = head(title + ' · ' + brand, summary, path, alternate, lang, art_url) + f"""
 <body class="article-page"><a class="skip" href="#body">{label('跳到正文', 'Skip to article')}</a>
-<div class="shell"><header class="topbar article-header"><a class="brand" href="{home}"><b>✳</b> {brand}</a>
+<div class="shell"><header class="topbar article-header"><a class="brand" href="{home}"><b aria-hidden="true">y</b> {brand}</a>
 <nav class="main-nav" aria-label="{label('主导航', 'Main navigation')}">
 <a href="{home}#writing">{label('所有手记', 'All notes')}</a><a href="/{prefix}lite.html">{label('省流阅读', 'Text-only')}</a>{switch}
 </nav></header></div>
-<main id="main"><section class="article-cover"{preview}>
-<img class="article-art" src="/{escape(cover_path)}" width="{width}" height="{height}" alt="" decoding="async" fetchpriority="low">
-<div class="shell"><div class="article-cover-inner">
+<main id="main"><header class="shell article-cover">
+<div class="article-cover-inner">
 <a class="back" href="{home}#writing">{label('← 回到手记', '← Back to notes')}</a>
 <p class="article-category">{escape(category)}</p><h1>{escape(title)}</h1>
-<p class="article-meta">{escape(item.get('date', ''))} · {duration}</p>
-<p class="article-deck">{escape(summary)}</p></div></div></section>
+<p class="article-deck">{escape(summary)}</p>
+<p class="article-meta"><time datetime="{escape(item.get('date', ''))}">{escape(item.get('date', ''))}</time> · {duration}</p>
+</div>
+<figure class="article-figure"><img class="article-art" src="/{escape(cover_path)}" width="{width}" height="{height}" alt="" decoding="async" fetchpriority="high"></figure>
+</header>
 <div class="shell reading-layout"><details class="toc" open><summary>{label('这篇写了什么', 'On this page')} ＋</summary>
 <nav aria-label="{label('文章目录', 'Table of contents')}">{toc_links}</nav></details>
 <article class="story" id="body">{body}</article></div>
 <div class="shell article-end"><a href="{home}#writing">{label('继续读手记 →', 'Read more notes →')}</a></div></main>
-<div class="shell"><footer><span>✳ {brand}</span><a href="mailto:{email}">{email}</a>
+<div class="shell"><footer><span>{brand}</span><a href="mailto:{email}">{email}</a>
 <a href="#main">{label('返回顶部 ↑', 'Back to top ↑')}</a></footer></div><div class="progress" aria-hidden="true"></div>
 <button class="back-top" type="button" aria-label="{label('回到顶部', 'Back to top')}" hidden>↑</button>
 <script>{js}</script></body></html>"""
@@ -192,36 +192,48 @@ for item in items:
     article_sizes[item['id']] = (out / 'posts' / f"{item['id']}.html").stat().st_size
 
 ids=[i['id'] for i in items]
-legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · Young 的手记</title><style>body{background:#f6f4ed;color:#29352e;font:16px/1.8 system-ui;max-width:700px;margin:10vh auto;padding:24px}a{color:#3f6c52}</style></head><body><p>正在打开文章…</p><p><a href="/index.html#writing">返回文章目录</a></p><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids)+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
+legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · Young 的手记</title><style>body{background:#f5f3eb;color:#192622;font:16px/1.7 system-ui;margin:0;padding:24px}main{max-width:540px;margin:13vh auto;background:#172625;color:#f7f7e9;border-radius:12px;padding:clamp(24px,6vw,60px)}a{color:#dce99c}</style></head><body><main><h1>正在打开手记</h1><p><a href="/index.html#writing">← 返回文章目录</a></p></main><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids)+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
 write('article.html',legacy)
-lite_sections=[]
-for c in cats:
-    links=[]
-    for i in items:
-        if i['category']!=c['id']:continue
-        links.append('<article><h3><a href="/posts/'+i['id']+'.html#body">'+escape(i['title']['zh'])+'</a></h3><p>'+escape(i['summary']['zh'])+'</p><small>'+escape(i.get('date',''))+'</small></article>')
-    lite_sections.append('<section id="'+c['id']+'"><h2>'+escape(c['zh'])+'</h2>'+''.join(links)+'</section>')
-lite_css=':root{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#29352e;background:#f6f4ed}*{box-sizing:border-box}body{width:min(850px,calc(100% - 38px));margin:35px auto;font-size:16px;line-height:1.8}a{color:#3f6c52;text-underline-offset:4px}header{border-bottom:1px solid #dcded2;padding-bottom:22px}header>a{font-size:13px}h1{font-size:30px;line-height:1.3}header p{color:#6c756c;font-size:14px}nav{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13px;margin:22px 0}section{padding-top:24px}h2{color:#3f6c52;font-size:23px;border-bottom:1px solid #dcded2;padding-bottom:12px}article{margin:28px 0}h3{font-size:18px;line-height:1.5;margin-bottom:8px}article p{font-size:14px;color:#6c756c;margin:0 0 7px}small{font-size:11px;color:#6c756c}footer{margin:50px 0;padding-top:20px;border-top:1px solid #dcded2;font-size:13px}'
-lite='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4ed"><title>省流阅读 · Young 的手记</title><meta name="description" content="Young 手记的纯文字文章目录。"><link rel="canonical" href="'+root+'lite.html"><style>'+lite_css+'</style></head><body><header><a href="/index.html">✳ Young 的手记 · 手记首页 ↗</a><h1>省流阅读</h1><p>'+escape(data['site']['lead']['zh'])+'</p><p>这里直接列出全部文章。点开标题就能读正文。</p></header><nav aria-label="栏目">'+''.join('<a href="#'+c['id']+'">'+escape(c['zh'])+'</a>' for c in cats)+'</nav><main>'+''.join(lite_sections)+'</main><footer><a href="mailto:'+email+'">'+email+'</a> · <a href="/index.html">手记首页 ↗</a></footer></body></html>'
-write('lite.html',lite.replace('</header>', '<p><a href="/en/lite.html" lang="en">English</a></p></header>', 1))
-english_sections = []
-for c in cats:
-    links = ''.join(
-        f'<article><h3><a href="/en/posts/{i["id"]}.html#body">{escape(i["title"]["en"])}</a></h3>'
-        f'<p>{escape(i["summary"]["en"])}</p><small>{escape(i["date"])}</small></article>'
-        for i in items if i['category'] == c['id']
-    )
-    english_sections.append(f'<section id="{c["id"]}"><h2>{escape(c["en"])}</h2>{links}</section>')
-english_nav = ''.join(f'<a href="#{c["id"]}">{escape(c["en"])}</a>' for c in cats)
-write('en/lite.html', f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Text-only index · Young’s Notebook</title>
-<link rel="canonical" href="{root}en/lite.html"><style>{lite_css}</style></head>
-<body><header><a href="/index.html?lang=en">✳ Young’s Notebook</a><h1>Text-only index</h1>
-<p><a href="/lite.html" lang="zh-CN">中文</a></p></header>
-<nav aria-label="Topics">{english_nav}</nav><main>{''.join(english_sections)}</main>
-<footer><a href="mailto:{email}">{email}</a> · <a href="/index.html?lang=en">Notebook home ↗</a></footer></body></html>""")
+lite_css = (Path(__file__).with_name('lite.css')).read_text()
+for lang, prefix in [('zh', ''), ('en', 'en/')]:
+    english = lang == 'en'
+    locale = 'en' if english else 'zh-CN'
+    home = '/index.html?lang=' + lang
+    path = prefix + 'lite.html'
+    alternate = '/lite.html' if english else '/en/lite.html'
+    other_lang = 'zh-CN' if english else 'en'
+    switch_label = '中文' if english else 'English'
+    title = 'Text-only index' if english else '省流目录'
+    brand = "Young’s Notebook" if english else 'Young 的手记'
+    back = '← Notebook home' if english else '← 手记首页'
+    topic_label = 'Topics' if english else '栏目'
+    links = ''.join(f'<a href="#{c["id"]}">{escape(c[lang])}</a>' for c in cats)
+    sections = []
+    for category in cats:
+        notes = []
+        for item in items:
+            if item['category'] != category['id']:
+                continue
+            date = escape(item['date'])
+            url = f'/{prefix}posts/{item["id"]}.html#body'
+            notes.append(f"""<article><time datetime="{date}">{date}</time><div>
+<h3><a href="{url}">{escape(item['title'][lang])}</a></h3>
+<p>{escape(item['summary'][lang])}</p></div></article>""")
+        sections.append(f'<section id="{category["id"]}"><h2>{escape(category[lang])}</h2>{"".join(notes)}</section>')
+    lite = f"""<!doctype html><html lang="{locale}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · {brand}</title>
+<meta name="theme-color" content="#f5f3eb"><link rel="canonical" href="{root}{path}">
+<link rel="alternate" hreflang="{other_lang}" href="{root.rstrip('/')}{alternate}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>{lite_css}</style></head>
+<body><header><nav aria-label="{brand}"><a href="{home}">{back}</a><a href="{alternate}" lang="{other_lang}">{switch_label}</a></nav>
+<h1>{title}</h1></header><div class="layout"><aside><nav aria-label="{topic_label}">{links}</nav></aside>
+<main>{"".join(sections)}</main></div><footer><a href="{home}">{brand}</a><a href="mailto:{email}">{email}</a></footer></body></html>"""
+    write(path, lite)
+    if not english:
+        lite_bytes = len(lite.encode())
+
 write('search-index.json',json.dumps([{'id':i['id'],'text':i['title']['zh']+' '+i['summary']['zh']+' '+i['body']['zh'],'text_en':i['title']['en']+' '+i['summary']['en']+' '+i['body']['en']} for i in items],ensure_ascii=False,separators=(',',':')))
-budget={'design':'Young field notebook','content_latest_date':max(i.get('date','') for i in items),'articles':len(items),'unique_covers':len(covers),'lite_index_html_bytes':len(lite.encode()),'homepage_blocking_external_files':0,'previous_required_files_uncompressed_bytes':args.baseline,'article_html_bytes':article_sizes,'thumbnail_bytes':{key:value['bytes'] for key,value in covers.items()},'notes':'Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.'}
+budget={'design':'Young · Curiosity in circuit','content_latest_date':max(i.get('date','') for i in items),'articles':len(items),'unique_covers':len(covers),'lite_index_html_bytes':lite_bytes,'homepage_blocking_external_files':0,'previous_required_files_uncompressed_bytes':args.baseline,'article_html_bytes':article_sizes,'thumbnail_bytes':{key:value['bytes'] for key,value in covers.items()},'notes':'Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.'}
 write('performance-budget.json',json.dumps(budget,ensure_ascii=False,indent=2)+'\n')
 for path in files:
     if path.endswith(('.html','.json')):

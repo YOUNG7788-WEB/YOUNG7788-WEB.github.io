@@ -7,9 +7,9 @@
 
 ## 设计与内容
 
-本版根据司徒K《什么是好的个人网站，30个优质网站精选》重新组织：个人介绍、项目过程、可检索的手记、可操作的小实验、近期关注和联系方式。视觉采用纸张色、墨绿、陶土色和自绘工作台插画。文章页提供同类阅读入口；RSS 位于 `/feed.xml`。
+新版以夜间书桌为首页主图。全站使用深绿、纸白和浅黄绿，文章首屏分列标题和封面，目录单独列在阅读区一侧。首页入场、滚动和列表切换有短过渡，支持系统的减少动态效果设置。全部 19 篇手记提供中英文全文和语言对应的封面。
 
-文章与分类源在 `content.json`，仅放已公开内容。首页源为 `scripts/editorial_home.py`、`scripts/editorial.css`、`scripts/editorial.js`；正文样式与交互为 `scripts/site.css`、`scripts/site.js`。
+文章与分类源在 `content.json`，仅放已公开内容。首页源为 `scripts/editorial_home.py`、`scripts/editorial.css`、`scripts/editorial.js`，界面动效为 `scripts/interface_motion.js`；正文样式与交互为 `scripts/site.css`、`scripts/site.js`。
 
 ## 构建与验证
 

@@ -1,3 +1,9 @@
+# 设计参考
+
+当前版本研究了 [Bruno Simon 的个人作品集](https://bruno-simon.com/)、[Bartosz Ciechanowski 的机械表图解](https://ciechanow.ski/mechanical-watch/) 和 [Maggie Appleton 的数字花园](https://maggieappleton.com/)。可直接访问的文章结构与有节奏的界面反馈分别转化到首页导航、卡片和阅读页。站点动效使用 CSS 与少量原生 JavaScript。
+
+以下记录上一版的设计依据。
+
 # 从个人展板到可继续阅读的手记
 
 参考文章：司徒K《什么是好的个人网站，30个优质网站精选》。原帖：https://x.com/situking/status/2117833294473728365 ；公开正文收录：https://haowenji.com/articles/x-2117829814065430528 。
