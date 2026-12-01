@@ -16,5 +16,5 @@ private/
 secrets/
 site-build/
 
-# Rebuilt from tracked public source and assets.
+# Local output from retired builds.
 worker/index.js

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-ZK/lMq8sarQLgY9NqMx7LJJoCwyvaFr4oBrc9YSoM3s=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2eee4"><meta name="description" content="这儿有我做过的东西、算错的题、修过的电脑，以及一些跑步、电影和 F1 的碎碎念。"><title>Young 的手记 · 在工程与好奇心之间</title><link rel="canonical" href="https://young7788-web.github.io/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Young 的数字花园" href="https://young7788-web.github.io/feed.xml"><style>:root {
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-jhjmx/xpy7mg9Donrji00TxryLGhXBlxW25tZxZY20E=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2eee4"><meta name="description" content="这儿有我做过的东西、算错的题、修过的电脑，以及一些跑步、电影和 F1 的碎碎念。"><title>Young 的手记 · 在工程与好奇心之间</title><link rel="canonical" href="https://young7788-web.github.io/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Young 的数字花园" href="https://young7788-web.github.io/feed.xml"><style>:root {
   color-scheme: light;
   --paper:#f5f3eb; --surface:#fffdf7; --ink:#192622; --muted:#51615a;
   --line:#ced4c9; --soft:#e8ebe0; --signal:#dce99c; --signal-ink:#202920;
@@ -49,16 +49,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .bench-portrait{position:relative;margin:0;min-width:0;overflow:hidden;background:#1e292c}
 .bench-portrait img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .7s cubic-bezier(.2,.75,.25,1)}
 .bench-portrait figcaption{position:absolute;bottom:0;left:0;right:0;padding:30px 24px 19px;color:#fff;background:linear-gradient(transparent,#091414e8);font:12px/1.5 var(--mono)}
-.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;margin-top:16px;overflow:hidden}
-.route{display:flex;align-items:center;gap:14px;padding:17px 20px;background:var(--surface);transition:background-color .18s}
-.route:hover{background:var(--soft)}
-.route-icon{color:var(--focus);font-size:20px}
-.route strong,.route small{display:block}
-.route small{font-size:12px;color:var(--muted)}
-.route .arrow,.project-note .arrow,.row-arrow{margin-left:auto;transition:transform .2s}
-.route:hover .arrow,.project-note:hover .arrow,.article-row:hover .row-arrow{transform:translate(3px,-3px)}
+.project-note .arrow,.row-arrow{margin-left:auto;transition:transform .2s}
+.project-note:hover .arrow,.article-row:hover .row-arrow{transform:translate(3px,-3px)}
 .section{margin-top:80px}
-.section-head,.list-meta{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px}
 .section-head{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:20px}
 .section h2,.contact h2{font-size:clamp(25px,3.35vw,43px);line-height:1.2;letter-spacing:-.055em;margin:0}
 .more{white-space:nowrap;color:var(--focus)}
@@ -78,11 +72,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .project-note img{width:80px;height:76px;object-fit:cover;border-radius:5px}
 .project-note h3{font-size:16px}
 .project-note .small-label{font-size:10px}
-.writing-area{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:26px}
 .searchbox{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
 .searchbox:focus-within{border-color:var(--focus)}
 .searchbox input{background:transparent;border:0;min-width:0;width:100%}
-.list-meta{font-size:12px;color:var(--muted);margin:15px 0 10px;align-items:center}
 .view-switch{display:flex;flex-shrink:0}
 .view-switch button,.load-more{border:1px solid var(--line);background:var(--surface);padding:5px 10px}
 .view-switch button[aria-pressed=true],.garden-map button[aria-pressed=true]{background:var(--signal);color:var(--signal-ink)}
@@ -97,12 +89,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .archive .article-row{border:1px solid var(--line);background:var(--surface);border-radius:7px;align-content:start}
 .archive img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;grid-column:1/-1;border-radius:4px}
 .archive .row-arrow{grid-row:3}
-.garden-map,.margin-note{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
-.sidebar-title{font-size:15px;margin:0 0 8px}
+.garden-map{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
 .garden-map button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;padding:8px;border-radius:4px;font-size:13px}
 .garden-map button:hover:not([aria-pressed=true]){background:var(--soft)}
-.margin-note{margin-top:12px;font-size:13px;color:var(--muted)}
-.margin-note a{color:var(--focus);text-decoration:underline}
 .load-more{margin-top:12px;border-radius:4px}
 .now-about{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
 .about-block,.now-block{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:clamp(18px,3vw,34px)}
@@ -137,7 +126,6 @@ footer.shell{display:flex;align-items:center;justify-content:space-between;gap:1
  .project-note{grid-template-columns:58px 1fr;gap:8px}
  .project-note img{width:58px;height:64px}
  .project-note .arrow{display:none}
- .writing-area{grid-template-columns:minmax(0,1fr) 185px;gap:14px}
 }
 @media(max-width:680px){
  html{scroll-padding-top:75px}
@@ -151,15 +139,10 @@ footer.shell{display:flex;align-items:center;justify-content:space-between;gap:1
  .hero-copy{padding:29px 24px}
  .hero h1{font-size:clamp(42px,10vw,64px)}
  .bench-portrait{aspect-ratio:2/1}
- .routes{grid-template-columns:1fr}
- .route{padding:11px 15px}
  .section{margin-top:48px}
- .work-grid,.writing-area,.now-about{grid-template-columns:minmax(0,1fr)}
- .reading-sidebar{grid-row:1}
+ .work-grid,.now-about{grid-template-columns:minmax(0,1fr)}
  .garden-map{display:flex;flex-wrap:wrap;gap:4px}
- .sidebar-title{flex:0 0 100%;margin:0}
  .garden-map button{width:auto;gap:7px;padding:5px;font-size:12px}
- .margin-note{display:none}
  .contact{margin-top:42px}
  .contact-inner{align-items:start;flex-direction:column;gap:8px}
  .footer-note{display:none}
@@ -168,13 +151,12 @@ footer.shell{display:flex;align-items:center;justify-content:space-between;gap:1
  .hero-copy{padding-inline:17px}
  .hero-actions{gap:9px}
  .section-head{align-items:start;flex-direction:column}
- .list-meta{align-items:start}
  .archive .row-summary{display:none}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
- .button:hover,.route:hover .arrow,.project-note:hover .arrow,.article-row:hover .row-arrow,.bench-portrait:hover img,.feature-work:hover img{transform:none}
+ .button:hover,.project-note:hover .arrow,.article-row:hover .row-arrow,.bench-portrait:hover img,.feature-work:hover img{transform:none}
 }
 
 /* The shelf uses print-style typography beside photography, in either locale. */
@@ -527,7 +509,7 @@ body.dark {
   <button id="preview-previous" type="button">← <span data-zh="上一篇" data-en="Previous" >上一篇</span></button>
   <button id="preview-next" type="button"><span data-zh="下一篇" data-en="Next" >下一篇</span> →</button>
  </div>
-</dialog><footer class="shell"><span>© 2026 Young</span><span data-zh="在工程与好奇心之间，慢慢生长。" data-en="Growing slowly, between engineering and curiosity." class="footer-note">在工程与好奇心之间，慢慢生长。</span><a href="#home" class="footer-top"><span data-zh="回到页首" data-en="Back to top" >回到页首</span> ↑</a></footer><script>(()=>{'use strict';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'zh',filter='all',expanded=false,extended=null,indexPromise=null;const groups={learning:['study_feelings','study_review'],making:['ai','creative'],living:['personal','travel']};const rows=$$('.note-card'),search=$('#search'),more=$('#load-more'),count=$('#result-count'),empty=$('#empty');const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;try{if(localStorage.getItem('young-theme')==='dark')document.body.classList.add('dark')}catch{}function themeLabel(){const dark=document.body.classList.contains('dark');$('#theme').setAttribute('aria-pressed',String(dark));$('#theme').textContent=lang==='zh'?(dark?'☼ 日光':'☾ 夜读'):(dark?'☼ Light':'☾ Dark');}themeLabel();$('#theme').addEventListener('click',()=>{document.body.classList.toggle('dark');themeLabel();try{localStorage.setItem('young-theme',document.body.classList.contains('dark')?'dark':'light')}catch{}});function apply(){let matches=0,visible=0;const query=search.value.trim().toLocaleLowerCase();for(const row of rows){const category=row.dataset.category;const match=(filter==='all'||category===filter||(groups[filter]||[]).includes(category))&&(row.dataset.search+' '+(extended?.[row.dataset.id]?.[lang==='en'?'text_en':'text']||'')).toLocaleLowerCase().includes(query);if(match)matches++;const show=match&&(expanded||filter!=='all'||query||visible<6);row.hidden=!show;if(show)visible++;}empty.hidden=matches!==0;count.textContent=lang==='zh'?`显示 ${visible} / ${matches} 篇记录`:`SHOWING ${visible} OF ${matches} NOTES`;more.hidden=filter!=='all'||!!query||matches<=6;more.setAttribute('aria-expanded',String(expanded));more.textContent=lang==='zh'?(expanded?'收起部分记录 ↑':`展开全部 ${matches} 篇记录 ↓`):(expanded?'Show fewer ↑':`Show all ${matches} notes ↓`);$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));}function setLanguage(){
+</dialog><footer class="shell"><span>© 2026 Young</span><span data-zh="在工程与好奇心之间，慢慢生长。" data-en="Growing slowly, between engineering and curiosity." class="footer-note">在工程与好奇心之间，慢慢生长。</span><a href="#home" class="footer-top"><span data-zh="回到页首" data-en="Back to top" >回到页首</span> ↑</a></footer><script>(()=>{'use strict';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'zh',filter='all',expanded=false,extended=null,indexPromise=null;const groups={making:['ai','creative']};const rows=$$('.note-card'),search=$('#search'),more=$('#load-more'),count=$('#result-count'),empty=$('#empty');const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;try{if(localStorage.getItem('young-theme')==='dark')document.body.classList.add('dark')}catch{}function themeLabel(){const dark=document.body.classList.contains('dark');$('#theme').setAttribute('aria-pressed',String(dark));$('#theme').textContent=lang==='zh'?(dark?'☼ 日光':'☾ 夜读'):(dark?'☼ Light':'☾ Dark');}themeLabel();$('#theme').addEventListener('click',()=>{document.body.classList.toggle('dark');themeLabel();try{localStorage.setItem('young-theme',document.body.classList.contains('dark')?'dark':'light')}catch{}});function apply(){let matches=0,visible=0;const query=search.value.trim().toLocaleLowerCase();for(const row of rows){const category=row.dataset.category;const match=(filter==='all'||category===filter||(groups[filter]||[]).includes(category))&&(row.dataset.search+' '+(extended?.[row.dataset.id]?.[lang==='en'?'text_en':'text']||'')).toLocaleLowerCase().includes(query);if(match)matches++;const show=match&&(expanded||filter!=='all'||query||visible<6);row.hidden=!show;if(show)visible++;}empty.hidden=matches!==0;count.textContent=lang==='zh'?`显示 ${visible} / ${matches} 篇记录`:`SHOWING ${visible} OF ${matches} NOTES`;more.hidden=filter!=='all'||!!query||matches<=6;more.setAttribute('aria-expanded',String(expanded));more.textContent=lang==='zh'?(expanded?'收起部分记录 ↑':`展开全部 ${matches} 篇记录 ↓`):(expanded?'Show fewer ↑':`Show all ${matches} notes ↓`);$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));}function setLanguage(){
  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
  $$('[data-zh][data-en]').forEach(element=>element.textContent=element.dataset[lang]);
  $$('a[href]').forEach(link=>{

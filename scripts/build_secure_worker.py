@@ -1,8 +1,7 @@
 """Bundle only public runtime files into one dependency-free Worker ESM."""
 from pathlib import Path
 from html.parser import HTMLParser
-from html import unescape
-import base64,gzip,hashlib,json,mimetypes,re,shutil
+import base64,gzip,hashlib,json,mimetypes,shutil
 
 ROOT=Path(__file__).resolve().parent.parent
 class Resources(HTMLParser):
@@ -10,9 +9,8 @@ class Resources(HTMLParser):
  def handle_starttag(self,t,attrs):
   a=dict(attrs)
   if t=='meta' and a.get('http-equiv','').lower()=='content-security-policy':self.policy=a['content']
-  for key in ['src','data-image','data-image-en']:
-   value=a.get(key,'')
-   if value.startswith('/assets/'):self.urls.add(value)
+  value=a.get('src','')
+  if value.startswith('/assets/'):self.urls.add(value)
   for entry in a.get('srcset','').split(','):
    value=entry.strip().split()
    if value and value[0].startswith('/assets/'):self.urls.add(value[0])
@@ -55,7 +53,6 @@ def build(output_root=ROOT):
  runtime=(ROOT/'worker/runtime.mjs').read_text()
  code=runtime+'\nconst publicAssets='+json.dumps(assets,ensure_ascii=False,separators=(',',':'))+';\nconst legacyAssets='+json.dumps(original,separators=(',',':'))+';\nexport default createWorker(publicAssets,legacyAssets);\n'
  (output_root/'worker').mkdir(parents=True,exist_ok=True)
- (output_root/'worker/index.js').write_text(code,encoding='utf-8')
  # Keep static sources and artwork intact. Only replace generated deployment output.
  dist=output_root/'dist'
  if dist.exists():shutil.rmtree(dist)

@@ -1,11 +1,10 @@
-"""Generate notebook articles, text index, legacy links, and cover assets.
+"""Generate notebook articles, text index and legacy links.
 
 The homepage has one renderer: editorial_home.render in build_site.py.
 """
 from pathlib import Path
 from html import escape
-from io import BytesIO
-import argparse, base64, hashlib, json, re
+import argparse, hashlib, json, re
 from PIL import Image
 from cover_art import ARTICLE_SIZES, cover_files, cover_sources
 
@@ -13,15 +12,12 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--data', required=True)
 parser.add_argument('--output', required=True)
 parser.add_argument('--source-root', default='.')
-parser.add_argument('--manifest')
 parser.add_argument('--css', default=str(Path(__file__).with_name('site.css')))
 parser.add_argument('--js', default=str(Path(__file__).with_name('site.js')))
-parser.add_argument('--baseline', type=int, default=0)
 args=parser.parse_args()
 data=json.loads(Path(args.data).read_text(encoding='utf-8'))
 out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
 source=Path(args.source_root)
-manifest=json.loads(Path(args.manifest).read_text(encoding='utf-8')) if args.manifest else {}
 css=re.sub(r'/\*.*?\*/','',Path(args.css).read_text(encoding='utf-8'),flags=re.S)
 css=re.sub(r'\s+',' ',css).strip()
 js=Path(args.js).read_text(encoding='utf-8').strip()
@@ -29,34 +25,29 @@ items=[i for i in data['items'] if not i.get('placeholder') and i.get('status')=
 cats=sorted(data['categories'],key=lambda c:c.get('order',0))
 assert all(re.fullmatch(r'[a-z0-9-]+',i['id']) for i in items)
 assert all(re.fullmatch(r'[a-z0-9_]+',c['id']) for c in cats)
-labels={c['id']:c['zh'] for c in cats}
 root='https://young7788-web.github.io/'
 email='1809039935@qq.com'
-files=[];covers={}
+files=[]
 
 def write(path,text):
     dest=out/path;dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(text,encoding='utf-8');files.append(path)
 
-def cover(scope,ident,original):
-    group='categories' if scope=='category' else 'articles'
-    path=Path(manifest.get(group,{}).get(ident,source/original))
-    image=Image.open(path).convert('RGB')
-    thumb=image.copy();thumb.thumbnail((480,320),Image.Resampling.LANCZOS)
-    stream=BytesIO();thumb.save(stream,'WEBP',quality=77,method=6)
-    raw=stream.getvalue();digest=hashlib.sha256(raw).hexdigest()[:10]
-    name=f'assets/thumbs/{scope}-{ident}-{digest}.webp'
-    dest=out/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw);files.append(name)
-    tiny=image.copy();tiny.thumbnail((64,43),Image.Resampling.LANCZOS)
-    stream=BytesIO();tiny.save(stream,'JPEG',quality=24,optimize=True)
-    placeholder='data:image/jpeg;base64,'+base64.b64encode(stream.getvalue()).decode()
-    result={'thumb':'/'+name,'tiny':placeholder,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
-    covers[scope+'-'+ident]=result
-    return result
+def verify_covers():
+    digests = [set(), set()]
+    for item in items:
+        for index, name in enumerate(cover_files(item['id'])):
+            path = source / name
+            if not path.is_file():
+                raise ValueError('Missing responsive cover: ' + name)
+            digest = hashlib.sha256(path.read_bytes()).digest()
+            if digest in digests[index]:
+                raise ValueError('Duplicate responsive cover: ' + name)
+            digests[index].add(digest)
+    return len(digests[0])
 
-for c in cats: cover('category',c['id'],data['categoryImages'][c['id']])
-for i in items: cover('article',i['id'],i['image'])
-assert len(covers)==len({c['sha256'] for c in covers.values()})==len(cats)+len(items)
+
+unique_covers = verify_covers()
 
 def inline(text):
     value=escape(text,quote=True)
@@ -143,10 +134,7 @@ def render_article(item, language):
     toc_links = ''.join(f'<a href="#{ident}">{escape(name)}</a>' for ident, name in toc)
     if not toc_links:
         toc_links = f'<a href="#body">{label("从头读起", "Start reading")}</a>'
-    compact, large = cover_files(item['id'])
-    for cover_path in (compact, large):
-        if not (source / cover_path).is_file():
-            raise ValueError('Missing responsive cover: ' + cover_path)
+    _, large = cover_files(item['id'])
     art_url = '/' + large
     sources = cover_sources(item['id'], ARTICLE_SIZES)
     category = next(c[language] for c in cats if c['id'] == item['category'])
@@ -232,12 +220,12 @@ for lang, prefix in [('zh', ''), ('en', 'en/')]:
         lite_bytes = len(lite.encode())
 
 write('search-index.json',json.dumps([{'id':i['id'],'text':i['title']['zh']+' '+i['summary']['zh']+' '+i['body']['zh'],'text_en':i['title']['en']+' '+i['summary']['en']+' '+i['body']['en']} for i in items],ensure_ascii=False,separators=(',',':')))
-budget={'design':'Young · Curiosity in circuit','content_latest_date':max(i.get('date','') for i in items),'articles':len(items),'unique_covers':len(covers),'lite_index_html_bytes':lite_bytes,'homepage_blocking_external_files':0,'previous_required_files_uncompressed_bytes':args.baseline,'article_html_bytes':article_sizes,'thumbnail_bytes':{key:value['bytes'] for key,value in covers.items()},'notes':'Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.'}
+budget={'design':'Young’s Notebook · Editorial shelf','content_latest_date':max(i.get('date','') for i in items),'articles':len(items),'unique_covers':unique_covers,'lite_index_html_bytes':lite_bytes,'homepage_blocking_external_files':0,'article_html_bytes':article_sizes,'notes':'Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.'}
 write('performance-budget.json',json.dumps(budget,ensure_ascii=False,indent=2)+'\n')
 for path in files:
     if path.endswith(('.html','.json')):
         text=(out/path).read_text(encoding='utf-8')
         assert not re.search(r'[\u4e00-\u9fff]{2,}(?:大学|学院)',text),path
 (out/'publish-manifest.json').write_text(json.dumps(files,ensure_ascii=False),encoding='utf-8')
-print(json.dumps({key:budget[key] for key in ['articles','unique_covers','homepage_blocking_external_files','previous_required_files_uncompressed_bytes']}))
+print(json.dumps({key:budget[key] for key in ['articles','unique_covers','homepage_blocking_external_files']}))
 

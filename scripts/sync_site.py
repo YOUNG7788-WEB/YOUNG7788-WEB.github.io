@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def sync(check=False):
-    # A clean output directory prevents old hashed covers from entering new HTML.
+    # A clean output directory keeps the manifest limited to this build.
     with tempfile.TemporaryDirectory(prefix='young-notebook-') as directory:
         generated = Path(directory) / 'pages'
         subprocess.run([

@@ -7,7 +7,6 @@ from cover_art import cover_files
 def optimize(data,out,source_root=None):
  root=Path(source_root) if source_root is not None else Path(__file__).resolve().parent.parent
  budget=json.loads((out/'performance-budget.json').read_text())
- manifest=json.loads((out/'publish-manifest.json').read_text())
  reports={}
  for i in data['items']:
   if i.get('placeholder') or i.get('status')!='published':continue
@@ -27,5 +26,3 @@ def optimize(data,out,source_root=None):
  html=(out/'index.html').read_text()
  budget.update(homepage_required_html_bytes=len(html.encode()),homepage_gzip_bytes_for_comparison=len(gzip.compress(html.encode())),responsive_covers=reports,external_runtime_dependencies=0,homepage_eager_images=1,homepage_image_bytes=(root/cover_files('workbench')[0]).stat().st_size,delivery_notes=['HTML contains all article titles and summaries; article bodies are static HTML.','System fonts; no Google Fonts, external script CDN, analytics or third-party API.','Work artwork lazy-loaded; archive artwork lazy-loaded and hidden in list mode.','Covers offer 960w and 1536w WebP to match layout width and screen density; titles remain localized HTML.','No mainland availability assertion without actual mainland-node evidence.'])
  (out/'performance-budget.json').write_text(json.dumps(budget,ensure_ascii=False,indent=2)+'\n')
- (out/'publish-manifest.json').write_text(json.dumps(list(dict.fromkeys(manifest)),ensure_ascii=False))
- return budget

@@ -1,9 +1,8 @@
 from cover_art import CARD_SIZES, PREVIEW_SIZES, cover_sources
-from pathlib import Path
 from html import escape as e
 from datetime import datetime,timezone
 from email.utils import format_datetime
-import json,xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET
 
 def render(data,root,out):
  css=(root/'scripts/editorial.css').read_text();js=(root/'scripts/editorial.js').read_text()+'\n'+(root/'scripts/interface_motion.js').read_text()+'\n'+(root/'scripts/note_preview.js').read_text()
