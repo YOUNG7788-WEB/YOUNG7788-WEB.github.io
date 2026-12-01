@@ -21,3 +21,10 @@ Account 2FA, session review and access-token review require the account owner's 
 The dependency-free Worker implementation in worker/runtime.mjs sends frame-ancestors 'none', X-Frame-Options: DENY, nosniff, no-referrer and Permissions-Policy response headers on successful and error responses. The build bundles public runtime files only. Any legacy-artwork fallback uses a fixed original origin and a fixed path allowlist, strips authentication and cookies, and refuses redirects. No authoring JSON is bundled.
 
 The Worker and GitHub Pages are separate hosting surfaces. Adding Worker headers does not make GitHub Pages start sending arbitrary headers; deployment and public-entry migration must be verified separately.
+
+
+## Automated traffic
+
+The private Sites Worker can slow sustained requests from a Cloudflare-provided client address. A single Worker instance returns HTTP 429 with Retry-After above 90 page/data requests, 24 unknown or rejected routes, or 240 total requests from that client within a minute. It uses bounded in-memory counters, does not persist addresses, and does not trust X-Forwarded-For. The limits apply per Worker instance. Network-wide and distributed abuse controls require an edge policy at the site’s public front door.
+
+The public GitHub Pages address serves static files and cannot run this Worker or accept custom bot rules. The existing public publication exclusions and browser policies continue to apply. A site-level edge policy for public traffic needs an address and reverse proxy or host that the site owner can configure.

@@ -12,6 +12,7 @@ exclude:
   - tests
   - staging
   - dist
+  - worker
   - original
   - private
   - secrets

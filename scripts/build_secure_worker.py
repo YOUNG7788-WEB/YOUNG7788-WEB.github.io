@@ -41,7 +41,12 @@ def build(output_root=ROOT):
   '/assets/articles/20261122/aws-sydney-night.webp',
   '/assets/articles/20261122/aws-sydney-night-en.webp',
  }
- for name in sorted(resources - original_photos):add(ROOT/name.lstrip('/'))
+ # The lightweight rendition ships with the Worker. HiDPI originals use the same
+ # fixed, allowlisted origin as other large public photographs.
+ high_resolution = {
+  name for name in resources if name.startswith('/assets/edition-hd/') and name.endswith('-1536.webp')
+ }
+ for name in sorted(resources - original_photos - high_resolution):add(ROOT/name.lstrip('/'))
  original=[]
  for p in sorted((ROOT/'assets').rglob('*')):
   if not p.is_file():continue

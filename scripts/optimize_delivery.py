@@ -2,6 +2,7 @@
 from pathlib import Path
 import gzip,json
 from html import escape
+from cover_art import cover_files
 
 def optimize(data,out,source_root=None):
  root=Path(source_root) if source_root is not None else Path(__file__).resolve().parent.parent
@@ -10,7 +11,7 @@ def optimize(data,out,source_root=None):
  reports={}
  for i in data['items']:
   if i.get('placeholder') or i.get('status')!='published':continue
-  cover=root/'assets'/'edition'/f'{i["id"]}.webp'
+  compact,large=cover_files(i["id"])
   related=[j for j in data['items'] if j.get('status')=='published' and not j.get('placeholder') and j['id']!=i['id'] and j['category']==i['category']][:2]
   if not related:related=[j for j in data['items'] if j.get('status')=='published' and not j.get('placeholder') and j['id']!=i['id'] and j['category']!='contact'][:2]
   for language, prefix in [('zh', '/'), ('en', '/en/')]:
@@ -22,9 +23,9 @@ def optimize(data,out,source_root=None):
    section=f'<section class="shell related-notes" aria-label="{heading}"><p>{heading}</p><div class="related-grid">{cards}</div></section>'
    text=text.replace('<div class="shell article-end">',section+'<div class="shell article-end">')
    path.write_text(text)
-  reports[i['id']]={'edition_webp_bytes':cover.stat().st_size,'width':768,'height':512}
+  reports[i['id']]={'webp_960_bytes':(root/compact).stat().st_size,'webp_1536_bytes':(root/large).stat().st_size}
  html=(out/'index.html').read_text()
- budget.update(homepage_required_html_bytes=len(html.encode()),homepage_gzip_bytes_for_comparison=len(gzip.compress(html.encode())),responsive_covers=reports,external_runtime_dependencies=0,homepage_eager_images=1,homepage_image_bytes=(root/'assets/workbench.webp').stat().st_size,delivery_notes=['HTML contains all article titles and summaries; article bodies are static HTML.','System fonts; no Google Fonts, external script CDN, analytics or third-party API.','Work artwork lazy-loaded; archive artwork lazy-loaded and hidden in list mode.','Each edition shares one lightweight WebP across languages and views; titles remain localized HTML.','No mainland availability assertion without actual mainland-node evidence.'])
+ budget.update(homepage_required_html_bytes=len(html.encode()),homepage_gzip_bytes_for_comparison=len(gzip.compress(html.encode())),responsive_covers=reports,external_runtime_dependencies=0,homepage_eager_images=1,homepage_image_bytes=(root/cover_files('workbench')[0]).stat().st_size,delivery_notes=['HTML contains all article titles and summaries; article bodies are static HTML.','System fonts; no Google Fonts, external script CDN, analytics or third-party API.','Work artwork lazy-loaded; archive artwork lazy-loaded and hidden in list mode.','Covers offer 960w and 1536w WebP to match layout width and screen density; titles remain localized HTML.','No mainland availability assertion without actual mainland-node evidence.'])
  (out/'performance-budget.json').write_text(json.dumps(budget,ensure_ascii=False,indent=2)+'\n')
  (out/'publish-manifest.json').write_text(json.dumps(list(dict.fromkeys(manifest)),ensure_ascii=False))
  return budget

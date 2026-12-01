@@ -9,6 +9,6 @@ The public website is generated static HTML on free GitHub Pages. Keep hosting f
 - The root URL and `index.html` are the production site. Retired dynamic renderers and styles must not be restored. `app.js` and `article.js` are only small migration redirects for cached old pages; keep old article links working.
 - Keep school information anonymous as “北方某本科高校”. Do not publish specific institution names or earlier education history.
 - Preserve first-person Chinese prose. Do not expose credentials, real account positions, or private server connection data.
-- Keep one editorial cover in `assets/edition/<article-id>.webp` per published article. Use artwork without text and render localized titles as HTML. Preserve older cover URLs for compatibility.
+- Keep a pair of responsive WebP covers in `assets/edition-hd/` per published article, using the filenames defined in `scripts/cover_art.py`. Use artwork without text and render localized titles as HTML. Preserve older cover URLs for compatibility.
 - Check article count, unique cover references, old article URL compatibility, and the generated performance budget before publishing.
 - Network checks from this execution host are not mainland China tests. Report mainland availability only when an actual mainland test node has been used and its result observed.

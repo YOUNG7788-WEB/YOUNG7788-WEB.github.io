@@ -7,25 +7,25 @@
   "homepage_blocking_external_files": 0,
   "previous_required_files_uncompressed_bytes": 0,
   "article_html_bytes": {
-    "a-share-quant-research": 23435,
-    "garden-origin": 13004,
-    "x-notes": 13031,
-    "my-path": 12744,
-    "night-talk": 14159,
-    "engineering-study": 13014,
-    "study-rhythm": 12885,
-    "vps-review": 30846,
-    "touchpad-review": 13001,
-    "system-maintenance": 13225,
-    "ai-workflow": 13297,
-    "website-build": 13382,
-    "briefing-process": 13246,
-    "parallel-universe": 13184,
-    "night-video": 13102,
-    "creative-reading": 12834,
-    "network-life": 12771,
-    "f1-business": 14352,
-    "contact-me": 12411
+    "a-share-quant-research": 23966,
+    "garden-origin": 13508,
+    "x-notes": 13517,
+    "my-path": 13230,
+    "night-talk": 14654,
+    "engineering-study": 13530,
+    "study-rhythm": 13386,
+    "vps-review": 31341,
+    "touchpad-review": 13511,
+    "system-maintenance": 13744,
+    "ai-workflow": 13795,
+    "website-build": 13886,
+    "briefing-process": 13759,
+    "parallel-universe": 13700,
+    "night-video": 13600,
+    "creative-reading": 13347,
+    "network-life": 13272,
+    "f1-business": 14850,
+    "contact-me": 12906
   },
   "thumbnail_bytes": {
     "category-personal": 16012,
@@ -56,113 +56,94 @@
     "article-contact-me": 16610
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 72082,
-  "homepage_gzip_bytes_for_comparison": 18163,
+  "homepage_required_html_bytes": 76280,
+  "homepage_gzip_bytes_for_comparison": 18644,
   "responsive_covers": {
     "a-share-quant-research": {
-      "edition_webp_bytes": 42218,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 84218,
+      "webp_1536_bytes": 259472
     },
     "garden-origin": {
-      "edition_webp_bytes": 31526,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 81822,
+      "webp_1536_bytes": 235182
     },
     "x-notes": {
-      "edition_webp_bytes": 20260,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 90314,
+      "webp_1536_bytes": 277696
     },
     "my-path": {
-      "edition_webp_bytes": 33728,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 90064,
+      "webp_1536_bytes": 284250
     },
     "night-talk": {
-      "edition_webp_bytes": 21516,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 88900,
+      "webp_1536_bytes": 262752
     },
     "engineering-study": {
-      "edition_webp_bytes": 32118,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 90584,
+      "webp_1536_bytes": 279428
     },
     "study-rhythm": {
-      "edition_webp_bytes": 51516,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 131506,
+      "webp_1536_bytes": 326664
     },
     "vps-review": {
-      "edition_webp_bytes": 21476,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 92166,
+      "webp_1536_bytes": 207026
     },
     "touchpad-review": {
-      "edition_webp_bytes": 23968,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 70692,
+      "webp_1536_bytes": 240430
     },
     "system-maintenance": {
-      "edition_webp_bytes": 33672,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 89104,
+      "webp_1536_bytes": 245230
     },
     "ai-workflow": {
-      "edition_webp_bytes": 25464,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 59368,
+      "webp_1536_bytes": 277142
     },
     "website-build": {
-      "edition_webp_bytes": 40108,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 98166,
+      "webp_1536_bytes": 269582
     },
     "briefing-process": {
-      "edition_webp_bytes": 52320,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 122058,
+      "webp_1536_bytes": 343072
     },
     "parallel-universe": {
-      "edition_webp_bytes": 41848,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 94632,
+      "webp_1536_bytes": 267584
     },
     "night-video": {
-      "edition_webp_bytes": 57752,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 144540,
+      "webp_1536_bytes": 356782
     },
     "creative-reading": {
-      "edition_webp_bytes": 28466,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 79258,
+      "webp_1536_bytes": 229054
     },
     "network-life": {
-      "edition_webp_bytes": 17368,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 96118,
+      "webp_1536_bytes": 266276
     },
     "f1-business": {
-      "edition_webp_bytes": 12434,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 42218,
+      "webp_1536_bytes": 108674
     },
     "contact-me": {
-      "edition_webp_bytes": 28674,
-      "width": 768,
-      "height": 512
+      "webp_960_bytes": 86708,
+      "webp_1536_bytes": 256500
     }
   },
   "external_runtime_dependencies": 0,
   "homepage_eager_images": 1,
-  "homepage_image_bytes": 28258,
+  "homepage_image_bytes": 58486,
   "delivery_notes": [
     "HTML contains all article titles and summaries; article bodies are static HTML.",
     "System fonts; no Google Fonts, external script CDN, analytics or third-party API.",
     "Work artwork lazy-loaded; archive artwork lazy-loaded and hidden in list mode.",
-    "Each edition shares one lightweight WebP across languages and views; titles remain localized HTML.",
+    "Covers offer 960w and 1536w WebP to match layout width and screen density; titles remain localized HTML.",
     "No mainland availability assertion without actual mainland-node evidence."
   ],
   "csp_protected_pages": 43

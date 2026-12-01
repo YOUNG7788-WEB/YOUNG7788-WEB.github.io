@@ -58,7 +58,7 @@ def validate(root):
    if not (root/prefix/f'{i["id"]}.html').is_file():errors.append('Missing published article '+prefix+'/'+i['id'])
  if (root/'.nojekyll').exists():errors.append('.nojekyll would bypass source-file exclusions')
  config=(root/'_config.yml').read_text()
- for name in ['content.json','scripts','README.md','AGENTS.md','SECURITY.md','DESIGN.md','performance-budget.json']:
+ for name in ['content.json','scripts','README.md','AGENTS.md','SECURITY.md','DESIGN.md','performance-budget.json','worker']:
   if '  - '+name+'\n' not in config:errors.append('Missing publication exclusion: '+name)
  for p in root.rglob('*'):
   if not p.is_file() or '.git' in p.relative_to(root).parts:continue

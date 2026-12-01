@@ -18,6 +18,7 @@
   function render() {
     const card = selection[index];
     const photo = card.querySelector('img');
+    image.setAttribute('srcset', photo.getAttribute('srcset'));
     image.src = photo.getAttribute('src');
     title.textContent = card.querySelector('h3').textContent;
     summary.textContent = card.querySelector('.row-summary').textContent;

@@ -7,6 +7,7 @@ from html import escape
 from io import BytesIO
 import argparse, base64, hashlib, json, re
 from PIL import Image
+from cover_art import ARTICLE_SIZES, cover_files, cover_sources
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--data', required=True)
@@ -142,11 +143,12 @@ def render_article(item, language):
     toc_links = ''.join(f'<a href="#{ident}">{escape(name)}</a>' for ident, name in toc)
     if not toc_links:
         toc_links = f'<a href="#body">{label("从头读起", "Start reading")}</a>'
-    cover_path = f'assets/edition/{item["id"]}.webp'
-    if not (source / cover_path).is_file():
-        raise ValueError('Missing edition cover: ' + cover_path)
-    art_url = '/' + cover_path
-    width, height = 768, 512
+    compact, large = cover_files(item['id'])
+    for cover_path in (compact, large):
+        if not (source / cover_path).is_file():
+            raise ValueError('Missing responsive cover: ' + cover_path)
+    art_url = '/' + large
+    sources = cover_sources(item['id'], ARTICLE_SIZES)
     category = next(c[language] for c in cats if c['id'] == item['category'])
     minutes = max(1, (len(text.split()) + 219) // 220 if english else (len(text) + 449) // 450)
     duration = label(f'约 {minutes} 分钟', f'{minutes} min read')
@@ -164,7 +166,10 @@ def render_article(item, language):
 <p class="article-deck">{escape(summary)}</p>
 <p class="article-meta"><time datetime="{escape(item.get('date', ''))}">{escape(item.get('date', ''))}</time> · {duration}</p>
 </div>
-<figure class="article-figure"><img class="article-art" src="/{escape(cover_path)}" width="{width}" height="{height}" alt="" decoding="async" fetchpriority="high"></figure>
+<figure class="article-figure">
+<img class="article-art" {sources} width="960" height="640" alt="" decoding="async" fetchpriority="high">
+<figcaption><a href="{art_url}">{label('查看高清封面', 'View full-size cover')} ↗</a></figcaption>
+</figure>
 </header>
 <div class="shell reading-layout"><details class="toc" open><summary>{label('这篇写了什么', 'On this page')} ＋</summary>
 <nav aria-label="{label('文章目录', 'Table of contents')}">{toc_links}</nav></details>

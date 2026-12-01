@@ -31,4 +31,30 @@ const image=await call('/assets/sample.webp');assert.deepEqual([...new Uint8Arra
 const old=await call('/assets/legacy.webp',{headers:{authorization:'fixture-not-a-secret',cookie:'fixture=1'}});assert.equal(old.status,200);assert.equal(originCalls,1);n++;
 await call('/assets/unknown.webp');assert.equal(originCalls,1);n++;
 const maliciousOrigin=createWorker(assets,['/assets/legacy.webp'],async()=>new Response(null,{status:302,headers:{location:'https://external.example'}}));assert.equal((await maliciousOrigin.fetch(new Request('https://fixture.example/assets/legacy.webp'))).status,502);n++;
+// A controlled clock and synthetic Cloudflare metadata avoid exercising live limits.
+let now = 6000;
+const guarded = createWorker(assets, [], origin, {clock: () => now});
+const guardedCall = (path, ip, trusted = true, method = 'GET') => {
+ const headers = {'CF-Connecting-IP': ip, 'X-Forwarded-For': '192.0.2.88'};
+ const request = new Request('https://fixture.example' + path, {headers, method});
+ if (trusted) Object.defineProperty(request, 'cf', {value: {colo:'TST'}});
+ return guarded.fetch(request);
+};
+for (let i = 0; i < 90; i++) assert.equal((await guardedCall('/', '192.0.2.21')).status, 200);
+const limited = await guardedCall('/', '192.0.2.21', true, 'HEAD');
+assert.equal(limited.status, 429);
+assert.equal(await limited.text(), '');
+assert.equal(limited.headers.get('retry-after'), '54');
+assert.equal(limited.headers.get('cache-control'), 'no-store');
+assert.equal((await guardedCall('/assets/sample.webp', '192.0.2.21')).status, 200);
+assert.equal((await guardedCall('/', '192.0.2.22')).status, 200);
+assert.equal((await guardedCall('/', '192.0.2.21', false)).status, 200);
+for (let i = 0; i < 24; i++) assert.equal((await guardedCall('/missing-' + i, '192.0.2.22')).status, 404);
+assert.equal((await guardedCall('/missing-extra', '192.0.2.22')).status, 429);
+assert.equal((await guardedCall('/', '192.0.2.22')).status, 200);
+for (let i = 0; i < 240; i++) assert.equal((await guardedCall('/assets/sample.webp', '2001:db8::23')).status, 200);
+assert.equal((await guardedCall('/assets/sample.webp', '2001:db8::23')).status, 429);
+now = 60000;
+assert.equal((await guardedCall('/', '192.0.2.21')).status, 200);
+n += 11;
 console.log(JSON.stringify({server_security_regressions:n}));

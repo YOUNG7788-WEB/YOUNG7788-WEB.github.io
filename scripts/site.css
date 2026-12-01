@@ -24,7 +24,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .article-cover h1{font-size:clamp(24px,3.65vw,56px);font-weight:800;line-height:1.14;letter-spacing:-.05em;margin:0;text-wrap:balance}
 .article-deck{font-size:15px;line-height:1.7;color:#e1e8df;margin:16px 0}
 .article-meta{font:12px ui-monospace,monospace;color:#c6d1c6;margin:18px 0 0}
-.article-figure{display:grid;place-items:center;margin:0;padding:15px 15px 15px 0;min-width:0}
+.article-figure{display:grid;place-items:center;align-content:center;margin:0;padding:15px 15px 15px 0;min-width:0}
 .article-art{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:7px}
 .reading-layout{display:grid;grid-template-columns:minmax(0,730px) minmax(145px,1fr);gap:clamp(18px,5vw,58px);padding-block:46px 20px;align-items:start}
 .story{grid-column:1;grid-row:1;min-width:0;font-size:clamp(16px,1.5vw,18px);line-height:1.9;overflow-wrap:anywhere}
@@ -80,3 +80,6 @@ body.dark{--paper:#211f1e;--surface:#2b2825;--ink:#f3eadd;--muted:#c8baab;--line
 .article-category{color:var(--focus)}
 .article-art,.brand b,.toc,.related-grid a{border-radius:3px}
 .progress{background:#a45c43}
+
+.article-figure figcaption{justify-self:end;margin-top:8px;font-size:12px;color:var(--focus)}
+.article-figure figcaption a{text-decoration:underline;text-underline-offset:3px}
