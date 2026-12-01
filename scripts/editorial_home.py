@@ -51,9 +51,12 @@ def render(data,root,out):
 <a class="button" href="#writing">{tr('span','翻翻我的手记','Browse the notes')}<span aria-hidden="true">↗</span></a>
 <a class="text-link" href="#work">{tr('span','看看做过的事','Explore my work')}<span aria-hidden="true">↓</span></a>
 </div></div>
-<figure class="bench-portrait">
-<img {cover_sources('workbench', '(max-width: 680px) calc(100vw - 28px), (max-width: 1280px) 48vw, 590px')} width="960" height="640" decoding="async" fetchpriority="high" alt="">
-<figcaption>{tr('span','电气工程 · AI · 个人项目','Electrical engineering · AI · Personal projects')}</figcaption>
+<figure class="hero-avatar">
+<img src="/assets/portrait/young-540.webp"
+     srcset="/assets/portrait/young-540.webp 540w, /assets/portrait/young-1080.webp 1080w, /assets/portrait/young-2160.webp 2160w"
+     sizes="(max-width: 680px) min(100vw - 28px, 338px), 360px"
+     width="540" height="960" decoding="async" fetchpriority="high" alt="Young">
+<figcaption><a href="/assets/portrait/young-2160.webp">{tr('span','查看 4K 头像','View 4K portrait')} ↗</a></figcaption>
 </figure></section>
 <section class="section" id="writing">
 <span id="collection" class="section-alias" aria-hidden="true"></span>

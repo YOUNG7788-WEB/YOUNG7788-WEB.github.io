@@ -27,8 +27,8 @@
     "contact-me": 12906
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 75044,
-  "homepage_gzip_bytes_for_comparison": 18381,
+  "homepage_required_html_bytes": 75000,
+  "homepage_gzip_bytes_for_comparison": 18466,
   "responsive_covers": {
     "a-share-quant-research": {
       "webp_960_bytes": 84218,
@@ -109,7 +109,7 @@
   },
   "external_runtime_dependencies": 0,
   "homepage_eager_images": 1,
-  "homepage_image_bytes": 58486,
+  "homepage_image_bytes": 40228,
   "delivery_notes": [
     "HTML contains all article titles and summaries; article bodies are static HTML.",
     "System fonts; no Google Fonts, external script CDN, analytics or third-party API.",

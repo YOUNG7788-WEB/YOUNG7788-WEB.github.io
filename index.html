@@ -46,9 +46,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .text-link{padding-block:8px;border-bottom:1px solid currentColor}
 .text-link:hover,.more:hover{color:var(--rust)}
 .hero .text-link:hover{color:var(--signal)}
-.bench-portrait{position:relative;margin:0;min-width:0;overflow:hidden;background:#1e292c}
-.bench-portrait img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .7s cubic-bezier(.2,.75,.25,1)}
-.bench-portrait figcaption{position:absolute;bottom:0;left:0;right:0;padding:30px 24px 19px;color:#fff;background:linear-gradient(transparent,#091414e8);font:12px/1.5 var(--mono)}
+.hero-avatar{
+  position:relative;display:grid;place-items:center;margin:0;min-width:0;
+  height:clamp(450px,46vw,640px);overflow:hidden;
+  background:radial-gradient(ellipse at center,#3b3326 0%,#28261f 58%,#1d201c 100%);
+}
+.hero-avatar img{display:block;width:100%;height:100%;min-height:0;position:absolute;inset:0;object-fit:contain}
+.hero-avatar figcaption{position:absolute;bottom:14px;right:14px;color:#fff;font:12px/1.5 var(--mono)}
+.hero-avatar figcaption a{display:block;padding:7px 9px;border:1px solid #ffffff65;border-radius:3px;background:#141410db}
+.hero-avatar figcaption a:hover{background:#141410}
 .project-note .arrow,.row-arrow{margin-left:auto;transition:transform .2s}
 .project-note:hover .arrow,.article-row:hover .row-arrow{transform:translate(3px,-3px)}
 .section{margin-top:80px}
@@ -107,16 +113,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .contact-links a:hover{text-decoration:underline}
 footer.shell{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:28px;font-size:12px;color:var(--muted)}
 @keyframes arrive{from{opacity:.35;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
-@keyframes photo-in{from{opacity:.5;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+@keyframes photo-in{from{opacity:.5}to{opacity:1}}
 .intro-motion .hero-copy > *{animation:arrive .55s cubic-bezier(.2,.7,.25,1) both}
 .intro-motion .hero-copy h1{animation-delay:70ms}
 .intro-motion .hero-description{animation-delay:135ms}
 .intro-motion .hero-actions{animation-delay:190ms}
-.intro-motion .bench-portrait img{animation:photo-in .8s ease-out}
+.intro-motion .hero-avatar img{animation:photo-in .8s ease-out}
 .section-arrived{animation:arrive .38s ease-out}
-@media(hover:hover) and (pointer:fine){
- .bench-portrait:hover img{transform:scale(1.04)}
-}
 @media(max-width:880px){
  .shell{width:calc(100% - 44px)}
  .top-inner{gap:14px}
@@ -138,7 +141,7 @@ footer.shell{display:flex;align-items:center;justify-content:space-between;gap:1
  .hero{grid-template-columns:minmax(0,1fr);margin-top:15px}
  .hero-copy{padding:29px 24px}
  .hero h1{font-size:clamp(42px,10vw,64px)}
- .bench-portrait{aspect-ratio:2/1}
+ .hero-avatar{height:min(145vw,600px)}
  .section{margin-top:48px}
  .work-grid,.now-about{grid-template-columns:minmax(0,1fr)}
  .garden-map{display:flex;flex-wrap:wrap;gap:4px}
@@ -156,7 +159,7 @@ footer.shell{display:flex;align-items:center;justify-content:space-between;gap:1
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
- .button:hover,.project-note:hover .arrow,.article-row:hover .row-arrow,.bench-portrait:hover img,.feature-work:hover img{transform:none}
+ .button:hover,.project-note:hover .arrow,.article-row:hover .row-arrow,.feature-work:hover img{transform:none}
 }
 
 /* The shelf uses print-style typography beside photography, in either locale. */
@@ -179,7 +182,6 @@ body.dark {
 .hero h1{font-family:var(--editorial);font-weight:600;letter-spacing:-.055em}
 .hero-description{color:var(--muted)}
 .hero .text-link:hover{color:var(--focus)}
-.bench-portrait figcaption{background:linear-gradient(transparent,#17110fd9)}
 .utility button,.button,.brand-mark,.contact,.project-note,.feature-work{border-radius:3px}
 .button:hover{background:#efd9bd}
 .section h2,.contact h2{font-family:var(--editorial);font-weight:600;letter-spacing:-.035em}
@@ -262,9 +264,12 @@ body.dark {
 <a class="button" href="#writing"><span data-zh="翻翻我的手记" data-en="Browse the notes" >翻翻我的手记</span><span aria-hidden="true">↗</span></a>
 <a class="text-link" href="#work"><span data-zh="看看做过的事" data-en="Explore my work" >看看做过的事</span><span aria-hidden="true">↓</span></a>
 </div></div>
-<figure class="bench-portrait">
-<img src="/assets/edition-hd/workbench-960.webp" srcset="/assets/edition-hd/workbench-960.webp 960w, /assets/edition-hd/workbench-1536.webp 1536w" sizes="(max-width: 680px) calc(100vw - 28px), (max-width: 1280px) 48vw, 590px" width="960" height="640" decoding="async" fetchpriority="high" alt="">
-<figcaption><span data-zh="电气工程 · AI · 个人项目" data-en="Electrical engineering · AI · Personal projects" >电气工程 · AI · 个人项目</span></figcaption>
+<figure class="hero-avatar">
+<img src="/assets/portrait/young-540.webp"
+     srcset="/assets/portrait/young-540.webp 540w, /assets/portrait/young-1080.webp 1080w, /assets/portrait/young-2160.webp 2160w"
+     sizes="(max-width: 680px) min(100vw - 28px, 338px), 360px"
+     width="540" height="960" decoding="async" fetchpriority="high" alt="Young">
+<figcaption><a href="/assets/portrait/young-2160.webp"><span data-zh="查看 4K 头像" data-en="View 4K portrait" >查看 4K 头像</span> ↗</a></figcaption>
 </figure></section>
 <section class="section" id="writing">
 <span id="collection" class="section-alias" aria-hidden="true"></span>

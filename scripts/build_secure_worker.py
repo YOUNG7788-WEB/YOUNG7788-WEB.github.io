@@ -38,6 +38,7 @@ def build(output_root=ROOT):
  original_photos = {
   '/assets/articles/20261122/aws-sydney-night.webp',
   '/assets/articles/20261122/aws-sydney-night-en.webp',
+  '/assets/portrait/young-2160.webp',
  }
  # The lightweight rendition ships with the Worker. HiDPI originals use the same
  # fixed, allowlisted origin as other large public photographs.
