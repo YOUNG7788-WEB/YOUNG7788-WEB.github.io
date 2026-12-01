@@ -70,3 +70,13 @@ footer a:hover{text-decoration:underline}
  .related-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Share the cover palette with the notebook shelf. */
+:root{--paper:#f2eee4;--surface:#faf7ef;--ink:#23221f;--muted:#615b52;--line:#d0c7b9;--soft:#e9e0d3;--focus:#824130;--signal:#e8c8a7;--signal-ink:#39291f}
+body.dark{--paper:#211f1e;--surface:#2b2825;--ink:#f3eadd;--muted:#c8baab;--line:#534940;--soft:#382f2a;--focus:#f0b891}
+.article-cover{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:3px}
+.article-cover h1{font-family:Georgia,"Songti SC",STSong,"Noto Serif CJK SC",serif;font-weight:600}
+.article-deck,.article-meta,.back{color:var(--muted)}
+.article-category{color:var(--focus)}
+.article-art,.brand b,.toc,.related-grid a{border-radius:3px}
+.progress{background:#a45c43}

@@ -142,17 +142,11 @@ def render_article(item, language):
     toc_links = ''.join(f'<a href="#{ident}">{escape(name)}</a>' for ident, name in toc)
     if not toc_links:
         toc_links = f'<a href="#body">{label("从头读起", "Start reading")}</a>'
-    art = covers['article-' + item['id']]
-    if english:
-        cover_path = f'assets/covers-en/{item["id"]}.webp'
-        if not (source / cover_path).is_file():
-            raise ValueError('Missing English cover: ' + cover_path)
-        art_url = '/' + cover_path
-        width, height = 768, 512
-    else:
-        cover_path = item['image']
-        art_url = art['thumb']
-        width, height = 1200, 800
+    cover_path = f'assets/edition/{item["id"]}.webp'
+    if not (source / cover_path).is_file():
+        raise ValueError('Missing edition cover: ' + cover_path)
+    art_url = '/' + cover_path
+    width, height = 768, 512
     category = next(c[language] for c in cats if c['id'] == item['category'])
     minutes = max(1, (len(text.split()) + 219) // 220 if english else (len(text) + 449) // 450)
     duration = label(f'约 {minutes} 分钟', f'{minutes} min read')
