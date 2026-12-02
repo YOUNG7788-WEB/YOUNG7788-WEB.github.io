@@ -1,110 +1,110 @@
 {
-  "design": "Young’s Notebook · Editorial shelf",
+  "design": "Night Flights · Night journal",
   "content_latest_date": "2026-11-14",
   "articles": 19,
   "unique_covers": 19,
-  "lite_index_html_bytes": 8687,
+  "lite_index_html_bytes": 8575,
   "homepage_blocking_external_files": 0,
   "article_html_bytes": {
-    "a-share-quant-research": 23966,
-    "garden-origin": 13508,
-    "x-notes": 13517,
-    "my-path": 13230,
-    "night-talk": 14654,
-    "engineering-study": 13530,
-    "study-rhythm": 13386,
-    "vps-review": 31341,
-    "touchpad-review": 13511,
-    "system-maintenance": 13744,
-    "ai-workflow": 13795,
-    "website-build": 13886,
-    "briefing-process": 13759,
-    "parallel-universe": 13700,
-    "night-video": 13600,
-    "creative-reading": 13347,
-    "network-life": 13272,
-    "f1-business": 14850,
-    "contact-me": 12906
+    "a-share-quant-research": 22120,
+    "garden-origin": 11439,
+    "x-notes": 11433,
+    "my-path": 11173,
+    "night-talk": 12598,
+    "engineering-study": 11417,
+    "study-rhythm": 11298,
+    "vps-review": 29461,
+    "touchpad-review": 11472,
+    "system-maintenance": 11669,
+    "ai-workflow": 11699,
+    "website-build": 11803,
+    "briefing-process": 11660,
+    "parallel-universe": 11600,
+    "night-video": 11516,
+    "creative-reading": 11293,
+    "network-life": 11120,
+    "f1-business": 12932,
+    "contact-me": 10880
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 75000,
-  "homepage_gzip_bytes_for_comparison": 18466,
+  "homepage_required_html_bytes": 64561,
+  "homepage_gzip_bytes_for_comparison": 16676,
   "responsive_covers": {
     "a-share-quant-research": {
-      "webp_960_bytes": 84218,
-      "webp_1536_bytes": 259472
+      "webp_960_bytes": 48770,
+      "webp_1536_bytes": 120492
     },
     "garden-origin": {
-      "webp_960_bytes": 81822,
-      "webp_1536_bytes": 235182
+      "webp_960_bytes": 23566,
+      "webp_1536_bytes": 47056
     },
     "x-notes": {
-      "webp_960_bytes": 90314,
-      "webp_1536_bytes": 277696
+      "webp_960_bytes": 26050,
+      "webp_1536_bytes": 48658
     },
     "my-path": {
-      "webp_960_bytes": 90064,
-      "webp_1536_bytes": 284250
+      "webp_960_bytes": 18192,
+      "webp_1536_bytes": 35130
     },
     "night-talk": {
-      "webp_960_bytes": 88900,
-      "webp_1536_bytes": 262752
+      "webp_960_bytes": 13962,
+      "webp_1536_bytes": 26052
     },
     "engineering-study": {
-      "webp_960_bytes": 90584,
-      "webp_1536_bytes": 279428
+      "webp_960_bytes": 18348,
+      "webp_1536_bytes": 38084
     },
     "study-rhythm": {
-      "webp_960_bytes": 131506,
-      "webp_1536_bytes": 326664
+      "webp_960_bytes": 20036,
+      "webp_1536_bytes": 44320
     },
     "vps-review": {
-      "webp_960_bytes": 92166,
-      "webp_1536_bytes": 207026
+      "webp_960_bytes": 20894,
+      "webp_1536_bytes": 44160
     },
     "touchpad-review": {
-      "webp_960_bytes": 70692,
-      "webp_1536_bytes": 240430
+      "webp_960_bytes": 16276,
+      "webp_1536_bytes": 32722
     },
     "system-maintenance": {
-      "webp_960_bytes": 89104,
-      "webp_1536_bytes": 245230
+      "webp_960_bytes": 15886,
+      "webp_1536_bytes": 33048
     },
     "ai-workflow": {
-      "webp_960_bytes": 59368,
-      "webp_1536_bytes": 277142
+      "webp_960_bytes": 25210,
+      "webp_1536_bytes": 49768
     },
     "website-build": {
-      "webp_960_bytes": 98166,
-      "webp_1536_bytes": 269582
+      "webp_960_bytes": 20918,
+      "webp_1536_bytes": 42498
     },
     "briefing-process": {
-      "webp_960_bytes": 122058,
-      "webp_1536_bytes": 343072
+      "webp_960_bytes": 18250,
+      "webp_1536_bytes": 34966
     },
     "parallel-universe": {
-      "webp_960_bytes": 94632,
-      "webp_1536_bytes": 267584
+      "webp_960_bytes": 33552,
+      "webp_1536_bytes": 59606
     },
     "night-video": {
-      "webp_960_bytes": 144540,
-      "webp_1536_bytes": 356782
+      "webp_960_bytes": 34626,
+      "webp_1536_bytes": 61422
     },
     "creative-reading": {
-      "webp_960_bytes": 79258,
-      "webp_1536_bytes": 229054
+      "webp_960_bytes": 46408,
+      "webp_1536_bytes": 102702
     },
     "network-life": {
-      "webp_960_bytes": 96118,
-      "webp_1536_bytes": 266276
+      "webp_960_bytes": 30258,
+      "webp_1536_bytes": 59312
     },
     "f1-business": {
-      "webp_960_bytes": 42218,
-      "webp_1536_bytes": 108674
+      "webp_960_bytes": 23880,
+      "webp_1536_bytes": 44212
     },
     "contact-me": {
-      "webp_960_bytes": 86708,
-      "webp_1536_bytes": 256500
+      "webp_960_bytes": 16148,
+      "webp_1536_bytes": 33110
     }
   },
   "external_runtime_dependencies": 0,
