@@ -8,7 +8,7 @@ PREVIEW_SIZES = '(max-width: 680px) calc(100vw - 34px), 440px'
 
 
 def cover_files(article_id):
-    prefix = f'assets/edition-hd/{article_id}'
+    prefix = f'assets/night-prints/{article_id}'
     return f'{prefix}-960.webp', f'{prefix}-1536.webp'
 
 

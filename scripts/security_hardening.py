@@ -24,7 +24,7 @@ def policy_for(html):
 def harden_page(html):
     html=re.sub(r'<meta\b[^>]*(?:http-equiv=[\"\']Content-Security-Policy[\"\']|name=[\"\']referrer[\"\'])[^>]*>','',html,flags=re.I)
     policy=policy_for(html)
-    tags='<meta http-equiv="Content-Security-Policy" content="'+escape(policy,quote=True)+'"><meta name="referrer" content="no-referrer">'
+    tags='<meta http-equiv="Content-Security-Policy" content="'+escape(policy,quote=True)+'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">'
     html,n=re.subn(r'(<meta\s+charset=[\"\']?utf-8[\"\']?\s*>)',lambda m:m[1]+tags,html,count=1,flags=re.I)
     if n!=1:raise ValueError('Missing charset declaration')
     return html
@@ -32,8 +32,8 @@ def harden_page(html):
 def harden(out):
     out=Path(out);manifest=json.loads((out/'publish-manifest.json').read_text())
     missing='''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>找不到页面 · Young</title><style>*{box-sizing:border-box}body{margin:0;padding:20px;background:#f5f3eb;color:#192622;font:16px/1.7 system-ui}main{max-width:670px;margin:12vh auto;padding:clamp(24px,7vw,64px);background:#172625;color:#f7f7e9;border-radius:12px}code,a{color:#dce99c}h1{font-size:clamp(30px,8vw,56px);line-height:1.1;margin:12px 0}nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}</style></head>
-<body><main><code>404</code><h1>找不到这一页。</h1><p lang="en">This page could not be found.</p><nav><a href="/index.html">← 回首页</a><a href="/index.html?lang=en" lang="en">English home</a><a href="/lite.html">省流目录</a></nav></main></body></html>'''
+<title>找不到页面 · Young</title><style>*{box-sizing:border-box}body{margin:0;padding:20px;background:#101529;color:#f3f1ff;font:16px/1.7 system-ui}main{max-width:670px;margin:12vh auto;padding:clamp(24px,7vw,64px);background:#191e36;color:#f3f1ff;border-left:2px solid #c4b7ff}code,a{color:#b9eed6}h1{font-family:Georgia,KaiTi,serif;font-size:clamp(30px,8vw,56px);line-height:1.1;margin:12px 0}nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}</style></head>
+<body><main><code>404</code><h1>找不到这一页。</h1><p lang="en">This page could not be found.</p><nav><a href="/index.html">回夜航首页</a><a href="/index.html?lang=en" lang="en">English home</a><a href="/lite.html">省流目录</a></nav></main></body></html>'''
     (out/'404.html').write_text(missing,encoding='utf-8')
     if '404.html' not in manifest:manifest.append('404.html')
     (out/'publish-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False))

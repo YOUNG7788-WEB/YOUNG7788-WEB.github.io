@@ -21,7 +21,7 @@ def build(output_root=ROOT):
  resources=set();assets={}
  def add(p,policy=None):
   raw=p.read_bytes();name='/'+p.relative_to(ROOT).as_posix();kind=mimetypes.guess_type(name)[0] or 'application/octet-stream'
-  text=p.suffix in ['.html','.js','.json','.svg','.xml']
+  text=p.suffix in ['.html','.js','.json','.svg','.xml','.txt']
   if p.suffix=='.js':kind='application/javascript'
   if p.name=='feed.xml':kind='application/rss+xml'
   if text and kind!='image/svg+xml':kind+='; charset=utf-8'
@@ -32,7 +32,7 @@ def build(output_root=ROOT):
   parser=Resources();parser.feed(p.read_text())
   if not parser.policy:raise ValueError('Missing prevalidated CSP: '+str(p))
   resources.update(parser.urls);add(p,parser.policy)
- for name in ['app.js','article.js','search-index.json','favicon.svg','feed.xml']:add(ROOT/name)
+ for name in ['app.js','article.js','search-index.json','favicon.svg','feed.xml','robots.txt']:add(ROOT/name)
  # These large photographs are already available at the public origin.
  # Serve them through the existing fixed-origin artwork allowlist.
  original_photos = {
@@ -43,7 +43,7 @@ def build(output_root=ROOT):
  # The lightweight rendition ships with the Worker. HiDPI originals use the same
  # fixed, allowlisted origin as other large public photographs.
  high_resolution = {
-  name for name in resources if name.startswith('/assets/edition-hd/') and name.endswith('-1536.webp')
+  name for name in resources if name.startswith('/assets/night-prints/') and name.endswith('-1536.webp')
  }
  for name in sorted(resources - original_photos - high_resolution):add(ROOT/name.lstrip('/'))
  original=[]

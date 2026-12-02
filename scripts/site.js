@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-try{if(localStorage.getItem('young-theme')==='dark')document.body.classList.add('dark')}catch{}
+try{if(localStorage.getItem('young-theme')==='light')document.documentElement.classList.add('light')}catch{}
 const english=document.documentElement.lang==='en';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 document.documentElement.classList.add('js');

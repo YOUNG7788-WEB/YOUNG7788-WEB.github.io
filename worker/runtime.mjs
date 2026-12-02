@@ -6,6 +6,7 @@ function securityHeaders(contentType, policy = BASE_POLICY) {
     'x-frame-options': 'DENY',
     'x-content-type-options': 'nosniff',
     'referrer-policy': 'no-referrer',
+    'x-robots-tag': 'noindex, nofollow, noarchive',
     'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
     'strict-transport-security': 'max-age=31536000',
     'cross-origin-opener-policy': 'same-origin',

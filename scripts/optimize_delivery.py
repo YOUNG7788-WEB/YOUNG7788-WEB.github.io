@@ -16,8 +16,8 @@ def optimize(data,out,source_root=None):
   for language, prefix in [('zh', '/'), ('en', '/en/')]:
    path=out/prefix.lstrip('/')/'posts'/f'{i["id"]}.html'
    text=path.read_text()
-   heading='Keep reading' if language=='en' else '再翻两页'
-   action='Read next ↗' if language=='en' else '读下一篇 ↗'
+   heading='Keep reading' if language=='en' else '接着读'
+   action='Read next' if language=='en' else '读下一篇'
    cards=''.join(f'<a href="{prefix}posts/{j["id"]}.html"><h3>{escape(j["title"][language])}</h3><span>{action}</span></a>' for j in related)
    section=f'<section class="shell related-notes" aria-label="{heading}"><p>{heading}</p><div class="related-grid">{cards}</div></section>'
    text=text.replace('<div class="shell article-end">',section+'<div class="shell article-end">')

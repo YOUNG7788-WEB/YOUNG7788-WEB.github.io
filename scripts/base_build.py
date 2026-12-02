@@ -4,7 +4,8 @@ The homepage has one renderer: editorial_home.render in build_site.py.
 """
 from pathlib import Path
 from html import escape
-import argparse, hashlib, json, re
+import argparse, base64, hashlib, json, re
+from html.parser import HTMLParser
 from PIL import Image
 from cover_art import ARTICLE_SIZES, cover_files, cover_sources
 
@@ -105,7 +106,7 @@ def head(title, description, path, alternate, lang, image=''):
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<meta name="theme-color" content="#f5f3eb">'
+        '<meta name="theme-color" content="#101529">'
         f'<meta name="description" content="{escape(description)}"><title>{escape(title)}</title>'
         f'<link rel="canonical" href="{root+path}">'
         f'<link rel="alternate" hreflang="{lang}" href="{root+path}">'
@@ -126,14 +127,16 @@ def render_article(item, language):
     home = '/index.html?lang=' + language
     def label(zh, en):
         return en if english else zh
-    brand = label('Young 的手记', "Young’s Notebook")
+    brand = label('夜航手记', 'Night Flights')
     title = item['title'][language]
     summary = item['summary'][language]
     text = item['body'][language]
     body, toc = markdown(text, label('复制', 'Copy'))
     toc_links = ''.join(f'<a href="#{ident}">{escape(name)}</a>' for ident, name in toc)
-    if not toc_links:
-        toc_links = f'<a href="#body">{label("从头读起", "Start reading")}</a>'
+
+    contents = ''
+    if toc_links:
+        contents = f'<details class="toc" open><summary>{label("文中章节", "Chapters")}</summary><nav aria-label="{label("文章目录", "Contents")}">{toc_links}</nav></details>'
     _, large = cover_files(item['id'])
     art_url = '/' + large
     sources = cover_sources(item['id'], ARTICLE_SIZES)
@@ -143,13 +146,13 @@ def render_article(item, language):
     switch = '<a href="/' + alternate + '" lang="' + label('en', 'zh-CN') + '">' + label('English', '中文') + '</a>'
     html = head(title + ' · ' + brand, summary, path, alternate, lang, art_url) + f"""
 <body class="article-page"><a class="skip" href="#body">{label('跳到正文', 'Skip to article')}</a>
-<div class="shell"><header class="topbar article-header"><a class="brand" href="{home}"><b aria-hidden="true">y</b> {brand}</a>
+<div class="shell"><header class="topbar article-header"><a class="brand" href="{home}">Young / {brand}</a>
 <nav class="main-nav" aria-label="{label('主导航', 'Main navigation')}">
 <a href="{home}#writing">{label('所有手记', 'All notes')}</a><a href="/{prefix}lite.html">{label('省流阅读', 'Text-only')}</a>{switch}
 </nav></header></div>
 <main id="main"><header class="shell article-cover">
 <div class="article-cover-inner">
-<a class="back" href="{home}#writing">{label('← 回到手记', '← Back to notes')}</a>
+
 <p class="article-category">{escape(category)}</p><h1>{escape(title)}</h1>
 <p class="article-deck">{escape(summary)}</p>
 <p class="article-meta"><time datetime="{escape(item.get('date', ''))}">{escape(item.get('date', ''))}</time> · {duration}</p>
@@ -159,8 +162,7 @@ def render_article(item, language):
 <figcaption><a href="{art_url}">{label('查看高清封面', 'View full-size cover')} ↗</a></figcaption>
 </figure>
 </header>
-<div class="shell reading-layout"><details class="toc" open><summary>{label('这篇写了什么', 'On this page')} ＋</summary>
-<nav aria-label="{label('文章目录', 'Table of contents')}">{toc_links}</nav></details>
+<div class="shell reading-layout">{contents}
 <article class="story" id="body">{body}</article></div>
 <div class="shell article-end"><a href="{home}#writing">{label('继续读手记 →', 'Read more notes →')}</a></div></main>
 <div class="shell"><footer><span>{brand}</span><a href="mailto:{email}">{email}</a>
@@ -179,7 +181,7 @@ for item in items:
     article_sizes[item['id']] = (out / 'posts' / f"{item['id']}.html").stat().st_size
 
 ids=[i['id'] for i in items]
-legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · Young 的手记</title><style>body{background:#f5f3eb;color:#192622;font:16px/1.7 system-ui;margin:0;padding:24px}main{max-width:540px;margin:13vh auto;background:#172625;color:#f7f7e9;border-radius:12px;padding:clamp(24px,6vw,60px)}a{color:#dce99c}</style></head><body><main><h1>正在打开手记</h1><p><a href="/index.html#writing">← 返回文章目录</a></p></main><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids)+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
+legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · 夜航手记 · Young</title><style>body{background:#101529;color:#f3f1ff;font:16px/1.7 system-ui;margin:0;padding:24px}main{max-width:540px;margin:13vh auto;background:#191e36;color:#f7f7e9;border-left:2px solid #c4b7ff;padding:clamp(24px,6vw,60px)}a{color:#b9eed6}</style></head><body><main><h1>正在打开手记</h1><p><a href="/index.html#writing">返回手记目录</a></p></main><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids)+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
 write('article.html',legacy)
 lite_css = (Path(__file__).with_name('lite.css')).read_text()
 for lang, prefix in [('zh', ''), ('en', 'en/')]:
@@ -191,8 +193,8 @@ for lang, prefix in [('zh', ''), ('en', 'en/')]:
     other_lang = 'zh-CN' if english else 'en'
     switch_label = '中文' if english else 'English'
     title = 'Text-only index' if english else '省流目录'
-    brand = "Young’s Notebook" if english else 'Young 的手记'
-    back = '← Notebook home' if english else '← 手记首页'
+    brand = 'Night Flights' if english else '夜航手记'
+    back = 'Night Flights' if english else '夜航首页'
     topic_label = 'Topics' if english else '栏目'
     links = ''.join(f'<a href="#{c["id"]}">{escape(c[lang])}</a>' for c in cats)
     sections = []
@@ -209,7 +211,7 @@ for lang, prefix in [('zh', ''), ('en', 'en/')]:
         sections.append(f'<section id="{category["id"]}"><h2>{escape(category[lang])}</h2>{"".join(notes)}</section>')
     lite = f"""<!doctype html><html lang="{locale}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · {brand}</title>
-<meta name="theme-color" content="#f5f3eb"><link rel="canonical" href="{root}{path}">
+<meta name="theme-color" content="#101529"><link rel="canonical" href="{root}{path}">
 <link rel="alternate" hreflang="{other_lang}" href="{root.rstrip('/')}{alternate}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>{lite_css}</style></head>
 <body><header><nav aria-label="{brand}"><a href="{home}">{back}</a><a href="{alternate}" lang="{other_lang}">{switch_label}</a></nav>
@@ -219,8 +221,36 @@ for lang, prefix in [('zh', ''), ('en', 'en/')]:
     if not english:
         lite_bytes = len(lite.encode())
 
-write('search-index.json',json.dumps([{'id':i['id'],'text':i['title']['zh']+' '+i['summary']['zh']+' '+i['body']['zh'],'text_en':i['title']['en']+' '+i['summary']['en']+' '+i['body']['en']} for i in items],ensure_ascii=False,separators=(',',':')))
-budget={'design':'Young’s Notebook · Editorial shelf','content_latest_date':max(i.get('date','') for i in items),'articles':len(items),'unique_covers':unique_covers,'lite_index_html_bytes':lite_bytes,'homepage_blocking_external_files':0,'article_html_bytes':article_sizes,'notes':'Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.'}
+# The public search hint contains hashed character trigrams, never whole stories.
+class VisibleText(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, value):
+        self.parts.append(value)
+
+
+def search_hint(page):
+    parser = VisibleText()
+    parser.feed(page.split('<article class="story" id="body">', 1)[1].split('</article>', 1)[0])
+    words = ' '.join(' '.join(parser.parts).lower().split())
+    bits = bytearray(2048)
+    for n in (1, 2, 3):
+        for start in range(len(words) - n + 1):
+            h = 0
+            for c in words[start:start+n]:
+                h = (h * 31 + ord(c)) & 16383
+            bits[h // 8] |= 1 << (h % 8)
+    return base64.b64encode(bits).decode('ascii')
+
+
+hints = {}
+for ident in ids:
+    hints[ident] = {lang: search_hint((out / prefix / 'posts' / (ident + '.html')).read_text())
+                    for lang, prefix in [('zh', ''), ('en', 'en')]}
+write('search-index.json', json.dumps(hints, separators=(',', ':')))
+budget={'design':'Night Flights · Night journal','content_latest_date':max(i.get('date','') for i in items),'articles':len(items),'unique_covers':unique_covers,'lite_index_html_bytes':lite_bytes,'homepage_blocking_external_files':0,'article_html_bytes':article_sizes,'notes':'Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.'}
 write('performance-budget.json',json.dumps(budget,ensure_ascii=False,indent=2)+'\n')
 for path in files:
     if path.endswith(('.html','.json')):
