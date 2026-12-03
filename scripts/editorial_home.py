@@ -38,7 +38,6 @@ def render(data, root, out):
     sections = [('work','项目','Projects'), ('writing','手记','Journal'), ('now','近况','Now'), ('about','关于','About'), ('contact','联系','Contact')]
     nav = ''.join(tr('a', zh, en, f'href="#{ident}"') for ident, zh, en in sections)
     projects = [
-        ('parallel-universe', '虚构出版', 'Fiction', '多出来的那一小时', 'The extra hour', '假如一天有 25 个小时，第二天的报纸会登什么？我把这个设定做成了一份可以翻阅、检索和收藏的报纸。', 'What makes tomorrow’s paper in a world with a 25-hour day? I built a newspaper for that world, with stories to browse, search and save.'),
         ('a-share-quant-research', '量化研究', 'Research', '回测里的盲点', 'Blind spots in a backtest', '一条策略跑出好看的曲线时，我最该查哪一行数据？这是我和 AI 核对规则、假设和模拟结果的记录。', 'When a strategy produces a beautiful curve, which row should I check first? My notes on testing rules, assumptions and simulated results with AI.'),
         ('night-video', '影像', 'Film', '五座城市亮灯之后', 'Five cities after dark', '我把五座城市放在同一段夜色里，试着让灯光的变化带着画面往前走。', 'I put five cities into a single night and tried letting their changing light carry the film.')
     ]

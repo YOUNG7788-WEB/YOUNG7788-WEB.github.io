@@ -1,9 +1,9 @@
 {
   "design": "Night Flights · Night journal",
   "content_latest_date": "2026-11-14",
-  "articles": 19,
-  "unique_covers": 19,
-  "lite_index_html_bytes": 8575,
+  "articles": 18,
+  "unique_covers": 18,
+  "lite_index_html_bytes": 8291,
   "homepage_blocking_external_files": 0,
   "article_html_bytes": {
     "a-share-quant-research": 24458,
@@ -16,19 +16,18 @@
     "vps-review": 32057,
     "touchpad-review": 13772,
     "system-maintenance": 13969,
-    "ai-workflow": 13999,
+    "ai-workflow": 13948,
     "website-build": 14103,
     "briefing-process": 13960,
-    "parallel-universe": 13900,
-    "night-video": 13816,
-    "creative-reading": 13593,
+    "night-video": 13609,
+    "creative-reading": 13461,
     "network-life": 13420,
     "f1-business": 15232,
     "contact-me": 13180
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 64561,
-  "homepage_gzip_bytes_for_comparison": 16676,
+  "homepage_required_html_bytes": 61904,
+  "homepage_gzip_bytes_for_comparison": 16221,
   "responsive_covers": {
     "a-share-quant-research": {
       "webp_960_bytes": 48770,
@@ -82,10 +81,6 @@
       "webp_960_bytes": 18250,
       "webp_1536_bytes": 34966
     },
-    "parallel-universe": {
-      "webp_960_bytes": 33552,
-      "webp_1536_bytes": 59606
-    },
     "night-video": {
       "webp_960_bytes": 34626,
       "webp_1536_bytes": 61422
@@ -117,5 +112,5 @@
     "Covers offer 960w and 1536w WebP to match layout width and screen density; titles remain localized HTML.",
     "No mainland availability assertion without actual mainland-node evidence."
   ],
-  "csp_protected_pages": 43
+  "csp_protected_pages": 41
 }

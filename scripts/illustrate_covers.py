@@ -302,24 +302,6 @@ def briefing(a):
     a.oval(350,248,12,12,'#b89bc3');a.ring(350,248,8,8,INK,.7)
 
 
-def newspaper(a):
-    shape=[(105,114),(274,124),(405,88),(466,288),(315,332),(145,309)]
-    a.poly([(x+8,y+10) for x,y in shape],INK)
-    a.poly([shape[i] for i in [0,1,4,5]],PAPER)
-    a.poly([shape[i] for i in [1,2,3,4]],'#a8b1b9')
-    for u in np.linspace(0,1,23):
-        x=126+134*u
-        a.stroke([(x,136+u*7),(x+3,151+u*7)],INK,2.4)
-    a.poly([(130,163),(258,169),(270,234),(143,226)],INK)
-    a.oval(201,200,20,20,AMBER);a.ring(201,200,34,7,LILAC,2,0,360,-22)
-    for k in range(8):
-        a.stroke([(149+k*1.5,244+6*k),(266+k*1.5,249+6*k)],TEAL,1.3)
-    for k in range(22):
-        a.stroke([(290+k*1.7,136+7.5*k),(391+k*1.7-(k%4)*5,109+7.5*k)],INK,1.4)
-    a.oval(451,85,28,28,MINT)
-    a.ring(451,85,51,9,PAPER,2,0,360,-16)
-
-
 def film(a):
     # Perspective film travels through five miniature skylines.
     for frame in range(5):
@@ -414,7 +396,6 @@ DESIGNS = {
     'ai-workflow':('#19253d','#3f526b',(275,220),ai_flow),
     'website-build':('#34364f','#7e7a87',(392,129),website),
     'briefing-process':('#303950','#836d83',(404,138),briefing),
-    'parallel-universe':('#292f50','#716282',(394,102),newspaper),
     'night-video':('#2b3e56','#82738c',(356,173),film),
     'creative-reading':('#314357','#708780',(338,220),vinyl),
     'network-life':('#1d3041','#51696d',(290,195),neighborhood),

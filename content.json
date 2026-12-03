@@ -237,8 +237,8 @@
         "en": "When AI says a project is done, I ask for the link, the file and whether it opens on a phone."
       },
       "body": {
-        "zh": "我现在跟 AI 做项目，最常问的是三句话。链接在哪儿？文件在哪儿？手机能打开吗？做《平行宇宙报社》的时候，聊到“搜索”和“收藏”都挺顺。真能搜出一篇报纸、刷新后还找得到收藏，那才是我想要的东西。\n\n所以开工时我会先把材料摊开，说清楚要保留什么，最后我打算怎么用。报社要能离线读，网站改完要有能点开的地址。说到这个份上，我自己也知道收尾时该检查哪里了。\n\n我自己过三关：东西做出来，关键功能试过，再看真实设备上能不能用。比如手机在国内直连成功一次，只能记这一次。要说几个运营商都行，就得实际测。续费也一样，看到提醒邮件，我还要去账单看有没有扣款。\n\n所以我想多留过程记录。AI 帮我把一个点子往前推，我负责把要做的事说清楚，也负责去现场看看它到底推到了哪里。",
-        "en": "I keep coming back to three questions when I build with AI. Where’s the link? Where’s the file? Can I open it on my phone? Search and bookmarks sounded straightforward in our conversations about the parallel-universe newspaper. I wanted to find an actual story and still see my bookmark after a refresh.\n\nAt the start I lay out the material, say what needs to survive the edit and describe how I’ll use the result. The newspaper needs to read offline. A redesigned site needs an address I can open. Once I’ve said that out loud, I know what to try at the end.\n\nI check three things: I have something, I've tried its main functions, and it works on a real device. One direct connection from my phone in China is one result. Covering multiple carriers takes separate tests. Same with a renewal: after reading the reminder I still have to look at the actual bill.\n\nThat's the process I want to write down. AI helps move an idea forward. I have to say what I'm after and go see how far it got."
+        "zh": "我现在跟 AI 做项目，最常问的是三句话。链接在哪儿？文件在哪儿？手机能打开吗？做这个网站时，我会在手机上搜一篇手记，点进去，再切成英文，看看能不能从头读到尾。\n\n所以开工时我会先把材料摊开，说清楚要保留什么，最后我打算怎么用。比如改网站，交到手里的应该是能点开的地址。说到这个份上，我自己也知道收尾时该检查哪里了。\n\n我自己过三关：东西做出来，关键功能试过，再看真实设备上能不能用。比如手机在国内直连成功一次，只能记这一次。要说几个运营商都行，就得实际测。续费也一样，看到提醒邮件，我还要去账单看有没有扣款。\n\n所以我想多留过程记录。AI 帮我把一个点子往前推，我负责把要做的事说清楚，也负责去现场看看它到底推到了哪里。",
+        "en": "I keep coming back to three questions when I build with AI. Where’s the link? Where’s the file? Can I open it on my phone? On this site, I try finding a note, opening it and switching to English to see if I can read it all the way through.\n\nAt the start I lay out the material, say what needs to survive the edit and describe how I’ll use the result. For a website redesign, I want an address I can open. Once I’ve said that out loud, I know what to try at the end.\n\nI check three things: I have something, I've tried its main functions, and it works on a real device. One direct connection from my phone in China is one result. Covering multiple carriers takes separate tests. Same with a renewal: after reading the reminder I still have to look at the actual bill.\n\nThat's the process I want to write down. AI helps move an idea forward. I have to say what I'm after and go see how far it got."
       },
       "status": "published"
     },
@@ -283,26 +283,6 @@
       "status": "published"
     },
     {
-      "id": "parallel-universe",
-      "category": "creative",
-      "date": "2026-11-14",
-      "featured": true,
-      "placeholder": false,
-      "title": {
-        "zh": "平行宇宙报社：给不存在的世界排一期报",
-        "en": "Parallel Universe Press"
-      },
-      "summary": {
-        "zh": "写给一天有 25 小时的世界，也要让读者能搜索、收藏和离线读报。",
-        "en": "A paper for a 25-hour world with search, favorites and offline reading."
-      },
-      "body": {
-        "zh": "一天要是多出一个小时，明天的报纸会登什么？我拿这个问题做了一期《25 小时世界》。写到普通人的一天，才发现封面上多印一个数字远远不够。我得翻回设定，看看这条新闻放在那个世界里到底讲不讲得通。\n\n接着轮到读报的小事。输入一个词能搜到哪篇，收藏一篇再刷新还在不在，断网后还能往下读几页。把手机拿起来看，标题挤不挤也就有了答案。世界可以是虚构的，这几下操作可得真的好用。\n\n项目上线过，原站也留着。不同地区的访问当时没测够，我只按自己验证过的范围记。做这个最好玩的是，一个点子在聊天框里好像已经快完成了，真放进网页才开始冒出具体问题。后来回头看，我最想留的也正是这些问题。",
-        "en": "What makes tomorrow’s paper in a world with one extra hour a day? I built an issue called *25-Hour World* around that question. Once I started writing about ordinary routines, the number on the cover felt like the easy part. I kept going back to the premise to see whether a story made sense there.\n\nThen came the small business of reading a paper. What turned up when I searched for a word? Would a saved story survive a refresh? How far could I read offline? Picking up my phone answered the question about cramped headlines. The world could be imaginary. Reading it had to work.\n\nThe project went live and I kept the original site. I hadn't tested access across enough regions, so I wrote down only what I'd checked. The fun part was seeing an idea that felt almost finished in a chat start producing real problems once it became a webpage. Those are the parts I most wanted to keep a record of."
-      },
-      "status": "published"
-    },
-    {
       "id": "night-video",
       "category": "creative",
       "date": "2026-11-14",
@@ -317,8 +297,8 @@
         "en": "Five cities at night, bilingual subtitles and several covers. The video files are gone. This is the record of making it."
       },
       "body": {
-        "zh": "给《追夜》上双语字幕时，两行字放在编辑器里读着都顺。放回五座城市的夜景里随镜头一走，才知道观众有没有时间读完。画面、字幕、封面、标题和各平台文案，我都来回改过几轮。\n\n剪完还要回头查素材来源和版权，看看封面一眼能不能读懂，发布文案跟成片是否对得上。资料我可以预先理齐，真正上传的那一下，我留给自己按。\n\n后来我把成片、素材、缓存和备份都清掉了。是我自己决定的，空间留给下一件事。《平行宇宙报社》按原先的决定保留，它是另一个项目。这里还有《追夜》的制作记录。过阵子想知道当时怎么剪的，我翻这一篇，比翻十份名字都差不多的备份省心。",
-        "en": "Both lines of the bilingual captions for After Dark read easily in the editor. Playing them over the night footage from five cities told me whether anyone had time to finish reading. I went through several rounds of footage, captions, covers, titles and copy for each platform.\n\nAfter the cut I still had to check the sources and rights, see whether the cover made sense at a glance and make sure the descriptions matched the film. I could get the release material ready in advance. I kept the upload button for myself.\n\nLater I cleared the finished video, footage, cache and backups. I chose to free up the space for the next thing. I kept Parallel Universe Press as planned. It was a separate project. “After Dark” has this process note. When I want to remember how I cut it, one page is easier to look through than ten backups with nearly identical names."
+        "zh": "给《追夜》上双语字幕时，两行字放在编辑器里读着都顺。放回五座城市的夜景里随镜头一走，才知道观众有没有时间读完。画面、字幕、封面、标题和各平台文案，我都来回改过几轮。\n\n剪完还要回头查素材来源和版权，看看封面一眼能不能读懂，发布文案跟成片是否对得上。资料我可以预先理齐，真正上传的那一下，我留给自己按。\n\n后来我把成片、素材、缓存和备份都清掉了。是我自己决定的，空间留给下一件事。这里还有《追夜》的制作记录。过阵子想知道当时怎么剪的，我翻这一篇，比翻十份名字都差不多的备份省心。",
+        "en": "Both lines of the bilingual captions for After Dark read easily in the editor. Playing them over the night footage from five cities told me whether anyone had time to finish reading. I went through several rounds of footage, captions, covers, titles and copy for each platform.\n\nAfter the cut I still had to check the sources and rights, see whether the cover made sense at a glance and make sure the descriptions matched the film. I could get the release material ready in advance. I kept the upload button for myself.\n\nLater I cleared the finished video, footage, cache and backups. I chose to free up the space for the next thing. “After Dark” has this process note. When I want to remember how I cut it, one page is easier to look through than ten backups with nearly identical names."
       },
       "status": "published"
     },
