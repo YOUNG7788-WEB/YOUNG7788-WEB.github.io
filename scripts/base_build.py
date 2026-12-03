@@ -111,7 +111,7 @@ def head(title, description, path, alternate, lang, image=''):
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-        '<meta name="theme-color" content="#101529">'
+        '<meta name="theme-color" content="#eef1eb">'
         f'<meta name="description" content="{escape(description)}"><title>{escape(title)}</title>'
         f'<link rel="canonical" href="{root+path}">'
         f'<link rel="alternate" hreflang="{lang}" href="{root+path}">'
@@ -141,7 +141,8 @@ def render_article(item, language):
 
     contents = ''
     if toc_links:
-        contents = f'<details class="toc"><summary>{label("文中章节", "Chapters")}</summary><nav aria-label="{label("文章目录", "Contents")}">{toc_links}</nav></details>'
+        contents = f'<details class="toc" id="contents"><summary>{label("文中章节", "Chapters")}</summary><nav aria-label="{label("文章目录", "Contents")}">{toc_links}</nav></details>'
+    contents_link = f'<a href="#contents">{label("目录", "Contents")}</a>' if toc_links else ''
     _, large = cover_files(item['id'])
     art_url = '/' + large
     sources = cover_sources(item['id'], ARTICLE_SIZES)
@@ -151,27 +152,26 @@ def render_article(item, language):
     switch = '<a href="/' + alternate + '" lang="' + label('en', 'zh-CN') + '">' + label('English', '中文') + '</a>'
     html = head(title + ' · ' + brand, summary, path, alternate, lang, art_url) + f"""
 <body class="article-page"><a class="skip" href="#body">{label('跳到正文', 'Skip to article')}</a>
-<div class="shell"><header class="topbar article-header"><a class="brand" href="{home}">Young / {brand}</a>
+<div class="shell"><header class="topbar article-header"><a class="brand" href="{home}">Young<span aria-hidden="true">.</span></a>
 <nav class="main-nav" aria-label="{label('主导航', 'Main navigation')}">
-<a href="{home}#writing">{label('所有手记', 'All notes')}</a><a href="/{prefix}lite.html">{label('省流阅读', 'Text-only')}</a>{switch}
+<a href="{home}#writing">{label('手记', 'Journal')}</a>{contents_link}{switch}
 </nav></header></div>
 <main id="main"><header class="shell article-cover">
 <div class="article-cover-inner">
 
-<p class="article-category">{escape(category)}</p><h1>{escape(title)}</h1>
-<p class="article-deck">{escape(summary)}</p>
-<p class="article-meta"><time datetime="{escape(item.get('date', ''))}">{escape(item.get('date', ''))}</time> · {duration}</p>
+<p class="article-meta"><span class="article-category">{escape(category)}</span><time datetime="{escape(item.get('date', ''))}">{escape(item.get('date', ''))}</time><span>{duration}</span></p>
+<h1>{escape(title)}</h1><p class="article-deck">{escape(summary)}</p>
 </div>
 <figure class="article-figure">
 <img class="article-art" {sources} width="960" height="640" alt="" decoding="async" fetchpriority="high">
-<figcaption><a href="{art_url}">{label('查看高清封面', 'View full-size cover')} ↗</a></figcaption>
+<figcaption><a href="{art_url}">{label('查看高清封面', 'View full-size cover')}</a></figcaption>
 </figure>
 </header>
 <div class="shell reading-layout">{contents}
 <article class="story" id="body">{body}</article></div>
-<div class="shell article-end"><a href="{home}#writing">{label('继续读手记 →', 'Read more notes →')}</a></div></main>
+<div class="shell article-end"><a href="{home}#writing">{label('继续读手记', 'Read more notes')}</a></div></main>
 <div class="shell"><footer><span>{brand}</span><a href="mailto:{email}">{email}</a>
-<a href="#main">{label('返回顶部 ↑', 'Back to top ↑')}</a></footer></div><div class="progress" aria-hidden="true"></div>
+<a href="/{prefix}lite.html">{label("省流目录", "Text-only index")}</a><a href="#main">{label('返回顶部', 'Back to top')}</a></footer></div><div class="progress" aria-hidden="true"></div>
 <button class="back-top" type="button" aria-label="{label('回到顶部', 'Back to top')}" hidden>↑</button>
 <script>{js}</script></body></html>"""
     write(path, html)
@@ -186,7 +186,7 @@ for item in items:
     article_sizes[item['id']] = (out / 'posts' / f"{item['id']}.html").stat().st_size
 
 ids=[i['id'] for i in items]
-legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · 夜航手记 · Young</title><style>body{background:#101529;color:#f3f1ff;font:16px/1.7 system-ui;margin:0;padding:24px}main{max-width:540px;margin:13vh auto;background:#191e36;color:#f7f7e9;border-left:2px solid #c4b7ff;padding:clamp(24px,6vw,60px)}a{color:#b9eed6}</style></head><body><main><h1>正在打开手记</h1><p><a href="/index.html#writing">返回手记目录</a></p></main><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids)+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
+legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · 夜航手记 · Young</title><style>body{background:#eef1eb;color:#12241e;font:16px/1.7 system-ui;margin:0;padding:24px}main{max-width:540px;margin:13vh auto;background:#e4ebe2;color:#12241e;border-left:2px solid #a83a17;padding:clamp(24px,6vw,60px)}a{color:#255846}</style></head><body><main><h1>正在打开手记</h1><p><a href="/index.html#writing">返回手记目录</a></p></main><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids)+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
 write('article.html',legacy)
 lite_css = (Path(__file__).with_name('lite.css')).read_text()
 for lang, prefix in [('zh', ''), ('en', 'en/')]:
@@ -216,7 +216,7 @@ for lang, prefix in [('zh', ''), ('en', 'en/')]:
         sections.append(f'<section id="{category["id"]}"><h2>{escape(category[lang])}</h2>{"".join(notes)}</section>')
     lite = f"""<!doctype html><html lang="{locale}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · {brand}</title>
-<meta name="theme-color" content="#101529"><link rel="canonical" href="{root}{path}">
+<meta name="theme-color" content="#eef1eb"><link rel="canonical" href="{root}{path}">
 <link rel="alternate" hreflang="{other_lang}" href="{root.rstrip('/')}{alternate}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>{lite_css}</style></head>
 <body><header><nav aria-label="{brand}"><a href="{home}">{back}</a><a href="{alternate}" lang="{other_lang}">{switch_label}</a></nav>

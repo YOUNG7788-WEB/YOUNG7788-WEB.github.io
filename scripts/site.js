@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-try{if(localStorage.getItem('young-theme')==='light')document.documentElement.classList.add('light')}catch{}
+try{if(localStorage.getItem('young-theme')==='dark')document.documentElement.classList.add('dark')}catch{}
 const english=document.documentElement.lang==='en';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 document.documentElement.classList.add('js');
@@ -16,6 +16,7 @@ if (toc) {
   const updateContents = () => { toc.open = !singleColumn.matches; };
   updateContents();
   singleColumn.addEventListener('change', updateContents);
+  $('a[href="#contents"]')?.addEventListener('click', () => { toc.open = true; });
   toc.addEventListener('click', event => {
     if (singleColumn.matches && event.target.closest('a')) toc.open = false;
   });

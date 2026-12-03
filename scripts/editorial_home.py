@@ -21,7 +21,7 @@ def note_entry(item, category):
     title, summary = item['title'], item['summary']
     keywords = escape(' '.join([*title.values(), *summary.values(), category['zh'], category['en']]), quote=True)
     return f'''<article class="note-card" data-id="{ident}" data-category="{category['id']}" data-search="{keywords}">
-      <a href="{link(ident)}"><img {cover_sources(ident, '(max-width: 720px) 88vw, 26vw')} width="960" height="640" loading="lazy" alt="">
+      <a href="{link(ident)}"><img {cover_sources(ident, '(max-width: 720px) 88vw, 38vw')} width="960" height="640" loading="lazy" alt="">
       <div class="note-info"><div class="byline">{tr('span', category['zh'], category['en'], 'class="cat"')}<time datetime="{item['date']}">{item['date']}</time></div>
       {tr('h3', title['zh'], title['en'])}{tr('p', summary['zh'], summary['en'], 'class="row-summary"')}</div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog">{tr('span','速览','Preview')}</button></article>'''
@@ -31,37 +31,38 @@ def render(data, root, out):
     items = [i for i in data['items'] if i.get('status') == 'published' and not i.get('placeholder')]
     cats = sorted(data['categories'], key=lambda c: c['order'])
     labels = {c['id']: c for c in cats}
-    entries = ''.join(note_entry(i, labels[i['category']]) for i in items)
+    featured = ('vps-review', 'briefing-process', 'engineering-study', 'night-talk')
+    priority = {ident: index for index, ident in enumerate(featured)}
+    journal = sorted(items, key=lambda item: priority.get(item['id'], len(priority)))
+    entries = ''.join(note_entry(i, labels[i['category']]) for i in journal)
     filters = tr('button', '全部', 'All', 'type="button" data-filter="all" aria-pressed="true"')
     for cat in cats:
         filters += tr('button', cat['zh'], cat['en'], f'type="button" data-filter="{cat["id"]}" aria-pressed="false"')
-    sections = [('work','项目','Projects'), ('writing','手记','Journal'), ('now','近况','Now'), ('about','关于','About'), ('contact','联系','Contact')]
+    sections = [('work', '项目', 'Projects'), ('writing', '手记', 'Journal'), ('about', '关于', 'About')]
     nav = ''.join(tr('a', zh, en, f'href="#{ident}"') for ident, zh, en in sections)
     projects = [
-        ('a-share-quant-research', '量化研究', 'Research', '回测里的盲点', 'Blind spots in a backtest', '一条策略跑出好看的曲线时，我最该查哪一行数据？这是我和 AI 核对规则、假设和模拟结果的记录。', 'When a strategy produces a beautiful curve, which row should I check first? My notes on testing rules, assumptions and simulated results with AI.'),
-        ('night-video', '影像', 'Film', '五座城市亮灯之后', 'Five cities after dark', '我把五座城市放在同一段夜色里，试着让灯光的变化带着画面往前走。', 'I put five cities into a single night and tried letting their changing light carry the film.')
+        ('vps-review', 'VPS 部署与维护', 'VPS setup and maintenance',
+         '从选机器、排查连接，到后来把它用顺手。', 'Choosing a server, tracing connection failures and making it useful day to day.'),
+        ('briefing-process', 'AI 晨间简报', 'AI morning briefing',
+         '整理每天的新闻和邮件，把需要确认的事情留在台面上。', 'Sorting the news and mail, with unresolved items kept in view.'),
+        ('website-build', '个人网站', 'This website',
+         '记录这个站怎么建起来，又为什么重做。', 'How this site came together and why I rebuilt it.'),
     ]
     work = []
-    for ident, kind, kind_en, title, title_en, desc, desc_en in projects:
-        opened = ' open' if not work else ''
-        work.append(f'''<details class="project"{opened}><summary>{tr('small',kind,kind_en)}{tr('h3',title,title_en)}<i aria-hidden="true"></i></summary>
-        <div class="project-body"><div>{tr('p',desc,desc_en)}<a href="{link(ident)}">{tr('span','读项目手记','Read project notes')}</a></div>
-        <img {cover_sources(ident,'(max-width: 720px) 85vw, 410px')} width="960" height="640" loading="lazy" alt=""></div></details>''')
-    interests = [
-        ('engineering-study','课桌上','At my desk','把错过两次的数学题，从第一步再算一次。','Working through a maths problem I missed twice, starting at the first line.'),
-        ('ai-workflow','浏览器里','In my browser','找个能做出来的小想法，也查一查 AI 给的答案。','Trying a small idea I can actually build and checking the answers AI gives me.'),
-        ('study-rhythm','跑道边','By the track','合上课本，换上跑鞋，给今天留一点空白。','Closing the textbook, lacing up and leaving part of the day unplanned.')
-    ]
-    now = ''.join(f'<li><a href="{link(ident)}">{tr("h3",zh,en)}{tr("p",desc,desc_en)}</a></li>' for ident,zh,en,desc,desc_en in interests)
+    for ident, zh, en, desc, desc_en in projects:
+        work.append(f'''<li class="project">
+        <h3><a href="{link(ident)}">{tr('span', zh, en)}</a></h3>
+        {tr('p', desc, desc_en)}
+        <a class="project-link" href="{link(ident)}" data-zh-label="{escape('阅读 ' + zh)}" data-en-label="{escape('Read ' + en)}">{tr('span', '阅读全文', 'Read article')}</a></li>''')
     mail = escape(data['site']['contact']['zh'], quote=True)
     template = (root/'scripts/nightflight.html').read_text()
     css = (root/'scripts/editorial.css').read_text()
-    js = '\n'.join((root/'scripts'/name).read_text() for name in ['editorial.js', 'interface_motion.js', 'note_preview.js'])
+    js = '\n'.join((root/'scripts'/name).read_text() for name in ['editorial.js', 'note_preview.js'])
     template = re.sub(r'\{%([^|]+)\|([^|]+)\|(.+?)%\}', lambda m: tr(*m.groups()), template)
-    slots = dict(css=css, js=js, nav=nav, entries=entries, filters=filters, work=''.join(work), now=now, mail=mail, preview_sizes=PREVIEW_SIZES)
+    slots = dict(css=css, js=js, nav=nav, entries=entries, filters=filters, work=''.join(work), mail=mail, preview_sizes=PREVIEW_SIZES)
     html = re.sub(r'\{\{(\w+)\}\}',lambda m: slots[m[1]],template)
     (out/'index.html').write_text(html)
-    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#10172b"/><ellipse cx="32" cy="32" rx="25" ry="8" transform="rotate(-35 32 32)" fill="none" stroke="#b9edcc" stroke-width="4"/><circle cx="32" cy="32" r="10" fill="#c1b7fc"/></svg>')
+    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#123d34"/><path d="M13 16h13v4h-3l10 14 10-14h-4v-4h12v4h-3L35 38v10h6v4H24v-4h6V38L17 20h-4z" fill="#eef1eb"/><circle cx="49" cy="47" r="4" fill="#ea7952"/></svg>')
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
     origin = 'https://young7788-web.github.io'
