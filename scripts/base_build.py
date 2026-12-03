@@ -68,7 +68,12 @@ def markdown(text, copy_label):
             flush()
             if code is None: code=[];language=line[3:]
             else:
-                html.append('<pre><code class="language-'+escape(language)+'">'+escape('\n'.join(code))+'</code><button class="copy-code" type="button">' + copy_label + '</button></pre>');code=None
+                html.append(
+                    '<div class="code-block"><button class="copy-code" type="button">' + copy_label
+                    + '</button><pre tabindex="0"><code class="language-' + escape(language) + '">'
+                    + escape('\n'.join(code)) + '</code></pre></div>'
+                )
+                code=None
             continue
         if code is not None: code.append(raw);continue
         if not line: flush();continue
@@ -105,7 +110,7 @@ def head(title, description, path, alternate, lang, image=''):
     other_lang = 'en' if lang == 'zh-CN' else 'zh-CN'
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<meta name="theme-color" content="#101529">'
         f'<meta name="description" content="{escape(description)}"><title>{escape(title)}</title>'
         f'<link rel="canonical" href="{root+path}">'
@@ -136,7 +141,7 @@ def render_article(item, language):
 
     contents = ''
     if toc_links:
-        contents = f'<details class="toc" open><summary>{label("文中章节", "Chapters")}</summary><nav aria-label="{label("文章目录", "Contents")}">{toc_links}</nav></details>'
+        contents = f'<details class="toc"><summary>{label("文中章节", "Chapters")}</summary><nav aria-label="{label("文章目录", "Contents")}">{toc_links}</nav></details>'
     _, large = cover_files(item['id'])
     art_url = '/' + large
     sources = cover_sources(item['id'], ARTICLE_SIZES)

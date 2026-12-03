@@ -10,8 +10,16 @@ addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(tra
 back?.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 function imageState(img){if(img.complete&&img.currentSrc&&img.naturalWidth===0)img.hidden=true;}
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement)e.target.hidden=true;},true);$$('img').forEach(imageState);
-const toc=$('.toc');if(toc&&matchMedia('(max-width:850px)').matches)toc.open=false;
-toc?.addEventListener('click',e=>{if(e.target.closest('a')&&matchMedia('(max-width:850px)').matches)toc.open=false;});
+const toc = $('.toc');
+if (toc) {
+  const singleColumn = matchMedia('(max-width: 60rem)');
+  const updateContents = () => { toc.open = !singleColumn.matches; };
+  updateContents();
+  singleColumn.addEventListener('change', updateContents);
+  toc.addEventListener('click', event => {
+    if (singleColumn.matches && event.target.closest('a')) toc.open = false;
+  });
+}
 $$('.copy-code').forEach(button=>button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(button.parentElement.querySelector('code').textContent);button.textContent=english?'Copied':'已复制';}catch{button.textContent=english?'Select the code to copy it':'请长按代码复制';}setTimeout(()=>button.textContent=english?'Copy':'复制',1800);}));
 if(toc&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;$$('.toc a').forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});});},{rootMargin:'-5% 0px -65% 0px'});$$('.story h2').forEach(h=>observer.observe(h));}
 })();

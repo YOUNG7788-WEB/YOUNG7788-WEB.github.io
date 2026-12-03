@@ -3,7 +3,7 @@
 from html import escape
 
 CARD_SIZES = '(max-width: 800px) 50vw, (max-width: 1280px) 31vw, 390px'
-ARTICLE_SIZES = '(max-width: 680px) calc(100vw - 60px), (max-width: 1200px) 44vw, 500px'
+ARTICLE_SIZES = '(max-width: 46rem) min(7.5rem, 32vw), (max-width: 84rem) 34vw, 450px'
 PREVIEW_SIZES = '(max-width: 680px) calc(100vw - 34px), 440px'
 
 
