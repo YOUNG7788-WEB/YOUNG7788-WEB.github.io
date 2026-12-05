@@ -51,10 +51,12 @@
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < columns; col++) {
           const index = 4 * (row * columns + col);
+          const coverage = data[index + 3] / 255;
+          if (!coverage) continue;
           const light = (.2126 * data[index] + .7152 * data[index + 1] + .0722 * data[index + 2]) / 255;
           const warm = data[index] - data[index + 1] > 38;
           const darkness = 1 - light;
-          if (Math.random() > .13 + darkness * .87) continue;
+          if (Math.random() > (.13 + darkness * .87) * coverage) continue;
           layers[warm ? 3 : Math.min(2, Math.floor(darkness * 3))].push({
             x: (col + .5 + (Math.random() - .5) * .38) * cell,
             y: (row + .5 + (Math.random() - .5) * .38) * height / rows,

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-QwEPS48ru59/0/qxXgboH71EqT+WR/LPd4eNLajt7zU=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-l3n3iuVhaPj9+r+M1798N6d25JTCgCVlModTuCRICcI=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef1eb"><meta name="description" content="Young 的夜航手记。一个电气工程学生写下的项目、学习与生活。">
 <title>夜航手记 · Young</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
 <meta property="og:title" content="夜航手记 · Young"><meta property="og:description" content="电气工程、AI 实践和生活手记。">
-<meta property="og:image" content="https://young7788-web.github.io/assets/portrait/young-1080.webp">
+<meta property="og:image" content="https://young7788-web.github.io/assets/portrait/young-wide-1440.webp">
 <style>:root {
   color-scheme: light;
   --paper: #eef1eb;
@@ -70,13 +70,12 @@ button { cursor: pointer; }
 .solid:hover { background: #205a49; color: white; }
 .hero-art {
   position: relative;
-  width: clamp(14rem, 28vw, 22rem);
-  max-width: 100%;
+  width: 100%;
   justify-self: center;
   overflow: hidden;
   border-radius: 6px;
 }
-.hero-art img { width: 100%; aspect-ratio: 9 / 16; }
+.hero-art img { width: 100%; aspect-ratio: 16 / 9; }
 .hero-meta {
   grid-column: 1 / -1;
   display: flex;
@@ -190,7 +189,6 @@ button { cursor: pointer; }
   .hero h1 { font-size: clamp(2.75rem, 11vw, 5.25rem); }
   :root:lang(en) .hero h1 { font-size: clamp(2.65rem, 11vw, 5.2rem); }
   .hero-copy > p { max-width: 31ch; }
-  .hero-art { width: min(62vw, 14rem); }
   .hero-meta { margin-top: 0; }
   .article-list { grid-template-columns: minmax(0, 1fr); }
   .article-list:not(.archive, .unfeatured) > .note-card:first-child { grid-row: auto; }
@@ -229,12 +227,12 @@ button { cursor: pointer; }
 <p data-zh="我在学电气工程，也写 AI、网站和生活里那些值得回头看的事。" data-en="I study electrical engineering and write about AI, websites and things in life worth revisiting." >我在学电气工程，也写 AI、网站和生活里那些值得回头看的事。</p>
 <div class="hero-actions"><a class="solid" href="#work"><span data-zh="看项目" data-en="Explore projects" >看项目</span></a><a href="#writing"><span data-zh="读手记" data-en="Read the journal" >读手记</span></a></div></div>
 <figure class="hero-art">
-<img src="/assets/portrait/young-540.webp" srcset="/assets/portrait/young-540.webp 540w, /assets/portrait/young-1080.webp 1080w"
-     sizes="(max-width: 48rem) min(62vw, 14rem), clamp(14rem, 28vw, 22rem)" width="540" height="960"
+<img src="/assets/portrait/young-wide-768.webp" srcset="/assets/portrait/young-wide-768.webp 768w, /assets/portrait/young-wide-1440.webp 1440w"
+     sizes="(max-width: 48rem) 92vw, (max-width: 98rem) 60vw, 58rem" width="768" height="432"
      fetchpriority="high" decoding="async" alt="Young">
 <canvas class="hero-grain" aria-hidden="true"></canvas></figure>
 <div class="hero-meta"><p class="hero-index"><span data-zh="电气工程 / AI 实践 / 生活观察" data-en="Electrical engineering / AI in practice / Life" >电气工程 / AI 实践 / 生活观察</span></p>
-<div class="hero-media"><a href="/assets/portrait/young-2160.webp"><span data-zh="查看 4K 头像" data-en="View 4K portrait" >查看 4K 头像</span></a>
+<div class="hero-media"><a href="/assets/portrait/young-wide-3840.webp"><span data-zh="查看 4K 头像" data-en="View 4K portrait" >查看 4K 头像</span></a>
 <button class="replay-intro" id="replay-intro" type="button" hidden><span aria-hidden="true">↻</span> <span data-zh="重播开场" data-en="Replay intro" >重播开场</span></button></div></div>
 </section>
 <section class="frame band" id="work" aria-labelledby="work-title">
@@ -610,10 +608,12 @@ button { cursor: pointer; }
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < columns; col++) {
           const index = 4 * (row * columns + col);
+          const coverage = data[index + 3] / 255;
+          if (!coverage) continue;
           const light = (.2126 * data[index] + .7152 * data[index + 1] + .0722 * data[index + 2]) / 255;
           const warm = data[index] - data[index + 1] > 38;
           const darkness = 1 - light;
-          if (Math.random() > .13 + darkness * .87) continue;
+          if (Math.random() > (.13 + darkness * .87) * coverage) continue;
           layers[warm ? 3 : Math.min(2, Math.floor(darkness * 3))].push({
             x: (col + .5 + (Math.random() - .5) * .38) * cell,
             y: (row + .5 + (Math.random() - .5) * .38) * height / rows,
