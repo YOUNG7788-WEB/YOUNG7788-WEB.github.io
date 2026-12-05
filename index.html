@@ -4,7 +4,7 @@
 <title>夜航手记 · Young</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
 <meta property="og:title" content="夜航手记 · Young"><meta property="og:description" content="电气工程、AI 实践和生活手记。">
-<meta property="og:image" content="https://young7788-web.github.io/assets/field-journal/oscilloscope-1440.webp">
+<meta property="og:image" content="https://young7788-web.github.io/assets/portrait/young-1080.webp">
 <style>:root {
   color-scheme: light;
   --paper: #eef1eb;
@@ -68,8 +68,15 @@ button { cursor: pointer; }
 .hero-actions > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .solid { background: var(--pine); color: var(--snow); border-radius: 4px; padding: .65rem clamp(1.05rem, 2vw, 1.75rem); text-decoration: none; }
 .solid:hover { background: #205a49; color: white; }
-.hero-art { position: relative; min-width: 0; overflow: hidden; }
-.hero-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.hero-art {
+  position: relative;
+  width: clamp(14rem, 28vw, 22rem);
+  max-width: 100%;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.hero-art img { width: 100%; aspect-ratio: 9 / 16; }
 .hero-meta {
   grid-column: 1 / -1;
   display: flex;
@@ -82,6 +89,8 @@ button { cursor: pointer; }
   border-top: 1px solid var(--rule);
 }
 .hero-index { color: var(--muted); font-size: .87rem; letter-spacing: .08em; }
+.hero-media { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.hero-media > a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; }
 .replay-intro { min-height: 2.75rem; padding-inline: .15rem; background: transparent; border: 0; color: var(--muted); font-size: .875rem; }
 .replay-intro:hover, .replay-intro:focus-visible { color: var(--accent); }
 .hero-grain { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -181,7 +190,7 @@ button { cursor: pointer; }
   .hero h1 { font-size: clamp(2.75rem, 11vw, 5.25rem); }
   :root:lang(en) .hero h1 { font-size: clamp(2.65rem, 11vw, 5.2rem); }
   .hero-copy > p { max-width: 31ch; }
-  .hero-art img { aspect-ratio: 4 / 3; }
+  .hero-art { width: min(62vw, 14rem); }
   .hero-meta { margin-top: 0; }
   .article-list { grid-template-columns: minmax(0, 1fr); }
   .article-list:not(.archive, .unfeatured) > .note-card:first-child { grid-row: auto; }
@@ -219,9 +228,14 @@ button { cursor: pointer; }
 <div class="hero-copy"><h1 id="hero-title"><span data-zh="夜航手记" data-en="Night Flights" >夜航手记</span></h1>
 <p data-zh="我在学电气工程，也写 AI、网站和生活里那些值得回头看的事。" data-en="I study electrical engineering and write about AI, websites and things in life worth revisiting." >我在学电气工程，也写 AI、网站和生活里那些值得回头看的事。</p>
 <div class="hero-actions"><a class="solid" href="#work"><span data-zh="看项目" data-en="Explore projects" >看项目</span></a><a href="#writing"><span data-zh="读手记" data-en="Read the journal" >读手记</span></a></div></div>
-<figure class="hero-art"><img src="/assets/field-journal/oscilloscope-768.webp" srcset="/assets/field-journal/oscilloscope-768.webp 768w, /assets/field-journal/oscilloscope-1440.webp 1440w" sizes="(max-width: 48rem) 90vw, 62vw" width="1440" height="1080" fetchpriority="high" decoding="async" alt=""><canvas class="hero-grain" aria-hidden="true"></canvas></figure>
+<figure class="hero-art">
+<img src="/assets/portrait/young-540.webp" srcset="/assets/portrait/young-540.webp 540w, /assets/portrait/young-1080.webp 1080w"
+     sizes="(max-width: 48rem) min(62vw, 14rem), clamp(14rem, 28vw, 22rem)" width="540" height="960"
+     fetchpriority="high" decoding="async" alt="Young">
+<canvas class="hero-grain" aria-hidden="true"></canvas></figure>
 <div class="hero-meta"><p class="hero-index"><span data-zh="电气工程 / AI 实践 / 生活观察" data-en="Electrical engineering / AI in practice / Life" >电气工程 / AI 实践 / 生活观察</span></p>
-<button class="replay-intro" id="replay-intro" type="button" hidden><span aria-hidden="true">↻</span> <span data-zh="重播开场" data-en="Replay intro" >重播开场</span></button></div>
+<div class="hero-media"><a href="/assets/portrait/young-2160.webp"><span data-zh="查看 4K 头像" data-en="View 4K portrait" >查看 4K 头像</span></a>
+<button class="replay-intro" id="replay-intro" type="button" hidden><span aria-hidden="true">↻</span> <span data-zh="重播开场" data-en="Replay intro" >重播开场</span></button></div></div>
 </section>
 <section class="frame band" id="work" aria-labelledby="work-title">
 <div class="section-title" id="explore"><h2 id="work-title"><span data-zh="项目" data-en="Selected work" >项目</span></h2><p class="section-gloss" lang="en">Selected work</p></div>
