@@ -6,8 +6,8 @@
 <meta property="og:title" content="夜航手记 · Young"><meta property="og:description" content="电气工程、AI 实践和生活手记。">
 <meta property="og:image" content="https://young7788-web.github.io/assets/field-journal/oscilloscope-1440.webp">
 <style>{{css}}</style></head>
-<body><a class="skip" href="#main">{%span|跳到正文|Skip to content%}</a>
-<header class="mast" id="home"><div class="frame mast-inner">
+<body id="home"><a class="skip" href="#main">{%span|跳到正文|Skip to content%}</a>
+<header class="mast"><div class="frame mast-inner">
 <a class="brand" href="#home">Young<span aria-hidden="true">.</span></a>
 <nav id="mainnav" aria-label="导航">{{nav}}</nav><button id="language" class="language" type="button">EN</button>
 </div></header>
@@ -16,8 +16,9 @@
 <div class="hero-copy"><h1 id="hero-title">{%span|夜航手记|Night Flights%}</h1>
 {%p|我在学电气工程，也写 AI、网站和生活里那些值得回头看的事。|I study electrical engineering and write about AI, websites and things in life worth revisiting.%}
 <div class="hero-actions"><a class="solid" href="#work">{%span|看项目|Explore projects%}</a><a href="#writing">{%span|读手记|Read the journal%}</a></div></div>
-<figure class="hero-art"><img src="/assets/field-journal/oscilloscope-768.webp" srcset="/assets/field-journal/oscilloscope-768.webp 768w, /assets/field-journal/oscilloscope-1440.webp 1440w" sizes="(max-width: 48rem) 90vw, 62vw" width="1440" height="1080" fetchpriority="high" decoding="async" alt=""></figure>
-<p class="hero-index">{%span|电气工程 / AI 实践 / 生活观察|Electrical engineering / AI in practice / Life%}</p>
+<figure class="hero-art"><img src="/assets/field-journal/oscilloscope-768.webp" srcset="/assets/field-journal/oscilloscope-768.webp 768w, /assets/field-journal/oscilloscope-1440.webp 1440w" sizes="(max-width: 48rem) 90vw, 62vw" width="1440" height="1080" fetchpriority="high" decoding="async" alt=""><canvas class="hero-grain" aria-hidden="true"></canvas></figure>
+<div class="hero-meta"><p class="hero-index">{%span|电气工程 / AI 实践 / 生活观察|Electrical engineering / AI in practice / Life%}</p>
+<button class="replay-intro" id="replay-intro" type="button" hidden><span aria-hidden="true">↻</span> {%span|重播开场|Replay intro%}</button></div>
 </section>
 <section class="frame band" id="work" aria-labelledby="work-title">
 <div class="section-title" id="explore"><h2 id="work-title">{%span|项目|Selected work%}</h2><p class="section-gloss" lang="en">Selected work</p></div>
