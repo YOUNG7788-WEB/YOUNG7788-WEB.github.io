@@ -1,4 +1,4 @@
-"""Render the bilingual Night Flights home page."""
+"""Render the bilingual Field Notes home page."""
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from html import escape
@@ -56,17 +56,17 @@ def render(data, root, out):
         <a class="project-link" href="{link(ident)}" data-zh-label="{escape('阅读 ' + zh)}" data-en-label="{escape('Read ' + en)}">{tr('span', '阅读全文', 'Read article')}</a></li>''')
     mail = escape(data['site']['contact']['zh'], quote=True)
     template = (root/'scripts/nightflight.html').read_text()
-    css = (root/'scripts/editorial.css').read_text()
+    css = '\n'.join((root/'scripts'/name).read_text() for name in ['editorial.css', 'type.css'])
     js = '\n'.join((root/'scripts'/name).read_text() for name in ['editorial.js', 'note_preview.js', 'interface_motion.js'])
     template = re.sub(r'\{%([^|]+)\|([^|]+)\|(.+?)%\}', lambda m: tr(*m.groups()), template)
     slots = dict(css=css, js=js, nav=nav, entries=entries, filters=filters, work=''.join(work), mail=mail, preview_sizes=PREVIEW_SIZES)
     html = re.sub(r'\{\{(\w+)\}\}',lambda m: slots[m[1]],template)
     (out/'index.html').write_text(html)
-    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#123d34"/><path d="M13 16h13v4h-3l10 14 10-14h-4v-4h12v4h-3L35 38v10h6v4H24v-4h6V38L17 20h-4z" fill="#eef1eb"/><circle cx="49" cy="47" r="4" fill="#ea7952"/></svg>')
+    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#253180"/><path d="M13 16h13v4h-3l10 14 10-14h-4v-4h12v4h-3L35 38v10h6v4H24v-4h6V38L17 20h-4z" fill="#f5f3ed"/><circle cx="49" cy="47" r="4" fill="#ffca9f"/></svg>')
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
     origin = 'https://young7788-web.github.io'
-    for tag, value in [('title', 'Young 的夜航手记'), ('link', origin + '/'),
+    for tag, value in [('title', 'Young 的工作手记'), ('link', origin + '/'),
                        ('description', data['site']['description']['zh']), ('language', 'zh-CN')]:
         ET.SubElement(channel, tag).text = value
     for note in sorted(items, key=lambda note: note['date'], reverse=True):

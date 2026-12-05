@@ -32,6 +32,8 @@ def build(output_root=ROOT):
   parser=Resources();parser.feed(p.read_text())
   if not parser.policy:raise ValueError('Missing prevalidated CSP: '+str(p))
   resources.update(parser.urls);add(p,parser.policy)
+ for font in sorted((ROOT/'assets/type').glob('instrument-serif-*.woff2')):add(font)
+ add(ROOT/'assets/type/OFL-Instrument-Serif.txt')
  for name in ['app.js','article.js','search-index.json','favicon.svg','feed.xml','robots.txt']:add(ROOT/name)
  # These large photographs are already available at the public origin.
  # Serve them through the existing fixed-origin artwork allowlist.

@@ -1,4 +1,4 @@
-# Young · 夜航手记
+# Young · 工作手记
 
 正式公开站：https://young7788-web.github.io/  
 带安全响应头的私人版本：https://young.zzm77088.chatgpt.site/

@@ -8,10 +8,7 @@
   const toggle = document.querySelector('#motion-toggle');
   const fields = document.querySelectorAll('.particle-field');
   const context = canvas.getContext('2d');
-  const colorPalettes = [
-    ['#8c9c91', '#506a5f', '#233c31', '#b05e3e'],
-    ['#7c948a', '#9db9ad', '#c9ded0', '#ee9b79'],
-  ];
+  const colors = ['#b6c0f4', '#d6dfff', '#fff6ec', '#ffca9f'];
   const revealDuration = 1750;
   const holdUntil = 4900;
   const cycleDuration = holdUntil + revealDuration;
@@ -79,7 +76,6 @@
     }
 
     const {width, height, layers} = portrait;
-    const colors = colorPalettes[Number(root.classList.contains('dark'))];
     context.clearRect(0, 0, width, height);
     context.globalAlpha = (.32 + .68 * Math.min(1, progress * 6)) * (.8 + .2 * (1 - settle));
     layers.forEach((dots, index) => {

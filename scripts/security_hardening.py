@@ -32,8 +32,8 @@ def harden_page(html):
 def harden(out):
     out=Path(out);manifest=json.loads((out/'publish-manifest.json').read_text())
     missing='''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>找不到页面 · Young</title><style>*{box-sizing:border-box}body{margin:0;padding:20px;background:#eef1eb;color:#12241e;font:16px/1.7 system-ui}main{max-width:670px;margin:12vh auto;padding:clamp(24px,7vw,64px);background:#e4ebe2;color:#12241e;border-left:2px solid #a83a17}code,a{color:#255846}h1{font-family:Georgia,KaiTi,serif;font-size:clamp(30px,8vw,56px);line-height:1.1;margin:12px 0}nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}</style></head>
-<body><main><code>404</code><h1>找不到这一页。</h1><p lang="en">This page could not be found.</p><nav><a href="/index.html">回夜航首页</a><a href="/index.html?lang=en" lang="en">English home</a><a href="/lite.html">省流目录</a></nav></main></body></html>'''
+<title>找不到页面 · Young</title><style>*{box-sizing:border-box}body{margin:0;padding:20px;background:#f5f3ed;color:#171e39;font:16px/1.7 system-ui}main{max-width:670px;margin:12vh auto;padding:clamp(24px,7vw,64px);background:#e5e8f2;color:#171e39;border-top:6px solid #27368f}code,a{color:#253180}h1{font-family:Georgia,KaiTi,serif;font-size:clamp(30px,8vw,56px);line-height:1.1;margin:12px 0}nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}</style></head>
+<body><main><code>404</code><h1>找不到这一页。</h1><p lang="en">This page could not be found.</p><nav><a href="/index.html">回手记首页</a><a href="/index.html?lang=en" lang="en">English home</a><a href="/lite.html">纯文字目录</a></nav></main></body></html>'''
     (out/'404.html').write_text(missing,encoding='utf-8')
     if '404.html' not in manifest:manifest.append('404.html')
     (out/'publish-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False))

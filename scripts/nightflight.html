@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eef1eb"><meta name="description" content="Young 的夜航手记。一个电气工程学生写下的项目、学习与生活。">
-<title>夜航手记 · Young</title><link rel="canonical" href="https://young7788-web.github.io/">
+<meta name="theme-color" content="#f5f3ed"><meta name="description" content="Young 的工作手记。写电气工程、程序、项目复盘和屏幕外的生活。">
+<title>工作手记 · Young</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
-<meta property="og:title" content="夜航手记 · Young"><meta property="og:description" content="电气工程、AI 实践和生活手记。">
+<meta property="og:title" content="工作手记 · Young"><meta property="og:description" content="电气工程、AI 实践和生活手记。">
 <meta property="og:image" content="https://young7788-web.github.io/assets/portrait/young-wide-1440.webp">
 <style>{{css}}</style></head>
 <body id="home"><a class="skip" href="#main">{%span|跳到正文|Skip to content%}</a>
@@ -13,30 +13,30 @@
 </div></header>
 <main id="main">
 <section class="frame hero" aria-labelledby="hero-title"><div class="particle-field" aria-hidden="true"></div>
-<div class="hero-copy"><h1 id="hero-title">{%span|夜航手记|Night Flights%}</h1>
-{%p|我在学电气工程，也写 AI、网站和生活里那些值得回头看的事。|I study electrical engineering and write about AI, websites and things in life worth revisiting.%}
-<div class="hero-actions"><a class="solid" href="#work">{%span|看项目|Explore projects%}</a><a href="#writing">{%span|读手记|Read the journal%}</a></div></div>
+<div class="hero-copy"><h1 id="hero-title">{%span|把做过的事写下来|Notes from the workbench%}</h1>
+{%p|我叫 Young，学电气工程。这里记我做过的项目、犯过的错，以及后来是怎么修好的。|I’m Young, an electrical engineering student. I write about what I build, what breaks and how I work through it.%}
+<div class="hero-actions"><a class="solid" href="#work">{%span|看项目|See the work%}</a><a href="#writing">{%span|翻手记|Browse the notes%}</a></div></div>
 <figure class="hero-art">
 <img src="/assets/portrait/young-wide-768.webp" srcset="/assets/portrait/young-wide-768.webp 768w, /assets/portrait/young-wide-1440.webp 1440w"
      sizes="(max-width: 48rem) 92vw, (max-width: 98rem) 60vw, 58rem" width="768" height="432"
      fetchpriority="high" decoding="async" alt="Young">
 <canvas class="hero-grain" aria-hidden="true"></canvas></figure>
-<div class="hero-meta"><p class="hero-index">{%span|电气工程 / AI 实践 / 生活观察|Electrical engineering / AI in practice / Life%}</p>
+<div class="hero-meta"><p class="hero-index">{%span|电气工程、程序与日常|Engineering, software and everyday life%}</p>
 <div class="hero-media"><a href="/assets/portrait/young-wide-3840.webp">{%span|查看 4K 头像|View 4K portrait%}</a>
 <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>{%span|定格粒子|Freeze particles%}</button></div></div>
 </section>
 <section class="frame band" id="work" aria-labelledby="work-title"><div class="particle-field" aria-hidden="true"></div>
-<div class="section-title" id="explore"><h2 id="work-title">{%span|项目|Selected work%}</h2><p class="section-gloss" lang="en">Selected work</p></div>
+<div class="section-title" id="explore"><h2 id="work-title">{%span|项目怎么做成|How the work came together%}</h2></div>
 <div class="work-layout"><figure class="work-art"><img src="/assets/field-journal/sydney-desk-720.webp" srcset="/assets/field-journal/sydney-desk-720.webp 720w, /assets/field-journal/sydney-desk-1360.webp 1360w" sizes="(max-width: 48rem) 90vw, 52vw" width="1360" height="765" loading="lazy" decoding="async" alt=""></figure>
 <ul class="projects">{{work}}</ul></div>
 </section>
 <section class="frame band journal" id="writing" aria-labelledby="journal-title"><div class="particle-field" aria-hidden="true"></div>
-<div class="section-title" id="collection"><h2 id="journal-title">{%span|手记|Journal%}</h2><p class="section-gloss" lang="en">Field journal</p></div>
+<div class="section-title" id="collection"><h2 id="journal-title">{%span|工作手记|Field notes%}</h2></div>
 <div class="journal-controls"><div class="filters" aria-label="Topics">{{filters}}</div>
 <label class="search-label" for="search"><span class="visually-hidden">{%span|搜索手记|Search the journal%}</span>
 <input type="search" id="search" placeholder="搜索手记"></label></div>
 <div id="article-list" class="article-list">{{entries}}</div>
-<p id="empty" hidden>{%span|没有找到匹配的手记。|No matching notes.%}</p>
+<p id="empty" hidden>{%span|没找到这篇手记。试试另一个关键词。|No notes found. Try another keyword.%}</p>
 <div class="journal-footer"><output id="result-count" aria-live="polite"></output><div class="journal-tools">
 <div class="modes"><button type="button" data-view="list" aria-pressed="true">{%span|索引|Index%}</button>
 <button type="button" data-view="archive" aria-pressed="false">{%span|封面|Covers%}</button></div>
@@ -44,17 +44,17 @@
 </section>
 <section class="about" id="about" aria-labelledby="about-title"><div class="particle-field" aria-hidden="true"></div><div class="frame">
 <div class="about-grid" id="contact">
-<div><h2 id="about-title">{%span|关于 Young|About Young%}</h2>
-{%p|我在读电气工程。这个网站收着我的项目、学习笔记和生活碎片。|I study electrical engineering. This is where I keep my projects, study notes and bits of everyday life.%}
+<div><h2 id="about-title">{%span|来聊聊|Let’s talk%}</h2>
+{%p|如果你也遇到过某篇手记里的问题，或者想给我看看你做的东西，可以写封邮件。|If you’ve run into a problem I wrote about or have something you’d like to show me, send me a note.%}
 <p id="now"><a href="/posts/my-path.html">{%span|我的学习记录|What I’m learning%}</a></p></div>
 <div class="about-links"><a href="mailto:{{mail}}">{%span|写邮件|Email me%}</a>
 <a href="https://github.com/YOUNG7788-WEB">GitHub</a><a href="/lite.html">{%span|省流目录|Text-only index%}</a></div>
 </div>
-<footer class="site-footer"><p>Young · {%span|夜航手记|Night Flights%}</p><div><a href="/feed.xml">RSS</a>
+<footer class="site-footer"><p>Young · {%span|工作手记|Field Notes%}</p><div><a href="/feed.xml">RSS</a>
 <button id="theme" type="button" hidden></button><a href="#home">{%span|回到顶部|Back to top%}</a></div></footer>
 </div></section>
 </main>
 <dialog id="note-dialog" aria-labelledby="preview-title"><header><output id="preview-position"></output><button type="button" id="preview-close" autofocus>{%span|关闭|Close%}</button></header>
-<img id="preview-image" width="960" height="640" sizes="{{preview_sizes}}" alt=""><div class="dialog-text"><p id="preview-meta"></p><h2 id="preview-title"></h2><p id="preview-summary"></p><a id="preview-read" href="/lite.html">{%span|阅读全文|Read article%}</a></div>
+<img id="preview-image" src="/assets/night-prints/vps-review-960.webp" loading="lazy" width="960" height="640" sizes="{{preview_sizes}}" alt=""><div class="dialog-text"><p id="preview-meta"></p><h2 id="preview-title"></h2><p id="preview-summary"></p><a id="preview-read" href="/lite.html">{%span|阅读全文|Read article%}</a></div>
 <footer><button type="button" id="preview-previous">{%span|上一篇|Previous%}</button><button type="button" id="preview-next">{%span|下一篇|Next%}</button></footer></dialog>
 <script>{{js}}</script></body></html>
