@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-l3n3iuVhaPj9+r+M1798N6d25JTCgCVlModTuCRICcI=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-No/urgQBMIQWV2tH0bV67oTndLthrJA0kDkD5afg0gA=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef1eb"><meta name="description" content="Young 的夜航手记。一个电气工程学生写下的项目、学习与生活。">
 <title>夜航手记 · Young</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
@@ -90,11 +90,76 @@ button { cursor: pointer; }
 .hero-index { color: var(--muted); font-size: .87rem; letter-spacing: .08em; }
 .hero-media { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
 .hero-media > a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; }
-.replay-intro { min-height: 2.75rem; padding-inline: .15rem; background: transparent; border: 0; color: var(--muted); font-size: .875rem; }
-.replay-intro:hover, .replay-intro:focus-visible { color: var(--accent); }
+.motion-toggle { min-height: 2.75rem; padding-inline: .15rem; background: transparent; border: 0; color: var(--muted); font-size: .875rem; }
+.motion-toggle:hover, .motion-toggle:focus-visible { color: var(--accent); }
 .hero-grain { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero-art.is-developing img { opacity: 0; }
 .hero-art.is-developing .hero-grain { display: block; }
+.motion-enabled .hero-art { cursor: pointer; }
+.motion-toggle::before { content: "❚❚"; display: inline-block; width: 1.4em; margin-inline-end: .35rem; color: var(--accent); }
+.motion-toggle[aria-pressed=true]::before { content: "▶"; }
+.motion-toggle[aria-pressed=true] { color: var(--accent); }
+
+main > section { position: relative; isolation: isolate; }
+.particle-field {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: min(100%, 26rem);
+  overflow: hidden;
+  pointer-events: none;
+  --dust: var(--muted);
+  --spark: var(--signal);
+}
+.motion-enabled .particle-field { display: block; }
+.about > .particle-field { height: 100%; --dust: #b1d3b8; --spark: #ffb392; }
+.particle-field::before, .particle-field::after {
+  content: "";
+  position: absolute;
+  inset: -2rem -1rem;
+  background-repeat: repeat;
+  animation-play-state: paused;
+  mask-image: linear-gradient(to bottom, #000 12%, #000 62%, transparent 100%);
+}
+.particle-field::before {
+  background-size: 247px 181px;
+  background-image:
+    radial-gradient(circle at 11% 17%, var(--dust) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 37% 29%, var(--dust) 0 .8px, transparent 1.5px),
+    radial-gradient(circle at 67% 60%, var(--dust) 0 1.3px, transparent 2px),
+    radial-gradient(circle at 88% 13%, var(--spark) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 74% 81%, var(--dust) 0 .7px, transparent 1.4px),
+    radial-gradient(circle at 25% 76%, var(--dust) 0 1.15px, transparent 1.8px),
+    radial-gradient(circle at 46% 54%, var(--spark) 0 .8px, transparent 1.55px);
+  animation-name: drifting-dust;
+  animation-duration: 8s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+.particle-field::after {
+  background-size: 319px 193px;
+  background-image:
+    radial-gradient(circle at 17% 42%, var(--spark) 0 1.5px, transparent 2.3px),
+    radial-gradient(circle at 57% 13%, var(--dust) 0 1.5px, transparent 2.2px),
+    radial-gradient(circle at 79% 75%, var(--spark) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 94% 44%, var(--dust) 0 1px, transparent 1.75px);
+  animation-name: drifting-dust;
+  animation-duration: 11s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate-reverse;
+}
+.journal .particle-field::after { background-position: 4rem 2.5rem; }
+.motion-enabled:not(.motion-frozen):not(.motion-hidden) .particle-field.is-visible::before,
+.motion-enabled:not(.motion-frozen):not(.motion-hidden) .particle-field.is-visible::after {
+  animation-play-state: running;
+}
+@keyframes drifting-dust {
+  0% { transform: translate(-.45rem, .8rem); opacity: .13; }
+  46% { opacity: .33; }
+  100% { transform: translate(.65rem, -.9rem); opacity: .22; }
+}
 .band { padding-block: clamp(3rem, 7vw, 6.3rem); }
 .section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem clamp(.8rem, 2.5vw, 2rem); margin-bottom: clamp(1.4rem, 3.25vw, 2.7rem); }
 .section-title h2, .about h2 { font: bold clamp(2.6rem, 6vw, 6rem)/1.12 var(--serif); letter-spacing: -.05em; }
@@ -212,8 +277,7 @@ button { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-art.is-developing img { opacity: 1 !important; }
-  .hero-art.is-developing .hero-grain { display: none; }
-  .replay-intro { display: none; }
+  .hero-art.is-developing .hero-grain, .motion-toggle, .motion-enabled .particle-field { display: none; }
 }
 </style></head>
 <body id="home"><a class="skip" href="#main"><span data-zh="跳到正文" data-en="Skip to content" >跳到正文</span></a>
@@ -222,7 +286,7 @@ button { cursor: pointer; }
 <nav id="mainnav" aria-label="导航"><a data-zh="项目" data-en="Projects" href="#work">项目</a><a data-zh="手记" data-en="Journal" href="#writing">手记</a><a data-zh="关于" data-en="About" href="#about">关于</a></nav><button id="language" class="language" type="button">EN</button>
 </div></header>
 <main id="main">
-<section class="frame hero" aria-labelledby="hero-title">
+<section class="frame hero" aria-labelledby="hero-title"><div class="particle-field" aria-hidden="true"></div>
 <div class="hero-copy"><h1 id="hero-title"><span data-zh="夜航手记" data-en="Night Flights" >夜航手记</span></h1>
 <p data-zh="我在学电气工程，也写 AI、网站和生活里那些值得回头看的事。" data-en="I study electrical engineering and write about AI, websites and things in life worth revisiting." >我在学电气工程，也写 AI、网站和生活里那些值得回头看的事。</p>
 <div class="hero-actions"><a class="solid" href="#work"><span data-zh="看项目" data-en="Explore projects" >看项目</span></a><a href="#writing"><span data-zh="读手记" data-en="Read the journal" >读手记</span></a></div></div>
@@ -233,9 +297,9 @@ button { cursor: pointer; }
 <canvas class="hero-grain" aria-hidden="true"></canvas></figure>
 <div class="hero-meta"><p class="hero-index"><span data-zh="电气工程 / AI 实践 / 生活观察" data-en="Electrical engineering / AI in practice / Life" >电气工程 / AI 实践 / 生活观察</span></p>
 <div class="hero-media"><a href="/assets/portrait/young-wide-3840.webp"><span data-zh="查看 4K 头像" data-en="View 4K portrait" >查看 4K 头像</span></a>
-<button class="replay-intro" id="replay-intro" type="button" hidden><span aria-hidden="true">↻</span> <span data-zh="重播开场" data-en="Replay intro" >重播开场</span></button></div></div>
+<button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden><span data-zh="定格粒子" data-en="Freeze particles" >定格粒子</span></button></div></div>
 </section>
-<section class="frame band" id="work" aria-labelledby="work-title">
+<section class="frame band" id="work" aria-labelledby="work-title"><div class="particle-field" aria-hidden="true"></div>
 <div class="section-title" id="explore"><h2 id="work-title"><span data-zh="项目" data-en="Selected work" >项目</span></h2><p class="section-gloss" lang="en">Selected work</p></div>
 <div class="work-layout"><figure class="work-art"><img src="/assets/field-journal/sydney-desk-720.webp" srcset="/assets/field-journal/sydney-desk-720.webp 720w, /assets/field-journal/sydney-desk-1360.webp 1360w" sizes="(max-width: 48rem) 90vw, 52vw" width="1360" height="765" loading="lazy" decoding="async" alt=""></figure>
 <ul class="projects"><li class="project">
@@ -249,7 +313,7 @@ button { cursor: pointer; }
         <p data-zh="记录这个站怎么建起来，又为什么重做。" data-en="How this site came together and why I rebuilt it." >记录这个站怎么建起来，又为什么重做。</p>
         <a class="project-link" href="/posts/website-build.html" data-zh-label="阅读 个人网站" data-en-label="Read This website"><span data-zh="阅读全文" data-en="Read article" >阅读全文</span></a></li></ul></div>
 </section>
-<section class="frame band journal" id="writing" aria-labelledby="journal-title">
+<section class="frame band journal" id="writing" aria-labelledby="journal-title"><div class="particle-field" aria-hidden="true"></div>
 <div class="section-title" id="collection"><h2 id="journal-title"><span data-zh="手记" data-en="Journal" >手记</span></h2><p class="section-gloss" lang="en">Field journal</p></div>
 <div class="journal-controls"><div class="filters" aria-label="Topics"><button data-zh="全部" data-en="All" type="button" data-filter="all" aria-pressed="true">全部</button><button data-zh="个人心记" data-en="Personal Notes" type="button" data-filter="personal" aria-pressed="false">个人心记</button><button data-zh="AI玩法分享" data-en="AI Playbook" type="button" data-filter="ai" aria-pressed="false">AI玩法分享</button><button data-zh="创意工坊" data-en="Creative Studio" type="button" data-filter="creative" aria-pressed="false">创意工坊</button><button data-zh="学习感受" data-en="Study Reflections" type="button" data-filter="study_feelings" aria-pressed="false">学习感受</button><button data-zh="学习复盘" data-en="Study Review" type="button" data-filter="study_review" aria-pressed="false">学习复盘</button><button data-zh="生活碎片" data-en="Travel &amp; Life" type="button" data-filter="travel" aria-pressed="false">生活碎片</button><button data-zh="联系我" data-en="Contact" type="button" data-filter="contact" aria-pressed="false">联系我</button></div>
 <label class="search-label" for="search"><span class="visually-hidden"><span data-zh="搜索手记" data-en="Search the journal" >搜索手记</span></span>
@@ -333,7 +397,7 @@ button { cursor: pointer; }
 <button type="button" data-view="archive" aria-pressed="false"><span data-zh="封面" data-en="Covers" >封面</span></button></div>
 <button id="load-more" type="button" aria-controls="article-list" hidden></button></div></div>
 </section>
-<section class="about" id="about" aria-labelledby="about-title"><div class="frame">
+<section class="about" id="about" aria-labelledby="about-title"><div class="particle-field" aria-hidden="true"></div><div class="frame">
 <div class="about-grid" id="contact">
 <div><h2 id="about-title"><span data-zh="关于 Young" data-en="About Young" >关于 Young</span></h2>
 <p data-zh="我在读电气工程。这个网站收着我的项目、学习笔记和生活碎片。" data-en="I study electrical engineering. This is where I keep my projects, study notes and bits of everyday life." >我在读电气工程。这个网站收着我的项目、学习笔记和生活碎片。</p>
@@ -562,107 +626,172 @@ button { cursor: pointer; }
   const figure = document.querySelector('.hero-art');
   const photo = figure.querySelector('img');
   const canvas = figure.querySelector('canvas');
-  const replay = document.querySelector('#replay-intro');
+  const toggle = document.querySelector('#motion-toggle');
+  const fields = document.querySelectorAll('.particle-field');
   const context = canvas.getContext('2d');
-  let frame = 0, deadline = 0, run = 0;
+  const colorPalettes = [
+    ['#8c9c91', '#506a5f', '#233c31', '#b05e3e'],
+    ['#7c948a', '#9db9ad', '#c9ded0', '#ee9b79'],
+  ];
+  const revealDuration = 1750;
+  const holdUntil = 4900;
+  const cycleDuration = holdUntil + revealDuration;
 
-  function resetIntro() {
-    run++;
-    cancelAnimationFrame(frame);
-    clearTimeout(deadline);
-    figure.classList.remove('is-developing');
-    photo.style.removeProperty('opacity');
-    canvas.style.removeProperty('opacity');
+  let portrait;
+  let enabled = false, frozen = false, visible = !window.IntersectionObserver;
+  let frame = 0, timer = 0, phase = 0, startedAt = null;
+
+  function samplePortrait() {
+    const width = figure.clientWidth;
+    const height = figure.clientHeight;
+    if (!width || !height) return null;
+
+    const columns = Math.min(172, Math.ceil(width / 3.3));
+    const rows = Math.ceil(columns * height / width);
+    const sampler = document.createElement('canvas');
+    sampler.width = columns;
+    sampler.height = rows;
+    const pixels = sampler.getContext('2d', {willReadFrequently: true});
+    if (!pixels) return null;
+    pixels.drawImage(photo, 0, 0, columns, rows);
+    const data = pixels.getImageData(0, 0, columns, rows).data;
+    const cell = width / columns;
+    const ratio = Math.min(1.5, window.devicePixelRatio || 1);
+    canvas.width = Math.ceil(width * ratio);
+    canvas.height = Math.ceil(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    const layers = Array.from({length: 4}, () => []);
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < columns; col++) {
+        const index = 4 * (row * columns + col);
+        const coverage = data[index + 3] / 255;
+        if (!coverage) continue;
+        const light = (.2126 * data[index] + .7152 * data[index + 1] + .0722 * data[index + 2]) / 255;
+        const warm = data[index] - data[index + 1] > 38;
+        const darkness = 1 - light;
+        if (Math.random() > (.13 + darkness * .87) * coverage) continue;
+        layers[warm ? 3 : Math.min(2, Math.floor(darkness * 3))].push({
+          x: (col + .5 + (Math.random() - .5) * .38) * cell,
+          y: (row + .5 + (Math.random() - .5) * .38) * height / rows,
+          driftX: (Math.random() - .5) * cell * 29,
+          driftY: (Math.random() - .5) * cell * 23,
+          size: cell * (.12 + darkness * darkness * .54),
+        });
+      }
+    }
+    return {width, height, layers};
   }
 
-  async function develop() {
-    resetIntro();
-    if (reduced.matches || !context || !photo.decode) return;
+  function drawPortrait(now) {
+    const elapsed = (phase + now - startedAt) % cycleDuration;
+    const progress = Math.max(0, Math.min(1, (elapsed <= holdUntil ? elapsed : cycleDuration - elapsed) / revealDuration));
+    const settle = Math.pow(1 - Math.min(1, progress / .61), 3);
+    const finish = Math.max(0, (progress - .57) / .43);
+    const color = finish * finish * (3 - 2 * finish);
+    photo.style.opacity = color;
+    canvas.style.opacity = 1 - color;
 
-    const current = run;
-    figure.classList.add('is-developing');
-    // If a slow image stalls, keep the regular hero available.
-    deadline = setTimeout(resetIntro, 2700);
-    try {
-      await photo.decode();
-      if (current !== run || reduced.matches) return;
-      const width = figure.clientWidth;
-      const height = figure.clientHeight;
-      if (!width || !height) return resetIntro();
+    if (elapsed >= revealDuration && elapsed < holdUntil) {
+      timer = setTimeout(() => {
+        frame = requestAnimationFrame(drawPortrait);
+      }, holdUntil - elapsed);
+      return;
+    }
 
-      const columns = Math.min(172, Math.ceil(width / 3.3));
-      const rows = Math.ceil(columns * height / width);
-      const sampler = document.createElement('canvas');
-      sampler.width = columns;
-      sampler.height = rows;
-      const pixels = sampler.getContext('2d', {willReadFrequently: true});
-      pixels.drawImage(photo, 0, 0, columns, rows);
-      const data = pixels.getImageData(0, 0, columns, rows).data;
-      const cell = width / columns;
-      const ratio = Math.min(1.5, window.devicePixelRatio || 1);
-      canvas.width = Math.ceil(width * ratio);
-      canvas.height = Math.ceil(height * ratio);
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-      const layers = Array.from({length: 4}, () => []);
-      for (let row = 0; row < rows; row++) {
-        for (let col = 0; col < columns; col++) {
-          const index = 4 * (row * columns + col);
-          const coverage = data[index + 3] / 255;
-          if (!coverage) continue;
-          const light = (.2126 * data[index] + .7152 * data[index + 1] + .0722 * data[index + 2]) / 255;
-          const warm = data[index] - data[index + 1] > 38;
-          const darkness = 1 - light;
-          if (Math.random() > (.13 + darkness * .87) * coverage) continue;
-          layers[warm ? 3 : Math.min(2, Math.floor(darkness * 3))].push({
-            x: (col + .5 + (Math.random() - .5) * .38) * cell,
-            y: (row + .5 + (Math.random() - .5) * .38) * height / rows,
-            driftX: (Math.random() - .5) * cell * 29,
-            driftY: (Math.random() - .5) * cell * 23,
-            size: cell * (.12 + darkness * darkness * .54),
-          });
-        }
+    const {width, height, layers} = portrait;
+    const colors = colorPalettes[Number(root.classList.contains('dark'))];
+    context.clearRect(0, 0, width, height);
+    context.globalAlpha = (.32 + .68 * Math.min(1, progress * 6)) * (.8 + .2 * (1 - settle));
+    layers.forEach((dots, index) => {
+      context.fillStyle = colors[index];
+      context.beginPath();
+      for (const dot of dots) {
+        context.rect(dot.x + dot.driftX * settle, dot.y + dot.driftY * settle, dot.size, dot.size);
       }
-      const dark = root.classList.contains('dark');
-      const colors = dark ? ['#7c948a', '#9db9ad', '#c9ded0', '#ee9b79'] : ['#8c9c91', '#506a5f', '#233c31', '#b05e3e'];
-      const start = performance.now();
-      clearTimeout(deadline);
+      context.fill();
+    });
+    frame = requestAnimationFrame(drawPortrait);
+  }
 
-      function draw(now) {
-        const elapsed = Math.min(1, Math.max(0, (now - start) / 1750));
-        const settle = Math.pow(1 - Math.min(1, elapsed / .61), 3);
-        const finish = Math.max(0, (elapsed - .57) / .43);
-        const color = finish * finish * (3 - 2 * finish);
-        context.clearRect(0, 0, width, height);
-        context.globalAlpha = Math.min(1, elapsed * 6) * (.8 + .2 * (1 - settle));
-        layers.forEach((dots, index) => {
-          context.fillStyle = colors[index];
-          context.beginPath();
-          for (const dot of dots) {
-            context.rect(dot.x + dot.driftX * settle, dot.y + dot.driftY * settle, dot.size, dot.size);
-          }
-          context.fill();
-        });
-        photo.style.opacity = color;
-        canvas.style.opacity = 1 - color;
-        if (elapsed < 1) frame = requestAnimationFrame(draw);
-        else resetIntro();
+  function syncPortrait() {
+    const now = performance.now();
+    if (enabled && !frozen && !document.hidden && visible && portrait) {
+      if (startedAt === null) {
+        startedAt = now;
+        figure.classList.add('is-developing');
+        frame = requestAnimationFrame(drawPortrait);
       }
-      frame = requestAnimationFrame(draw);
-    } catch {
-      if (current === run) resetIntro();
+      return;
+    }
+    if (startedAt !== null) {
+      phase = (phase + now - startedAt) % cycleDuration;
+      startedAt = null;
+    }
+    cancelAnimationFrame(frame);
+    clearTimeout(timer);
+    if (!enabled) {
+      phase = 0;
+      figure.classList.remove('is-developing');
+      photo.style.removeProperty('opacity');
+      canvas.style.removeProperty('opacity');
     }
   }
 
-  function introAvailability() {
-    replay.hidden = reduced.matches || !context || !photo.decode;
-    if (reduced.matches) resetIntro();
+  function syncSettings() {
+    enabled = !reduced.matches;
+    root.classList.toggle('motion-enabled', enabled);
+    root.classList.toggle('motion-frozen', frozen);
+    root.classList.toggle('motion-hidden', document.hidden);
+    toggle.hidden = !enabled;
+    toggle.setAttribute('aria-pressed', String(frozen));
+    syncPortrait();
   }
 
-  replay.addEventListener('click', develop);
-  reduced.addEventListener('change', introAvailability);
-  introAvailability();
-  if (!location.hash || location.hash === '#home') develop();
+  function toggleFreeze() {
+    if (!enabled) return;
+    frozen = !frozen;
+    syncSettings();
+  }
+
+  async function preparePortrait() {
+    if (!enabled || portrait || !context || !photo.decode) return;
+    try {
+      await photo.decode();
+      if (!portrait) portrait = samplePortrait();
+      syncPortrait();
+    } catch {
+      // The original photo remains visible if canvas sampling is unavailable.
+    }
+  }
+
+  toggle.addEventListener('click', toggleFreeze);
+  document.querySelector('main').addEventListener('click', event => {
+    if (event.defaultPrevented || event.target.closest('a, button, input, label, select, textarea, summary, [contenteditable]')) return;
+    if (window.getSelection()?.isCollapsed === false) return;
+    if (event.target.closest('main > section')) toggleFreeze();
+  });
+  document.addEventListener('visibilitychange', syncSettings);
+  reduced.addEventListener('change', () => {
+    syncSettings();
+    preparePortrait();
+  });
+
+  if (window.IntersectionObserver) {
+    const visibility = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === figure) visible = entry.isIntersecting;
+        else entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      }
+      syncPortrait();
+    });
+    visibility.observe(figure);
+    for (const field of fields) visibility.observe(field);
+  } else {
+    for (const field of fields) field.classList.add('is-visible');
+  }
+  syncSettings();
+  preparePortrait();
 
   if (!window.IntersectionObserver || !Element.prototype.animate) return;
   const groups = new Map([
@@ -682,7 +811,7 @@ button { cursor: pointer; }
       if (!entry.isIntersecting) continue;
       const section = entry.target;
       observer.unobserve(section);
-      if (reduced.matches || section.contains(document.activeElement)) continue;
+      if (!enabled || frozen || section.contains(document.activeElement)) continue;
 
       section.querySelectorAll(groups.get(section)).forEach((part, index) => {
         const animation = part.animate(

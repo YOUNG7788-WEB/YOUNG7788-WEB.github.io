@@ -83,11 +83,76 @@ button { cursor: pointer; }
 .hero-index { color: var(--muted); font-size: .87rem; letter-spacing: .08em; }
 .hero-media { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
 .hero-media > a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; }
-.replay-intro { min-height: 2.75rem; padding-inline: .15rem; background: transparent; border: 0; color: var(--muted); font-size: .875rem; }
-.replay-intro:hover, .replay-intro:focus-visible { color: var(--accent); }
+.motion-toggle { min-height: 2.75rem; padding-inline: .15rem; background: transparent; border: 0; color: var(--muted); font-size: .875rem; }
+.motion-toggle:hover, .motion-toggle:focus-visible { color: var(--accent); }
 .hero-grain { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero-art.is-developing img { opacity: 0; }
 .hero-art.is-developing .hero-grain { display: block; }
+.motion-enabled .hero-art { cursor: pointer; }
+.motion-toggle::before { content: "❚❚"; display: inline-block; width: 1.4em; margin-inline-end: .35rem; color: var(--accent); }
+.motion-toggle[aria-pressed=true]::before { content: "▶"; }
+.motion-toggle[aria-pressed=true] { color: var(--accent); }
+
+main > section { position: relative; isolation: isolate; }
+.particle-field {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: min(100%, 26rem);
+  overflow: hidden;
+  pointer-events: none;
+  --dust: var(--muted);
+  --spark: var(--signal);
+}
+.motion-enabled .particle-field { display: block; }
+.about > .particle-field { height: 100%; --dust: #b1d3b8; --spark: #ffb392; }
+.particle-field::before, .particle-field::after {
+  content: "";
+  position: absolute;
+  inset: -2rem -1rem;
+  background-repeat: repeat;
+  animation-play-state: paused;
+  mask-image: linear-gradient(to bottom, #000 12%, #000 62%, transparent 100%);
+}
+.particle-field::before {
+  background-size: 247px 181px;
+  background-image:
+    radial-gradient(circle at 11% 17%, var(--dust) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 37% 29%, var(--dust) 0 .8px, transparent 1.5px),
+    radial-gradient(circle at 67% 60%, var(--dust) 0 1.3px, transparent 2px),
+    radial-gradient(circle at 88% 13%, var(--spark) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 74% 81%, var(--dust) 0 .7px, transparent 1.4px),
+    radial-gradient(circle at 25% 76%, var(--dust) 0 1.15px, transparent 1.8px),
+    radial-gradient(circle at 46% 54%, var(--spark) 0 .8px, transparent 1.55px);
+  animation-name: drifting-dust;
+  animation-duration: 8s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+.particle-field::after {
+  background-size: 319px 193px;
+  background-image:
+    radial-gradient(circle at 17% 42%, var(--spark) 0 1.5px, transparent 2.3px),
+    radial-gradient(circle at 57% 13%, var(--dust) 0 1.5px, transparent 2.2px),
+    radial-gradient(circle at 79% 75%, var(--spark) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 94% 44%, var(--dust) 0 1px, transparent 1.75px);
+  animation-name: drifting-dust;
+  animation-duration: 11s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate-reverse;
+}
+.journal .particle-field::after { background-position: 4rem 2.5rem; }
+.motion-enabled:not(.motion-frozen):not(.motion-hidden) .particle-field.is-visible::before,
+.motion-enabled:not(.motion-frozen):not(.motion-hidden) .particle-field.is-visible::after {
+  animation-play-state: running;
+}
+@keyframes drifting-dust {
+  0% { transform: translate(-.45rem, .8rem); opacity: .13; }
+  46% { opacity: .33; }
+  100% { transform: translate(.65rem, -.9rem); opacity: .22; }
+}
 .band { padding-block: clamp(3rem, 7vw, 6.3rem); }
 .section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem clamp(.8rem, 2.5vw, 2rem); margin-bottom: clamp(1.4rem, 3.25vw, 2.7rem); }
 .section-title h2, .about h2 { font: bold clamp(2.6rem, 6vw, 6rem)/1.12 var(--serif); letter-spacing: -.05em; }
@@ -205,6 +270,5 @@ button { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-art.is-developing img { opacity: 1 !important; }
-  .hero-art.is-developing .hero-grain { display: none; }
-  .replay-intro { display: none; }
+  .hero-art.is-developing .hero-grain, .motion-toggle, .motion-enabled .particle-field { display: none; }
 }

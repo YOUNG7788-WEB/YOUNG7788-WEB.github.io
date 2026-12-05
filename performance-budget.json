@@ -26,8 +26,8 @@
     "contact-me": 13370
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 67955,
-  "homepage_gzip_bytes_for_comparison": 16867,
+  "homepage_required_html_bytes": 72961,
+  "homepage_gzip_bytes_for_comparison": 18075,
   "responsive_covers": {
     "a-share-quant-research": {
       "webp_960_bytes": 48770,

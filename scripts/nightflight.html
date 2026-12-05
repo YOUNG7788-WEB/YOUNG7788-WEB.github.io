@@ -12,7 +12,7 @@
 <nav id="mainnav" aria-label="导航">{{nav}}</nav><button id="language" class="language" type="button">EN</button>
 </div></header>
 <main id="main">
-<section class="frame hero" aria-labelledby="hero-title">
+<section class="frame hero" aria-labelledby="hero-title"><div class="particle-field" aria-hidden="true"></div>
 <div class="hero-copy"><h1 id="hero-title">{%span|夜航手记|Night Flights%}</h1>
 {%p|我在学电气工程，也写 AI、网站和生活里那些值得回头看的事。|I study electrical engineering and write about AI, websites and things in life worth revisiting.%}
 <div class="hero-actions"><a class="solid" href="#work">{%span|看项目|Explore projects%}</a><a href="#writing">{%span|读手记|Read the journal%}</a></div></div>
@@ -23,14 +23,14 @@
 <canvas class="hero-grain" aria-hidden="true"></canvas></figure>
 <div class="hero-meta"><p class="hero-index">{%span|电气工程 / AI 实践 / 生活观察|Electrical engineering / AI in practice / Life%}</p>
 <div class="hero-media"><a href="/assets/portrait/young-wide-3840.webp">{%span|查看 4K 头像|View 4K portrait%}</a>
-<button class="replay-intro" id="replay-intro" type="button" hidden><span aria-hidden="true">↻</span> {%span|重播开场|Replay intro%}</button></div></div>
+<button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>{%span|定格粒子|Freeze particles%}</button></div></div>
 </section>
-<section class="frame band" id="work" aria-labelledby="work-title">
+<section class="frame band" id="work" aria-labelledby="work-title"><div class="particle-field" aria-hidden="true"></div>
 <div class="section-title" id="explore"><h2 id="work-title">{%span|项目|Selected work%}</h2><p class="section-gloss" lang="en">Selected work</p></div>
 <div class="work-layout"><figure class="work-art"><img src="/assets/field-journal/sydney-desk-720.webp" srcset="/assets/field-journal/sydney-desk-720.webp 720w, /assets/field-journal/sydney-desk-1360.webp 1360w" sizes="(max-width: 48rem) 90vw, 52vw" width="1360" height="765" loading="lazy" decoding="async" alt=""></figure>
 <ul class="projects">{{work}}</ul></div>
 </section>
-<section class="frame band journal" id="writing" aria-labelledby="journal-title">
+<section class="frame band journal" id="writing" aria-labelledby="journal-title"><div class="particle-field" aria-hidden="true"></div>
 <div class="section-title" id="collection"><h2 id="journal-title">{%span|手记|Journal%}</h2><p class="section-gloss" lang="en">Field journal</p></div>
 <div class="journal-controls"><div class="filters" aria-label="Topics">{{filters}}</div>
 <label class="search-label" for="search"><span class="visually-hidden">{%span|搜索手记|Search the journal%}</span>
@@ -42,7 +42,7 @@
 <button type="button" data-view="archive" aria-pressed="false">{%span|封面|Covers%}</button></div>
 <button id="load-more" type="button" aria-controls="article-list" hidden></button></div></div>
 </section>
-<section class="about" id="about" aria-labelledby="about-title"><div class="frame">
+<section class="about" id="about" aria-labelledby="about-title"><div class="particle-field" aria-hidden="true"></div><div class="frame">
 <div class="about-grid" id="contact">
 <div><h2 id="about-title">{%span|关于 Young|About Young%}</h2>
 {%p|我在读电气工程。这个网站收着我的项目、学习笔记和生活碎片。|I study electrical engineering. This is where I keep my projects, study notes and bits of everyday life.%}
