@@ -9,7 +9,7 @@ const assets={
 };
 let originCalls=0;
 const origin=async(url,opts)=>{
- originCalls++;assert.equal(url,'https://young7788-web.github.io/assets/legacy.webp');
+ originCalls++;assert.equal(url,'https://zhangyoung.kz.ci/assets/legacy.webp');
  assert.deepEqual(Object.keys(opts.headers).sort(),['accept','accept-encoding']);
  assert.equal(opts.redirect,'manual');
  return new Response(new Uint8Array([4,5,6]),{headers:{'content-type':'image/webp'}});

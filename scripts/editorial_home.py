@@ -59,13 +59,15 @@ def render(data, root, out):
     css = '\n'.join((root/'scripts'/name).read_text() for name in ['editorial.css', 'type.css'])
     js = '\n'.join((root/'scripts'/name).read_text() for name in ['editorial.js', 'note_preview.js', 'interface_motion.js'])
     template = re.sub(r'\{%([^|]+)\|([^|]+)\|(.+?)%\}', lambda m: tr(*m.groups()), template)
-    slots = dict(css=css, js=js, nav=nav, entries=entries, filters=filters, work=''.join(work), mail=mail, preview_sizes=PREVIEW_SIZES)
+    origin = data['site']['origin']
+    slots = dict(origin=escape(origin, quote=True), css=css, js=js, nav=nav, entries=entries, filters=filters, work=''.join(work), mail=mail, preview_sizes=PREVIEW_SIZES)
     html = re.sub(r'\{\{(\w+)\}\}',lambda m: slots[m[1]],template)
     (out/'index.html').write_text(html)
     (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#253180"/><path d="M13 16h13v4h-3l10 14 10-14h-4v-4h12v4h-3L35 38v10h6v4H24v-4h6V38L17 20h-4z" fill="#f5f3ed"/><circle cx="49" cy="47" r="4" fill="#ffca9f"/></svg>')
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
-    origin = 'https://young7788-web.github.io'
+    # Keep published RSS item identifiers stable when the site moves.
+    guid_origin = 'https://young7788-web.github.io'
     for tag, value in [('title', 'Young 的工作手记'), ('link', origin + '/'),
                        ('description', data['site']['description']['zh']), ('language', 'zh-CN')]:
         ET.SubElement(channel, tag).text = value
@@ -73,7 +75,7 @@ def render(data, root, out):
         item = ET.SubElement(channel, 'item')
         url = origin + link(note['id'])
         published = datetime.strptime(note['date'], '%Y-%m-%d').replace(tzinfo=timezone.utc)
-        for tag, value in [('title', note['title']['zh']), ('link', url), ('guid', url),
+        for tag, value in [('title', note['title']['zh']), ('link', url), ('guid', guid_origin + link(note['id'])),
                            ('description', note['summary']['zh']), ('pubDate', format_datetime(published))]:
             ET.SubElement(item, tag).text = value
     ET.ElementTree(rss).write(out/'feed.xml', encoding='utf-8', xml_declaration=True)

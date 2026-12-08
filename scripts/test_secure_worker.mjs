@@ -25,7 +25,7 @@ for(const id of ['https://evil.example/','//evil.example/','../content.json']){
 }
 let requests=0;
 const probe=createWorker({},['/assets/old.webp'],async(url,options)=>{
- requests++;assert.equal(url,'https://young7788-web.github.io/assets/old.webp');
+ requests++;assert.equal(url,'https://zhangyoung.kz.ci/assets/old.webp');
  assert.equal(options.redirect,'manual');assert.equal(options.headers.authorization,undefined);assert.equal(options.headers.cookie,undefined);assert.equal(options.headers['accept-encoding'],'identity');
  return new Response(new Uint8Array([1,2,3]),{headers:{'content-type':'image/webp'}});
 });

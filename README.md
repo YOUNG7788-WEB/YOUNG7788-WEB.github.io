@@ -1,6 +1,6 @@
 # Young · 工作手记
 
-正式公开站：https://young7788-web.github.io/  
+正式公开站：https://zhangyoung.kz.ci/
 带安全响应头的私人版本：https://young.zzm77088.chatgpt.site/
 
 记录电气工程学习、AI 与网站实践、服务器折腾及生活。保留 18 篇独立文章、新封面与旧文章链接。网站使用静态 HTML、系统字体与原生 JavaScript，不依赖外部字体或脚本 CDN。
