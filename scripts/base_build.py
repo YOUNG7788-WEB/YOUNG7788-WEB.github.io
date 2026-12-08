@@ -26,7 +26,7 @@ items=[i for i in data['items'] if not i.get('placeholder') and i.get('status')=
 cats=sorted(data['categories'],key=lambda c:c.get('order',0))
 assert all(re.fullmatch(r'[a-z0-9-]+',i['id']) for i in items)
 assert all(re.fullmatch(r'[a-z0-9_]+',c['id']) for c in cats)
-root=data['site']['origin']+'/'
+root='https://young7788-web.github.io/'
 email='1809039935@qq.com'
 files=[]
 

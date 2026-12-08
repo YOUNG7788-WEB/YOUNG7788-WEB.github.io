@@ -54,7 +54,7 @@ function makeRateGuard(clock) {
 export function createWorker(assets, legacyAssetPaths = [], fetchOrigin = fetch, options = {}) {
   const privateAudience = options.privateAudience !== false;
   const originals = new Set(legacyAssetPaths);
-  const originalOrigin = 'https://zhangyoung.kz.ci';
+  const originalOrigin = 'https://young7788-web.github.io';
   const rateGuard = makeRateGuard(options.clock || Date.now);
   function response(body, status, type = 'text/plain; charset=utf-8', extra = {}) {
     const headers = securityHeaders(type);

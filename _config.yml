@@ -4,7 +4,6 @@ exclude:
   - content.json
   - scripts
   - README.md
-  - RECOVERY.md
   - AGENTS.md
   - REDESIGN.md
   - DESIGN.md
