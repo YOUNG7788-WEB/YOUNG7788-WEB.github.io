@@ -1,6 +1,7 @@
 # Young · 工作手记
 
 正式公开站：https://zhangyoung.kz.ci/
+备用公开站：https://zhangyoung-notes.pages.dev/
 带安全响应头的私人版本：https://young.zzm77088.chatgpt.site/
 
 记录电气工程学习、AI 与网站实践、服务器折腾及生活。保留 18 篇独立文章、新封面与旧文章链接。网站使用静态 HTML、系统字体与原生 JavaScript，不依赖外部字体或脚本 CDN。
@@ -46,6 +47,8 @@ python -X utf8 scripts/build_cloudflare_pages.py
 打开 Cloudflare → Workers & Pages → `zhangyoung-notes` → Create deployment，选择 Production，上传 `zhangyoung-notes-public.zip` 并部署。文件全部上传后点 Deploy。GitHub 提交用于保存版本，正式域名的内容随 Pages 生产部署更新。
 
 部署成功后打开正式域名的首页、一篇旧文章和 `/feed.xml`。
+
+域名失效时可立即使用备用公开站。切换地址、恢复旧链接和从 ZIP 重新部署的步骤见[网站访问恢复预案](RECOVERY.md)。
 
 ## 发布边界
 
