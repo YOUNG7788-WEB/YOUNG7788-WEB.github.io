@@ -35,6 +35,18 @@ GitHub Pages 仓库提交源码、生成页面、安全工作流与 `worker/runt
 
 旧高清图仅从固定原站按白名单加载，不转发访客 Cookie 或认证头。旧 `article.html?id=…`、`app.js`、`article.js` 仅保留到新版页面的兼容跳转。
 
+## 发布到 Cloudflare Pages
+
+内容修改并运行构建后，在仓库根目录生成上传包。
+
+```sh
+python -X utf8 scripts/build_cloudflare_pages.py
+```
+
+打开 Cloudflare → Workers & Pages → `zhangyoung-notes` → Create deployment，选择 Production，上传 `zhangyoung-notes-public.zip` 并部署。文件全部上传后点 Deploy。GitHub 提交用于保存版本，正式域名的内容随 Pages 生产部署更新。
+
+部署成功后打开正式域名的首页、一篇旧文章和 `/feed.xml`。
+
 ## 发布边界
 
 根目录 `_config.yml` 在 GitHub Pages 构建中排除作者 JSON、源码和文档；不要恢复根目录 `.nojekyll`，它会使排除规则失效。仓库本身仍公开，私人草稿、密码和密钥不能进入仓库或其历史。
