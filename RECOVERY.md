@@ -6,6 +6,8 @@
 2. 在个人简介或新的分享里使用备用地址。已有链接可以把网址里的 `zhangyoung.kz.ci` 换成 `zhangyoung-notes.pages.dev`，保留文章路径和章节锚点。
 3. 到 [FreeDNS](https://freedns.my/)「我的域名」看账号是否仍持有该域名。仍持有时先检查是否需要免费续期，再查 [Cloudflare Pages](https://dash.cloudflare.com/) 项目的自定义域名状态。确认已经失去控制后，停用原地址的公开分享和推广。
 
+2026 年 12 月 8 日，备用首页的大陆 HTTPS 探测成功数为电信 11/30、联通 6/26、移动 11/27。向大陆读者切换地址时，同时按下文恢复 GitHub Pages 旧网址，分别复测两个入口后再公布。 [17CE 检测报告](https://www.17ce.com/site/http/20261208_8ee91e10f30e11f18095f54397826e03%3A1.html)
+
 ## 确认失去原域名后
 
 1. 在 Cloudflare 的 `zhangyoung-notes` 项目里解除已失去控制的 `zhangyoung.kz.ci` 和 `www.zhangyoung.kz.ci` 自定义域名绑定。只在仍有权限管理对应 DNS 区域时，清理失效的记录。保留 Pages 生产项目，备用网址随该项目提供。 [Cloudflare 自定义域名文档](https://developers.cloudflare.com/pages/configuration/custom-domains/#delete-a-custom-domain)
