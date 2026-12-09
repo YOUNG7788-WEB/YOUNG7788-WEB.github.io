@@ -2,27 +2,34 @@
   const figure = document.querySelector('.hero-portrait');
   const image = figure.querySelector('img');
   const canvas = figure.querySelector('canvas');
-  const button = document.querySelector('.portrait-replay');
+  const button = document.querySelector('.portrait-toggle');
+  const [pauseLabel, resumeLabel] = button.children;
   const context = canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!context || !image.decode) return;
+  if (!context || !image.decode || !window.IntersectionObserver) return;
 
-  let frame = 0, ready = false, played = false;
+  const duration = 1470;
+  const hold = 3000;
+  let frame = 0, timer = 0, sampleData;
+  let ready = false, visible = false, paused = false;
 
   function stop() {
     cancelAnimationFrame(frame);
+    clearTimeout(timer);
     frame = 0;
+    timer = 0;
     canvas.hidden = true;
     figure.style.removeProperty('--portrait-opacity');
   }
 
-  function play() {
-    if (!ready || reduced.matches) return;
-    stop();
-    const width = canvas.clientWidth || figure.clientWidth;
+  function prepare() {
+    const width = figure.clientWidth;
     const height = figure.clientHeight;
     if (!width || !height) return;
     const scale = Math.min(2, devicePixelRatio);
+    if (sampleData?.width === width && sampleData.height === height && sampleData.scale === scale) {
+      return sampleData;
+    }
     const sample = document.createElement('canvas');
     const columns = Math.min(104, Math.ceil(width / 3.7));
     const rows = Math.ceil(columns * height / width);
@@ -53,14 +60,31 @@
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
+    sampleData = {width, height, scale, colors, points};
+    return sampleData;
+  }
+
+  function animate(assembling) {
+    const data = prepare();
+    if (!data) return;
+    const {width, height, colors, points} = data;
     canvas.hidden = false;
-    figure.style.setProperty('--portrait-opacity', '.07');
-    const start = performance.now();
-    played = true;
+    const time = assembling ? duration : duration * .68;
+    let start;
 
     function draw(now) {
-      const progress = Math.min(1, (now - start) / 1470);
-      if (progress === 1) { stop(); return; }
+      start ??= now;
+      const elapsed = Math.min(1, (now - start) / time);
+      if (elapsed === 1) {
+        if (assembling) {
+          stop();
+          timer = setTimeout(() => { timer = 0; animate(false); }, hold);
+        } else {
+          animate(true);
+        }
+        return;
+      }
+      const progress = assembling ? elapsed : 1 - elapsed;
       const drift = (1 - progress) ** 3;
       const fade = Math.max(0, (progress - .35) / .65);
       context.clearRect(0, 0, width, height);
@@ -81,11 +105,17 @@
 
   function settings() {
     button.hidden = !ready || reduced.matches;
-    if (reduced.matches || document.hidden) stop();
-    if (!played && !document.hidden && figure.getBoundingClientRect().bottom > 0) play();
+    pauseLabel.hidden = paused;
+    resumeLabel.hidden = !paused;
+    if (!ready || !visible || paused || reduced.matches || document.hidden) {
+      stop();
+    } else if (!frame && !timer) {
+      animate(true);
+    }
   }
 
-  button.addEventListener('click', play);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; settings(); }).observe(figure);
+  button.addEventListener('click', () => { paused = !paused; settings(); });
   reduced.addEventListener('change', settings);
   document.addEventListener('visibilitychange', settings);
   image.decode().then(() => { ready = true; settings(); }).catch(() => {});
