@@ -20,6 +20,11 @@
          sizes="(max-width: 700px) 780px, 100vw" width="1664" height="936" fetchpriority="high" alt="">
   </div>
   <div class="frame hero-content">
+    <figure class="hero-portrait">
+      <img src="/assets/portrait/young-wide-768.webp" width="768" height="432" decoding="async"
+           alt="Young 的头像" data-zh-alt="Young 的头像" data-en-alt="Portrait of Young">
+      <canvas aria-hidden="true"></canvas>
+    </figure>
     <div class="hero-copy">
       <h1 id="hero-title">{%span|Young 的|Young’s%}{%span|工作手记|Field Notes%}</h1>
       {%p|我在这里记录电气学习、AI 工具和做过的项目，偶尔也写生活。|I write here about studying electrical engineering, trying AI tools, and building things. Sometimes I write about life, too.%}
@@ -29,6 +34,7 @@
       </div>
     </div>
     <a class="hero-scroll" href="#work">{{down}}{%span|向下探索|Explore below%}</a>
+    <button class="scene-control portrait-replay" type="button" hidden>{%span|重播头像动效|Replay portrait animation%}</button>
   </div>
   <img class="hero-near" data-depth="foreground" src="/assets/workbench/test-leads-820.webp" width="820" height="410" decoding="async" fetchpriority="low" alt="">
 </section>
@@ -68,9 +74,12 @@
 </section>
 <section class="about dark-band" id="about" aria-labelledby="about-title" data-scene="about">
   <div class="scene-art" aria-hidden="true">
-    <img class="scene-plate" data-depth="background" src="/assets/workbench/window-at-dawn-768.webp"
+    <div class="scene-plate about-plate" data-depth="background">
+      <img src="/assets/workbench/window-at-dawn-768.webp"
          srcset="/assets/workbench/window-at-dawn-768.webp 768w, /assets/workbench/window-at-dawn-1376.webp 1376w"
          sizes="(max-width: 700px) 768px, 100vw" width="1376" height="768" loading="lazy" decoding="async" alt="">
+      <canvas class="window-rain" aria-hidden="true"></canvas>
+    </div>
   </div>
   <div class="frame about-content" id="contact">
     <div class="about-copy">
@@ -81,6 +90,9 @@
         <a class="quiet-link" id="now" href="/posts/my-path.html">{%span|我的学习记录|What I’m learning%}</a>
       </div>
     </div>
+    <button class="scene-control rain-toggle" type="button" hidden>
+      {%span|暂停雨景|Pause rain%}{%span|继续雨景|Resume rain%}
+    </button>
   </div>
 </section>
 </main>

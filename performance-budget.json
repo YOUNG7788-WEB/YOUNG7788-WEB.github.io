@@ -26,8 +26,8 @@
     "contact-me": 14489
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 65545,
-  "homepage_gzip_bytes_for_comparison": 15799,
+  "homepage_required_html_bytes": 74854,
+  "homepage_gzip_bytes_for_comparison": 18257,
   "responsive_covers": {
     "a-share-quant-research": {
       "webp_960_bytes": 48770,
@@ -103,13 +103,13 @@
     }
   },
   "external_runtime_dependencies": 0,
-  "homepage_eager_images": 2,
-  "homepage_image_bytes": 61084,
-  "homepage_large_image_bytes": 111038,
+  "homepage_eager_images": 3,
+  "homepage_image_bytes": 84656,
+  "homepage_large_image_bytes": 134610,
   "delivery_notes": [
     "HTML contains all article titles and summaries; article bodies are static HTML.",
     "System fonts and a self-hosted display font; no external font or script CDN.",
-    "The hero ships responsive WebP art and a transparent foreground. The work, journal and about artwork loads lazily.",
+    "The hero ships responsive WebP art, a transparent foreground and a WebP portrait. The work, journal and about artwork loads lazily.",
     "Covers offer 960w and 1536w WebP; localized titles remain in HTML.",
     "No mainland availability assertion without actual mainland-node evidence."
   ],

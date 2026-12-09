@@ -67,7 +67,9 @@ def render(data, root, out):
     mail = escape(data['site']['contact']['zh'], quote=True)
     template = (root/'scripts/nightflight.html').read_text()
     css = '\n'.join((root/'scripts'/name).read_text() for name in ['editorial.css', 'type.css'])
-    js = '\n'.join((root/'scripts'/name).read_text() for name in ['editorial.js', 'note_preview.js', 'interface_motion.js'])
+    js = '\n'.join((root/'scripts'/name).read_text() for name in [
+        'editorial.js', 'note_preview.js', 'interface_motion.js', 'portrait_motion.js', 'window_rain.js',
+    ])
     template = re.sub(r'\{%([^|]+)\|([^|]+)\|(.+?)%\}', lambda m: tr(*m.groups()), template)
     slots = dict(css=css, js=js, nav=nav, entries=entries, filters=filters,
                  work=''.join(work), mail=mail, preview_sizes=PREVIEW_SIZES,

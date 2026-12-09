@@ -58,6 +58,7 @@
     one('#language').setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
     search.placeholder = lang === 'en' ? 'Search the journal' : '搜索手记';
     all('[data-zh-label]').forEach(node => node.setAttribute('aria-label', node.dataset[lang + 'Label']));
+    all('[data-zh-alt]').forEach(node => { node.alt = node.dataset[lang + 'Alt']; });
     themeLabel();
     display();
   }

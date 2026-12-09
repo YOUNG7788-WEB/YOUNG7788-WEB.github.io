@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-Ixj8vgRiuHXIoU9cnmaB3WQOwCevvIxKl2/raVVAjrs=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-PuV8PpBdJ7alh7688zuibORzUBPH+wM24vkv68lfv68=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101916"><meta name="description" content="Young 的工作手记。写电气工程、AI 工具、项目复盘和屏幕外的生活。">
 <title>工作手记 · Young</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
@@ -248,6 +248,41 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
   .scene-plate, .hero-near { transform: none; }
 }
 
+.hero-portrait {
+  position: absolute;
+  inset: auto -7% 3% auto;
+  width: min(42vw, 37rem);
+  pointer-events: none;
+  mask-image: linear-gradient(#000 74%, transparent 100%);
+}
+.hero-content { z-index: 2; }
+.hero-portrait img { width: 100%; height: auto; opacity: var(--portrait-opacity, 1); }
+.hero-portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-copy { position: relative; }
+.scene-control {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 1.25rem;
+  min-height: 2.75rem;
+  padding: .4rem .75rem;
+  border: 1px solid #f3f1e773;
+  background: #101916e8;
+  color: var(--ivory);
+  font-size: .78rem;
+}
+.about-content { position: relative; }
+.about-plate > img, .window-rain { position: absolute; inset: 0; width: 100%; height: 100%; }
+.about-plate > img { object-fit: cover; object-position: inherit; }
+.window-rain { pointer-events: none; }
+@media (max-width: 700px) {
+  .hero-portrait { inset: calc(var(--mast-height) + 1.15rem) -.7rem auto auto; width: min(69vw, 20rem); }
+  .portrait-replay { bottom: .6rem; }
+}
+@media (max-width: 700px) and (max-height: 690px) {
+  .hero-portrait { inset-block-start: calc(var(--mast-height) + .4rem); width: min(61vw, 16rem); }
+}
+
 @font-face {
   font-family: "Instrument Serif";
   src: url("/assets/type/instrument-serif-regular.woff2") format("woff2");
@@ -277,6 +312,11 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
          sizes="(max-width: 700px) 780px, 100vw" width="1664" height="936" fetchpriority="high" alt="">
   </div>
   <div class="frame hero-content">
+    <figure class="hero-portrait">
+      <img src="/assets/portrait/young-wide-768.webp" width="768" height="432" decoding="async"
+           alt="Young 的头像" data-zh-alt="Young 的头像" data-en-alt="Portrait of Young">
+      <canvas aria-hidden="true"></canvas>
+    </figure>
     <div class="hero-copy">
       <h1 id="hero-title"><span data-zh="Young 的" data-en="Young’s" >Young 的</span><span data-zh="工作手记" data-en="Field Notes" >工作手记</span></h1>
       <p data-zh="我在这里记录电气学习、AI 工具和做过的项目，偶尔也写生活。" data-en="I write here about studying electrical engineering, trying AI tools, and building things. Sometimes I write about life, too." >我在这里记录电气学习、AI 工具和做过的项目，偶尔也写生活。</p>
@@ -286,6 +326,7 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
       </div>
     </div>
     <a class="hero-scroll" href="#work"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg><span data-zh="向下探索" data-en="Explore below" >向下探索</span></a>
+    <button class="scene-control portrait-replay" type="button" hidden><span data-zh="重播头像动效" data-en="Replay portrait animation" >重播头像动效</span></button>
   </div>
   <img class="hero-near" data-depth="foreground" src="/assets/workbench/test-leads-820.webp" width="820" height="410" decoding="async" fetchpriority="low" alt="">
 </section>
@@ -403,9 +444,12 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
 </section>
 <section class="about dark-band" id="about" aria-labelledby="about-title" data-scene="about">
   <div class="scene-art" aria-hidden="true">
-    <img class="scene-plate" data-depth="background" src="/assets/workbench/window-at-dawn-768.webp"
+    <div class="scene-plate about-plate" data-depth="background">
+      <img src="/assets/workbench/window-at-dawn-768.webp"
          srcset="/assets/workbench/window-at-dawn-768.webp 768w, /assets/workbench/window-at-dawn-1376.webp 1376w"
          sizes="(max-width: 700px) 768px, 100vw" width="1376" height="768" loading="lazy" decoding="async" alt="">
+      <canvas class="window-rain" aria-hidden="true"></canvas>
+    </div>
   </div>
   <div class="frame about-content" id="contact">
     <div class="about-copy">
@@ -416,6 +460,9 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
         <a class="quiet-link" id="now" href="/posts/my-path.html"><span data-zh="我的学习记录" data-en="What I’m learning" >我的学习记录</span></a>
       </div>
     </div>
+    <button class="scene-control rain-toggle" type="button" hidden>
+      <span data-zh="暂停雨景" data-en="Pause rain" >暂停雨景</span><span data-zh="继续雨景" data-en="Resume rain" >继续雨景</span>
+    </button>
   </div>
 </section>
 </main>
@@ -492,6 +539,7 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
     one('#language').setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
     search.placeholder = lang === 'en' ? 'Search the journal' : '搜索手记';
     all('[data-zh-label]').forEach(node => node.setAttribute('aria-label', node.dataset[lang + 'Label']));
+    all('[data-zh-alt]').forEach(node => { node.alt = node.dataset[lang + 'Alt']; });
     themeLabel();
     display();
   }
@@ -679,5 +727,188 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
   window.addEventListener('pageshow', schedule);
   reduced.addEventListener('change', schedule);
   update();
+})();
+
+(() => {
+  const figure = document.querySelector('.hero-portrait');
+  const image = figure.querySelector('img');
+  const canvas = figure.querySelector('canvas');
+  const button = document.querySelector('.portrait-replay');
+  const context = canvas.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!context || !image.decode) return;
+
+  let frame = 0, ready = false, played = false;
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    canvas.hidden = true;
+    figure.style.removeProperty('--portrait-opacity');
+  }
+
+  function play() {
+    if (!ready || reduced.matches) return;
+    stop();
+    const width = canvas.clientWidth || figure.clientWidth;
+    const height = figure.clientHeight;
+    if (!width || !height) return;
+    const scale = Math.min(2, devicePixelRatio);
+    const sample = document.createElement('canvas');
+    const columns = Math.min(104, Math.ceil(width / 3.7));
+    const rows = Math.ceil(columns * height / width);
+    sample.width = columns;
+    sample.height = rows;
+    const pixels = sample.getContext('2d');
+    if (!pixels) return;
+    pixels.drawImage(image, 0, 0, columns, rows);
+    const data = pixels.getImageData(0, 0, columns, rows).data;
+    const cell = width / columns;
+    const colors = ['#f4efd0', '#ccda95', '#cf935a'];
+    const points = colors.map(() => []);
+
+    for (let row = 0; row < rows; row++) {
+      for (let column = 0; column < columns; column++) {
+        const index = 4 * (row * columns + column);
+        if (data[index + 3] < 134 || Math.random() > .66) continue;
+        const brightness = (data[index] + data[index + 1] + data[index + 2]) / 765;
+        const group = data[index] > data[index + 2] + 52 ? 2 : Number(brightness < .43);
+        points[group].push({
+          x: (column + .5) * cell, y: (row + .5) * height / rows,
+          dx: (Math.random() - .5) * cell * 32, dy: (Math.random() - .54) * cell * 22,
+          size: cell * (.22 + Math.random() * .48),
+        });
+      }
+    }
+
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    canvas.hidden = false;
+    figure.style.setProperty('--portrait-opacity', '.07');
+    const start = performance.now();
+    played = true;
+
+    function draw(now) {
+      const progress = Math.min(1, (now - start) / 1470);
+      if (progress === 1) { stop(); return; }
+      const drift = (1 - progress) ** 3;
+      const fade = Math.max(0, (progress - .35) / .65);
+      context.clearRect(0, 0, width, height);
+      context.globalAlpha = Math.min(1, progress * 7 + .28) * (1 - fade);
+      figure.style.setProperty('--portrait-opacity', String(.07 + .93 * fade));
+      points.forEach((group, index) => {
+        context.fillStyle = colors[index];
+        context.beginPath();
+        for (const dot of group) {
+          context.rect(dot.x + dot.dx * drift, dot.y + dot.dy * drift, dot.size, dot.size);
+        }
+        context.fill();
+      });
+      frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+  }
+
+  function settings() {
+    button.hidden = !ready || reduced.matches;
+    if (reduced.matches || document.hidden) stop();
+    if (!played && !document.hidden && figure.getBoundingClientRect().bottom > 0) play();
+  }
+
+  button.addEventListener('click', play);
+  reduced.addEventListener('change', settings);
+  document.addEventListener('visibilitychange', settings);
+  image.decode().then(() => { ready = true; settings(); }).catch(() => {});
+})();
+
+(() => {
+  const section = document.querySelector('.about');
+  const image = section.querySelector('.about-plate img');
+  const canvas = section.querySelector('.window-rain');
+  const button = section.querySelector('.rain-toggle');
+  const [pauseLabel, resumeLabel] = button.children;
+  const context = canvas.getContext('2d');
+  if (!context || !window.IntersectionObserver || !window.ResizeObserver) return;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const drops = Array.from({length: 155}, () => ({
+    x: Math.random(), y: Math.random(), speed: .22 + Math.random() * .49,
+    length: 8 + Math.random() * 20, opacity: .13 + Math.random() * .35,
+  }));
+  let width = 0, height = 0, frame = 0, previous = 0;
+  let visible = false, paused = false, glass;
+
+  function measure() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    if (!width || !height) return;
+    const ratio = Math.min(1.5, devicePixelRatio);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const [alignX, alignY] = getComputedStyle(image).objectPosition.split(' ').map(value => parseFloat(value) / 100);
+    const aspect = image.naturalWidth / image.naturalHeight || 1376 / 768;
+    const photoWidth = Math.max(width, height * aspect);
+    const photoHeight = photoWidth / aspect;
+    const x = value => (width - photoWidth) * alignX + photoWidth * value;
+    const y = value => (height - photoHeight) * alignY + photoHeight * value;
+    glass = new Path2D();
+    glass.moveTo(x(.502), y(0));
+    glass.lineTo(x(1), y(0));
+    glass.lineTo(x(1), y(.88));
+    glass.lineTo(x(.502), y(.75));
+    glass.closePath();
+  }
+
+  function paint(now) {
+    const dt = previous ? Math.min(.045, (now - previous) / 1000) : 0;
+    previous = now;
+    context.clearRect(0, 0, width, height);
+    if (glass) {
+      context.save();
+      context.clip(glass);
+      context.strokeStyle = '#d6e4de';
+      context.lineCap = 'round';
+      for (const drop of drops) {
+        drop.x = (drop.x + dt * drop.speed * .12) % 1;
+        drop.y = (drop.y + dt * drop.speed) % 1;
+        const x = drop.x * (width + 34) - 20;
+        const y = drop.y * (height + 36) - 30;
+        const length = drop.length * Math.min(1, width / 530);
+        context.globalAlpha = drop.opacity;
+        context.lineWidth = .55 + drop.speed;
+        context.beginPath();
+        context.moveTo(x, y);
+        context.lineTo(x + length * .21, y + length);
+        context.stroke();
+      }
+      context.restore();
+    }
+    frame = requestAnimationFrame(paint);
+  }
+
+  function sync() {
+    button.hidden = reduced.matches;
+    pauseLabel.hidden = paused;
+    resumeLabel.hidden = !paused;
+    if (visible && !paused && !reduced.matches && !document.hidden) {
+      if (!frame) frame = requestAnimationFrame(paint);
+      return;
+    }
+    cancelAnimationFrame(frame);
+    frame = 0;
+    previous = 0;
+    context.clearRect(0, 0, width, height);
+  }
+
+  new ResizeObserver(measure).observe(canvas);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(section);
+  button.addEventListener('click', () => { paused = !paused; sync(); });
+  image.addEventListener('load', measure);
+  reduced.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  measure();
+  sync();
 })();
 </script></body></html>
