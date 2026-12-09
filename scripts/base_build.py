@@ -111,7 +111,7 @@ def head(title, description, path, alternate, lang, image=''):
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-        '<meta name="theme-color" content="#f5f3ed">'
+        '<meta name="theme-color" content="#f3f1e7">'
         f'<meta name="description" content="{escape(description)}"><title>{escape(title)}</title>'
         f'<link rel="canonical" href="{root+path}">'
         f'<link rel="alternate" hreflang="{lang}" href="{root+path}">'
@@ -216,7 +216,7 @@ for lang, prefix in [('zh', ''), ('en', 'en/')]:
         sections.append(f'<section id="{category["id"]}"><h2>{escape(category[lang])}</h2>{"".join(notes)}</section>')
     lite = f"""<!doctype html><html lang="{locale}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · {brand}</title>
-<meta name="theme-color" content="#f5f3ed"><link rel="canonical" href="{root}{path}">
+<meta name="theme-color" content="#f3f1e7"><link rel="canonical" href="{root}{path}">
 <link rel="alternate" hreflang="{other_lang}" href="{root.rstrip('/')}{alternate}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>{lite_css}</style></head>
 <body><header><nav aria-label="{brand}"><a href="{home}">{back}</a><a href="{alternate}" lang="{other_lang}">{switch_label}</a></nav>

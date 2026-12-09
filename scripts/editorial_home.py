@@ -8,6 +8,17 @@ import xml.etree.ElementTree as ET
 from cover_art import PREVIEW_SIZES, cover_sources
 
 
+def icon(paths):
+    return ('<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" '
+            f'aria-hidden="true" focusable="false">{paths}</svg>')
+
+
+ARROW = icon('<path d="M4 12h15m-6-6 6 6-6 6"/>')
+DOWN = icon('<path d="M12 4v15m-6-6 6 6 6-6"/>')
+SEARCH = icon('<circle cx="10.75" cy="10.75" r="5.75"/><path d="m15 15 4.5 4.5"/>')
+
+
 def tr(tag, zh, en, attrs=''):
     return f'<{tag} data-zh="{escape(zh, quote=True)}" data-en="{escape(en, quote=True)}" {attrs}>{escape(zh)}</{tag}>'
 
@@ -21,7 +32,7 @@ def note_entry(item, category):
     title, summary = item['title'], item['summary']
     keywords = escape(' '.join([*title.values(), *summary.values(), category['zh'], category['en']]), quote=True)
     return f'''<article class="note-card" data-id="{ident}" data-category="{category['id']}" data-search="{keywords}">
-      <a href="{link(ident)}"><img {cover_sources(ident, '(max-width: 720px) 88vw, 38vw')} width="960" height="640" loading="lazy" alt="">
+      <a href="{link(ident)}"><img {cover_sources(ident, '(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw')} width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline">{tr('span', category['zh'], category['en'], 'class="cat"')}<time datetime="{item['date']}">{item['date']}</time></div>
       {tr('h3', title['zh'], title['en'])}{tr('p', summary['zh'], summary['en'], 'class="row-summary"')}</div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog">{tr('span','速览','Preview')}</button></article>'''
@@ -51,18 +62,19 @@ def render(data, root, out):
     work = []
     for ident, zh, en, desc, desc_en in projects:
         work.append(f'''<li class="project">
-        <h3><a href="{link(ident)}">{tr('span', zh, en)}</a></h3>
-        {tr('p', desc, desc_en)}
-        <a class="project-link" href="{link(ident)}" data-zh-label="{escape('阅读 ' + zh)}" data-en-label="{escape('Read ' + en)}">{tr('span', '阅读全文', 'Read article')}</a></li>''')
+        <a href="{link(ident)}"><h3>{tr('span', zh, en)}</h3>
+        {tr('p', desc, desc_en)}{ARROW}</a></li>''')
     mail = escape(data['site']['contact']['zh'], quote=True)
     template = (root/'scripts/nightflight.html').read_text()
     css = '\n'.join((root/'scripts'/name).read_text() for name in ['editorial.css', 'type.css'])
     js = '\n'.join((root/'scripts'/name).read_text() for name in ['editorial.js', 'note_preview.js', 'interface_motion.js'])
     template = re.sub(r'\{%([^|]+)\|([^|]+)\|(.+?)%\}', lambda m: tr(*m.groups()), template)
-    slots = dict(css=css, js=js, nav=nav, entries=entries, filters=filters, work=''.join(work), mail=mail, preview_sizes=PREVIEW_SIZES)
+    slots = dict(css=css, js=js, nav=nav, entries=entries, filters=filters,
+                 work=''.join(work), mail=mail, preview_sizes=PREVIEW_SIZES,
+                 arrow=ARROW, down=DOWN, search_icon=SEARCH)
     html = re.sub(r'\{\{(\w+)\}\}',lambda m: slots[m[1]],template)
     (out/'index.html').write_text(html)
-    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#253180"/><path d="M13 16h13v4h-3l10 14 10-14h-4v-4h12v4h-3L35 38v10h6v4H24v-4h6V38L17 20h-4z" fill="#f5f3ed"/><circle cx="49" cy="47" r="4" fill="#ffca9f"/></svg>')
+    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#101916"/><path d="M13 16h13v4h-3l10 14 10-14h-4v-4h12v4h-3L35 38v10h6v4H24v-4h6V38L17 20h-4z" fill="#f3f1e7"/><circle cx="49" cy="47" r="4" fill="#dbe992"/></svg>')
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
     origin = 'https://young7788-web.github.io'

@@ -1,59 +1,99 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f3ed"><meta name="description" content="Young 的工作手记。写电气工程、程序、项目复盘和屏幕外的生活。">
+<meta name="theme-color" content="#101916"><meta name="description" content="Young 的工作手记。写电气工程、AI 工具、项目复盘和屏幕外的生活。">
 <title>工作手记 · Young</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
-<meta property="og:title" content="工作手记 · Young"><meta property="og:description" content="电气工程、AI 实践和生活手记。">
-<meta property="og:image" content="https://young7788-web.github.io/assets/portrait/young-wide-1440.webp">
+<meta property="og:title" content="工作手记 · Young"><meta property="og:description" content="电气学习、AI 工具、项目和生活手记。">
+<meta property="og:image" content="https://young7788-web.github.io/assets/workbench/blue-hour-1664.webp">
 <style>{{css}}</style></head>
-<body id="home"><a class="skip" href="#main">{%span|跳到正文|Skip to content%}</a>
+<body id="home">
+<a class="skip" href="#main">{%span|跳到正文|Skip to content%}</a>
 <header class="mast"><div class="frame mast-inner">
-<a class="brand" href="#home">Young<span aria-hidden="true">.</span></a>
-<nav id="mainnav" aria-label="导航">{{nav}}</nav><button id="language" class="language" type="button">EN</button>
+  <a class="brand" href="#home" aria-label="Young · 工作手记" data-zh-label="Young · 工作手记" data-en-label="Young · Field Notes">Young<span aria-hidden="true">.</span></a>
+  <nav id="mainnav" aria-label="导航">{{nav}}</nav>
+  <button id="language" class="language" type="button" hidden>EN</button>
 </div></header>
-<main id="main">
-<section class="frame hero" aria-labelledby="hero-title"><div class="particle-field" aria-hidden="true"></div>
-<div class="hero-copy"><h1 id="hero-title">{%span|把做过的事写下来|Notes from the workbench%}</h1>
-{%p|我叫 Young，学电气工程。这里记我做过的项目、犯过的错，以及后来是怎么修好的。|I’m Young, an electrical engineering student. I write about what I build, what breaks and how I work through it.%}
-<div class="hero-actions"><a class="solid" href="#work">{%span|看项目|See the work%}</a><a href="#writing">{%span|翻手记|Browse the notes%}</a></div></div>
-<figure class="hero-art">
-<img src="/assets/portrait/young-wide-768.webp" srcset="/assets/portrait/young-wide-768.webp 768w, /assets/portrait/young-wide-1440.webp 1440w"
-     sizes="(max-width: 48rem) 92vw, (max-width: 98rem) 60vw, 58rem" width="768" height="432"
-     fetchpriority="high" decoding="async" alt="Young">
-<canvas class="hero-grain" aria-hidden="true"></canvas></figure>
-<div class="hero-meta"><p class="hero-index">{%span|电气工程、程序与日常|Engineering, software and everyday life%}</p>
-<div class="hero-media"><a href="/assets/portrait/young-wide-3840.webp">{%span|查看 4K 头像|View 4K portrait%}</a>
-<button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>{%span|定格粒子|Freeze particles%}</button></div></div>
+<main id="main" tabindex="-1">
+<section class="hero dark-band" aria-labelledby="hero-title" data-scene="hero">
+  <div class="scene-art" aria-hidden="true">
+    <img class="scene-plate" data-depth="background" src="/assets/workbench/blue-hour-800.webp" srcset="/assets/workbench/blue-hour-800.webp 800w, /assets/workbench/blue-hour-1664.webp 1664w"
+         sizes="(max-width: 700px) 780px, 100vw" width="1664" height="936" fetchpriority="high" alt="">
+  </div>
+  <div class="frame hero-content">
+    <div class="hero-copy">
+      <h1 id="hero-title">{%span|Young 的|Young’s%}{%span|工作手记|Field Notes%}</h1>
+      {%p|我在这里记录电气学习、AI 工具和做过的项目，偶尔也写生活。|I write here about studying electrical engineering, trying AI tools, and building things. Sometimes I write about life, too.%}
+      <div class="hero-actions">
+        <a class="action action-primary" href="#writing">{%span|读手记|Read the notes%}{{arrow}}</a>
+        <a class="action action-outline" href="#work">{%span|看项目|See projects%}</a>
+      </div>
+    </div>
+    <a class="hero-scroll" href="#work">{{down}}{%span|向下探索|Explore below%}</a>
+  </div>
+  <img class="hero-near" data-depth="foreground" src="/assets/workbench/test-leads-820.webp" width="820" height="410" decoding="async" fetchpriority="low" alt="">
 </section>
-<section class="frame band" id="work" aria-labelledby="work-title"><div class="particle-field" aria-hidden="true"></div>
-<div class="section-title" id="explore"><h2 id="work-title">{%span|项目怎么做成|How the work came together%}</h2></div>
-<div class="work-layout"><figure class="work-art"><img src="/assets/field-journal/sydney-desk-720.webp" srcset="/assets/field-journal/sydney-desk-720.webp 720w, /assets/field-journal/sydney-desk-1360.webp 1360w" sizes="(max-width: 48rem) 90vw, 52vw" width="1360" height="765" loading="lazy" decoding="async" alt=""></figure>
-<ul class="projects">{{work}}</ul></div>
+<section class="work dark-band" id="work" aria-labelledby="work-title" data-scene="work">
+  <div class="frame work-layout">
+    <figure class="work-art">
+      <img class="scene-plate" data-depth="background" src="/assets/workbench/project-desk-720.webp"
+           srcset="/assets/workbench/project-desk-720.webp 720w, /assets/workbench/project-desk-1440.webp 1440w"
+           sizes="(max-width: 700px) 90vw, 46vw" width="1440" height="810" loading="lazy" decoding="async" alt="">
+    </figure>
+    <div class="work-copy" id="explore">
+      <h2 id="work-title">{%span|我做的项目|Things I’ve built%}</h2>
+      <ul class="projects">{{work}}</ul>
+    </div>
+  </div>
 </section>
-<section class="frame band journal" id="writing" aria-labelledby="journal-title"><div class="particle-field" aria-hidden="true"></div>
-<div class="section-title" id="collection"><h2 id="journal-title">{%span|工作手记|Field notes%}</h2></div>
-<div class="journal-controls"><div class="filters" aria-label="Topics">{{filters}}</div>
-<label class="search-label" for="search"><span class="visually-hidden">{%span|搜索手记|Search the journal%}</span>
-<input type="search" id="search" placeholder="搜索手记"></label></div>
-<div id="article-list" class="article-list">{{entries}}</div>
-<p id="empty" hidden>{%span|没找到这篇手记。试试另一个关键词。|No notes found. Try another keyword.%}</p>
-<div class="journal-footer"><output id="result-count" aria-live="polite"></output><div class="journal-tools">
-<div class="modes"><button type="button" data-view="list" aria-pressed="true">{%span|索引|Index%}</button>
-<button type="button" data-view="archive" aria-pressed="false">{%span|封面|Covers%}</button></div>
-<button id="load-more" type="button" aria-controls="article-list" hidden></button></div></div>
+<section class="journal" id="writing" aria-labelledby="journal-title">
+  <div class="frame">
+    <div class="journal-heading" id="collection">
+      <h2 id="journal-title">{%span|手记索引|Journal index%}</h2>
+      <label class="search-label" for="search" hidden>{{search_icon}}<span class="visually-hidden">{%span|搜索手记|Search the journal%}</span>
+        <input type="search" id="search" placeholder="搜索手记"></label>
+    </div>
+    <div class="journal-controls" hidden>
+      <div class="filters" role="group" aria-label="题材" data-zh-label="题材" data-en-label="Topics">{{filters}}</div>
+      <div class="modes" role="group" aria-label="显示方式" data-zh-label="显示方式" data-en-label="View">
+        <button type="button" data-view="archive" aria-pressed="true">{%span|封面|Covers%}</button>
+        <button type="button" data-view="list" aria-pressed="false">{%span|列表|List%}</button>
+      </div>
+    </div>
+    <div id="article-list" class="article-list archive">{{entries}}</div>
+    <p id="empty" hidden>{%span|没有找到匹配的手记。|No matching notes found.%}</p>
+    <div class="journal-footer"><output id="result-count" aria-live="polite"></output>
+      <button id="load-more" type="button" aria-controls="article-list" hidden></button>
+    </div>
+  </div>
 </section>
-<section class="about" id="about" aria-labelledby="about-title"><div class="particle-field" aria-hidden="true"></div><div class="frame">
-<div class="about-grid" id="contact">
-<div><h2 id="about-title">{%span|来聊聊|Let’s talk%}</h2>
-{%p|如果你也遇到过某篇手记里的问题，或者想给我看看你做的东西，可以写封邮件。|If you’ve run into a problem I wrote about or have something you’d like to show me, send me a note.%}
-<p id="now"><a href="/posts/my-path.html">{%span|我的学习记录|What I’m learning%}</a></p></div>
-<div class="about-links"><a href="mailto:{{mail}}">{%span|写邮件|Email me%}</a>
-<a href="https://github.com/YOUNG7788-WEB">GitHub</a><a href="/lite.html">{%span|省流目录|Text-only index%}</a></div>
-</div>
-<footer class="site-footer"><p>Young · {%span|工作手记|Field Notes%}</p><div><a href="/feed.xml">RSS</a>
-<button id="theme" type="button" hidden></button><a href="#home">{%span|回到顶部|Back to top%}</a></div></footer>
-</div></section>
+<section class="about dark-band" id="about" aria-labelledby="about-title" data-scene="about">
+  <div class="scene-art" aria-hidden="true">
+    <img class="scene-plate" data-depth="background" src="/assets/workbench/window-at-dawn-768.webp"
+         srcset="/assets/workbench/window-at-dawn-768.webp 768w, /assets/workbench/window-at-dawn-1376.webp 1376w"
+         sizes="(max-width: 700px) 768px, 100vw" width="1376" height="768" loading="lazy" decoding="async" alt="">
+  </div>
+  <div class="frame about-content" id="contact">
+    <div class="about-copy">
+      <h2 id="about-title">{%span|关于我|About me%}</h2>
+      {%p|我是 Young。我学电气工程，也喜欢折腾工具。遇到有意思的问题，我会试着把排查过程和最后的结果记下来。|I’m Young. I study electrical engineering and like tinkering with tools. When a problem catches my attention, I write down how I worked through it and what happened.%}
+      <div class="about-actions">
+        <a class="action action-primary" href="mailto:{{mail}}">{%span|联系我|Get in touch%}{{arrow}}</a>
+        <a class="quiet-link" id="now" href="/posts/my-path.html">{%span|我的学习记录|What I’m learning%}</a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+<footer class="dark-band footer-band">
+  <div class="frame site-footer">
+    <a class="brand" href="#home">Young<span aria-hidden="true">.</span></a>
+    <div>
+      <a href="https://github.com/YOUNG7788-WEB">GitHub</a><a href="/lite.html">{%span|轻量版|Text-only%}</a><a href="/feed.xml">RSS</a>
+      <button id="theme" type="button" hidden></button>
+      <a href="#home">{%span|回到开头|Back to top%}</a>
+    </div>
+  </div>
+</footer>
 <dialog id="note-dialog" aria-labelledby="preview-title"><header><output id="preview-position"></output><button type="button" id="preview-close" autofocus>{%span|关闭|Close%}</button></header>
 <img id="preview-image" src="/assets/night-prints/vps-review-960.webp" loading="lazy" width="960" height="640" sizes="{{preview_sizes}}" alt=""><div class="dialog-text"><p id="preview-meta"></p><h2 id="preview-title"></h2><p id="preview-summary"></p><a id="preview-read" href="/lite.html">{%span|阅读全文|Read article%}</a></div>
 <footer><button type="button" id="preview-previous">{%span|上一篇|Previous%}</button><button type="button" id="preview-next">{%span|下一篇|Next%}</button></footer></dialog>

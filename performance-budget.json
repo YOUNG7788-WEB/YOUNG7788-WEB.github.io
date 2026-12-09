@@ -1,5 +1,5 @@
 {
-  "design": "Field Notes · Night journal",
+  "design": "Field Notes · From workbench to dawn",
   "content_latest_date": "2026-11-14",
   "articles": 18,
   "unique_covers": 18,
@@ -26,8 +26,8 @@
     "contact-me": 14489
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 72749,
-  "homepage_gzip_bytes_for_comparison": 17960,
+  "homepage_required_html_bytes": 65545,
+  "homepage_gzip_bytes_for_comparison": 15799,
   "responsive_covers": {
     "a-share-quant-research": {
       "webp_960_bytes": 48770,
@@ -103,14 +103,14 @@
     }
   },
   "external_runtime_dependencies": 0,
-  "homepage_eager_images": 1,
-  "homepage_image_bytes": 23572,
-  "homepage_large_image_bytes": 66952,
+  "homepage_eager_images": 2,
+  "homepage_image_bytes": 61084,
+  "homepage_large_image_bytes": 111038,
   "delivery_notes": [
     "HTML contains all article titles and summaries; article bodies are static HTML.",
-    "System fonts; no Google Fonts, external script CDN, analytics or third-party API.",
-    "Hero has transparent 768w and 1440w WebP sources; project and journal artwork load lazily.",
-    "Covers offer 960w and 1536w WebP to match layout width and screen density; titles remain localized HTML.",
+    "System fonts and a self-hosted display font; no external font or script CDN.",
+    "The hero ships responsive WebP art and a transparent foreground. The work, journal and about artwork loads lazily.",
+    "Covers offer 960w and 1536w WebP; localized titles remain in HTML.",
     "No mainland availability assertion without actual mainland-node evidence."
   ],
   "csp_protected_pages": 41

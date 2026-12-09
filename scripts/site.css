@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --bg: #f5f3ed;
-  --panel: #e5e8f2;
-  --ink: #171e39;
-  --dim: #535b6d;
-  --edge: #c7c5c0;
-  --link: #253180;
-  --accent: #27368f;
+  --bg: #f3f1e7;
+  --panel: #e8e9dc;
+  --ink: #18231c;
+  --dim: #46544b;
+  --edge: #c8c9bb;
+  --link: #34532c;
+  --accent: #394e2e;
   --display: "Instrument Serif", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
   --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
   --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -14,13 +14,13 @@
 }
 :root.dark {
   color-scheme: dark;
-  --bg: #141829;
-  --panel: #20263d;
-  --ink: #f0eee8;
-  --dim: #c1c5d6;
-  --edge: #49506a;
-  --link: #bdc7ff;
-  --accent: #ffd6ad;
+  --bg: #1b261f;
+  --panel: #28352b;
+  --ink: #f1f2e6;
+  --dim: #c3cebf;
+  --edge: #5b695d;
+  --link: #c9dc9f;
+  --accent: #dbe992;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 1.4rem; }

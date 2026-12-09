@@ -7,7 +7,9 @@
 
 ## 设计与内容
 
-首页使用示波器主图、项目选读、手记索引和关于页段。正文使用横向封面、衬线正文、章节目录和阅读进度线。支持中英文和深色阅读，动效尊重系统偏好。全部 18 篇手记提供中英文全文。原创无字插画封面位于 `assets/night-prints/`，含 960 和 1536 像素宽版本，中英文标题在网页中排版。手记书架支持题材筛选、封面与列表切换，快速预览可在当前可见结果中前后翻阅。
+首页从夜间工作台切入，经项目和手记索引，最后来到晨窗下的关于段。工作台照片与透明前景以不同速度滚动，系统启用减少动态效果时显示静止画面。场景实现参考 [Google Gemini 的视差流程](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax)。场景图位于 `assets/workbench/`，其中晨窗由 Nano Banana 2 Lite 生成，工作台、项目图和透明探针由 Codex 生图生成。
+
+正文使用横向封面、衬线正文、章节目录和阅读进度线。支持中英文和深色阅读。全部 18 篇手记提供中英文全文。原创无字插画封面位于 `assets/night-prints/`，含 960 和 1536 像素宽版本，中英文标题在网页中排版。手记索引支持搜索、题材筛选、封面与列表切换，快速预览可在当前可见结果中前后翻阅。
 
 文章与分类源在 `content.json`，仅放已公开内容。首页源为 `scripts/editorial_home.py`、`scripts/editorial.css`、`scripts/editorial.js`，界面动效为 `scripts/interface_motion.js`；正文样式与交互为 `scripts/site.css`、`scripts/site.js`。
 

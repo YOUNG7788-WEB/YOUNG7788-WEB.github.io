@@ -24,5 +24,21 @@ def optimize(data,out,source_root=None):
    path.write_text(text)
   reports[i['id']]={'webp_960_bytes':(root/compact).stat().st_size,'webp_1536_bytes':(root/large).stat().st_size}
  html=(out/'index.html').read_text()
- budget.update(homepage_required_html_bytes=len(html.encode()),homepage_gzip_bytes_for_comparison=len(gzip.compress(html.encode())),responsive_covers=reports,external_runtime_dependencies=0,homepage_eager_images=1,homepage_image_bytes=(root/'assets/portrait/young-wide-768.webp').stat().st_size,homepage_large_image_bytes=(root/'assets/portrait/young-wide-1440.webp').stat().st_size,delivery_notes=['HTML contains all article titles and summaries; article bodies are static HTML.','System fonts; no Google Fonts, external script CDN, analytics or third-party API.','Hero has transparent 768w and 1440w WebP sources; project and journal artwork load lazily.','Covers offer 960w and 1536w WebP to match layout width and screen density; titles remain localized HTML.','No mainland availability assertion without actual mainland-node evidence.'])
+ scenes = root/'assets/workbench'
+ foreground_bytes = (scenes/'test-leads-820.webp').stat().st_size
+ budget.update(
+  design='Field Notes · From workbench to dawn',
+  homepage_required_html_bytes=len(html.encode()),
+  homepage_gzip_bytes_for_comparison=len(gzip.compress(html.encode())),
+  responsive_covers=reports, external_runtime_dependencies=0, homepage_eager_images=2,
+  homepage_image_bytes=(scenes/'blue-hour-800.webp').stat().st_size + foreground_bytes,
+  homepage_large_image_bytes=(scenes/'blue-hour-1664.webp').stat().st_size + foreground_bytes,
+  delivery_notes=[
+   'HTML contains all article titles and summaries; article bodies are static HTML.',
+   'System fonts and a self-hosted display font; no external font or script CDN.',
+   'The hero ships responsive WebP art and a transparent foreground. The work, journal and about artwork loads lazily.',
+   'Covers offer 960w and 1536w WebP; localized titles remain in HTML.',
+   'No mainland availability assertion without actual mainland-node evidence.',
+  ],
+ )
  (out/'performance-budget.json').write_text(json.dumps(budget,ensure_ascii=False,indent=2)+'\n')

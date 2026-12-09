@@ -8,10 +8,10 @@
   const views = all('[data-view]');
   const root = document.documentElement;
   const articleList = one('#article-list');
-  const initialNotes = 4;
+  const initialNotes = 3;
   const theme = one('#theme');
   root.classList.add('js');
-  theme.hidden = false;
+  all('#theme, #language, .search-label, .journal-controls').forEach(control => { control.hidden = false; });
   let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
   let category = 'all';
   let expanded = false;
@@ -29,7 +29,6 @@
   function display() {
     const query = normalize(search.value);
     let found = 0, visible = 0;
-    articleList.classList.toggle("unfeatured", category !== "all" || Boolean(query));
     for (const row of rows) {
       const body = stories.get(lang + row.dataset.id);
       const words = row.dataset.search + ' ' + (body || '');

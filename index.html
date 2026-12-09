@@ -1,308 +1,251 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-uH5F56kN4AEa7YNASZtzE8/FGlHtZ/dGgBDHGRK3OQQ=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f3ed"><meta name="description" content="Young 的工作手记。写电气工程、程序、项目复盘和屏幕外的生活。">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-Ixj8vgRiuHXIoU9cnmaB3WQOwCevvIxKl2/raVVAjrs=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101916"><meta name="description" content="Young 的工作手记。写电气工程、AI 工具、项目复盘和屏幕外的生活。">
 <title>工作手记 · Young</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
-<meta property="og:title" content="工作手记 · Young"><meta property="og:description" content="电气工程、AI 实践和生活手记。">
-<meta property="og:image" content="https://young7788-web.github.io/assets/portrait/young-wide-1440.webp">
-<style>/* Hallmark: custom editorial direction. */
-/* Review: clear navy masthead, restrained accents, reading-first spacing. */
-:root {
+<meta property="og:title" content="工作手记 · Young"><meta property="og:description" content="电气学习、AI 工具、项目和生活手记。">
+<meta property="og:image" content="https://young7788-web.github.io/assets/workbench/blue-hour-1664.webp">
+<style>:root {
   color-scheme: light;
-  --paper: #f5f3ed;
-  --ink: #171e39;
-  --muted: #535b6d;
-  --rule: #c7c5c0;
-  --panel: #e5e8f2;
-  --pine: #242d7b;
-  --snow: #fdf9f1;
-  --accent: #27368f;
-  --signal: #3446ac;
-  --display: "Instrument Serif", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
-  --hero-panel: #253180;
-  --hero-text: #fff8eb;
-  --hero-accent: #ffca9f;
-  --hero-hover: #ffddb9;
+  --paper: #f3f1e7;
+  --ink: #18231c;
+  --muted: #46544b;
+  --rule: #c8c9bb;
+  --panel: #e8e9dc;
+  --accent: #394e2e;
+  --night: #101916;
+  --ivory: #f3f1e7;
+  --night-muted: #d1d7ca;
+  --night-rule: #535f55;
+  --lime: #dbe992;
+  --display: "Instrument Serif", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
   --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
   --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   --mono: ui-monospace, Consolas, monospace;
-  --dark-paper: #141829;
-  --dark-ink: #f0eee8;
-  --dark-muted: #c1c5d6;
-  --dark-rule: #49506a;
-  --dark-panel: #20263d;
-  --dark-accent: #ffd6ad;
-  --fine-dust: #e3e6fb;
-  --warm-spark: #ffdcbb;
-  --light-rule: #7883bc;
-  --overlay: #141829c2;
-  --mask-ink: #000;
-  --section-gap: clamp(1.25rem, 4vw, 3.8rem);
-  --mast-height: clamp(4.25rem, 7.2vw, 6.25rem);
-  --gutter: clamp(1rem, 3.25vw, 3.5rem);
+  --gutter: clamp(1.35rem, 7vw, 8rem);
+  --mast-height: clamp(4.25rem, 5.3vw, 5.3rem);
+  --section-gap: clamp(1.5rem, 4.5vw, 5.2rem);
 }
 :root.dark {
   color-scheme: dark;
-  --paper: var(--dark-paper);
-  --ink: var(--dark-ink);
-  --muted: var(--dark-muted);
-  --rule: var(--dark-rule);
-  --panel: var(--dark-panel);
-  --pine: var(--hero-panel);
-  --accent: var(--dark-accent);
-  --signal: var(--dark-accent);
+  --paper: #1b261f;
+  --ink: #f1f2e6;
+  --muted: #c3cebf;
+  --rule: #5b695d;
+  --panel: #28352b;
+  --accent: #dbe992;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html, body { overflow-x: clip; }
-html { scroll-padding-top: calc(var(--mast-height) + 1rem); }
+html { scroll-padding-top: var(--mast-height); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
-body, button, input { overflow-wrap: anywhere; }
 h1, h2, h3, p, figure { margin: 0; }
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-underline-offset: .26em; }
+a { color: inherit; text-underline-offset: .24em; }
 a:hover { color: var(--accent); }
+a, button, input { -webkit-tap-highlight-color: transparent; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
+img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
-.frame { width: min(100% - 2 * var(--gutter), 90rem); margin-inline: auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.frame { width: min(calc(100% - 2 * var(--gutter)), 86rem); margin-inline: auto; }
 .visually-hidden, .skip:not(:focus) {
   position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap;
 }
-.skip:focus { position: absolute; z-index: 12; top: .5rem; left: .5rem; background: var(--paper); padding: .6rem 1rem; }
-.mast { position: sticky; inset-block-start: 0; z-index: 10; background: var(--paper); }
-.mast-inner { display: flex; align-items: center; gap: clamp(.7rem, 3vw, 2.7rem); min-height: var(--mast-height); border-bottom: 1px solid var(--rule); }
-.brand { font: bold clamp(1.8rem, 3.3vw, 3.2rem)/1 var(--serif); letter-spacing: -.075em; text-decoration: none; white-space: nowrap; }
-.brand span { color: var(--signal); }
-#mainnav { display: flex; align-items: center; gap: clamp(.8rem, 3.3vw, 3.5rem); margin-left: auto; }
-#mainnav a, .language { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-size: clamp(.9rem, 1.3vw, 1.125rem); font-weight: 650; }
-#mainnav a:hover { text-decoration: underline; }
-.language { border: 0; padding: 0 0 0 clamp(.65rem, 2vw, 1.6rem); border-left: 1px solid var(--rule); background: transparent; color: var(--muted); font: 600 .9rem/1 var(--mono); }
-.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: clamp(1rem, 2.4vw, 2.6rem); align-items: center; padding: clamp(1.7rem, 4.8vw, 5rem) clamp(1.25rem, 5vw, 5.2rem) .5rem; margin-top: clamp(1rem, 3vw, 2.5rem); background: var(--hero-panel); color: var(--hero-text); border-radius: .4rem; }
-.hero-copy { min-width: 0; }
-.hero h1 { font: 400 clamp(3rem, 5.6vw, 6.6rem)/.99 var(--display); letter-spacing: -.03em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-:root:lang(en) .hero h1 { font-size: clamp(4rem, 7.2vw, 8rem); }
-.hero h1::after { content: ""; width: 3.4rem; height: 2px; background: var(--hero-accent); display: block; margin: clamp(1rem, 2.1vw, 2rem) 0 clamp(.8rem, 1.8vw, 1.5rem); }
-.hero-copy > p { font-size: clamp(1.03rem, 1.35vw, 1.35rem); max-width: 36ch; line-height: 1.65; text-wrap: pretty; }
-.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem clamp(1rem, 3.05vw, 2.6rem); margin-top: clamp(1.35rem, 4.3vw, 3.55rem); font-size: clamp(1rem, 1.45vw, 1.2rem); font-weight: 650; }
-.hero-actions > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.solid { background: var(--hero-accent); color: var(--hero-panel); border-radius: 0; padding: .65rem clamp(1.05rem, 2vw, 1.75rem); text-decoration: none; }
-.hero a:hover { color: var(--hero-hover); }
-.hero a.solid:hover { background: var(--hero-hover); color: var(--hero-panel); }
-.hero-art {
-  position: relative;
-  width: 100%;
-  justify-self: center;
-  overflow: hidden;
-  border-radius: 0;
-  align-self: end;
-}
-.hero-art img { width: 100%; aspect-ratio: 16 / 9; }
-.hero-meta {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0 1rem;
-  min-height: 2.9rem;
-  margin-top: clamp(1rem, 2.4vw, 2rem);
-  border-top: 1px solid var(--hero-text);
-}
-.hero-index { color: var(--hero-text); font-size: .88rem; }
-.hero-media { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
-.hero-media > a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; }
-.motion-toggle { min-height: 2.75rem; padding-inline: .15rem; background: transparent; border: 0; color: var(--muted); font-size: .875rem; }
-.motion-toggle:hover, .motion-toggle:focus-visible { color: var(--accent); }
-.hero-grain { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero-art.is-developing .hero-grain { display: block; }
-.motion-enabled .hero-art { cursor: pointer; }
-.motion-toggle::before { content: "❚❚"; display: inline-block; width: 1.4em; margin-inline-end: .35rem; color: var(--accent); }
-.motion-toggle[aria-pressed=true]::before { content: "▶"; }
-.motion-toggle[aria-pressed=true] { color: var(--hero-accent); }
-.hero .motion-toggle, .hero .motion-toggle::before { color: var(--hero-text); }
-.hero :focus-visible { outline-color: var(--hero-accent); }
+.skip:focus { position: fixed; z-index: 12; top: .7rem; left: .7rem; background: var(--paper); padding: .6rem 1rem; }
+.icon { width: 1.08em; height: 1.08em; flex: 0 0 auto; }
 
-main > section { position: relative; isolation: isolate; }
-.particle-field {
-  display: none;
+.mast {
+  position: sticky;
+  z-index: 8;
+  top: 0;
+  height: var(--mast-height);
+  margin-bottom: calc(-1 * var(--mast-height));
+  color: var(--ivory);
+  background: linear-gradient(#0b120feb, #0b120f45);
+}
+.mast.is-scrolled { background: var(--night); box-shadow: 0 1px 0 #ffffff28; }
+.mast-inner { display: flex; align-items: center; gap: clamp(.9rem, 2.4vw, 2.15rem); min-height: 100%; border-bottom: 1px solid #f3f1e752; }
+.mast.is-scrolled .mast-inner { border-color: transparent; }
+.brand { color: var(--ivory); font: 650 clamp(1.75rem, 2.25vw, 2.4rem)/1 var(--serif); letter-spacing: -.05em; text-decoration: none; white-space: nowrap; }
+.brand span { color: var(--lime); }
+#mainnav { display: flex; gap: clamp(.8rem, 2.45vw, 2.15rem); margin-inline-start: auto; }
+#mainnav a, .language { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; font-size: .86rem; font-weight: 550; text-decoration: none; white-space: nowrap; }
+#mainnav a:hover, .language:hover, .mast .brand:hover { color: var(--lime); }
+.language { border: 0; border-inline-start: 1px solid #f3f1e752; padding: 0 0 0 clamp(.75rem, 1.9vw, 1.65rem); background: transparent; }
+.dark-band { color: var(--ivory); background: var(--night); }
+.dark-band a:hover, .dark-band button:hover { color: var(--lime); }
+.dark-band :focus-visible, .mast :focus-visible { outline-color: var(--lime); }
+
+.hero, .about { position: relative; isolation: isolate; display: grid; overflow: hidden; }
+.hero { min-block-size: max(39rem, 100vh); min-block-size: max(39rem, 100svh); }
+.scene-art { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.scene-art::after { content: ""; position: absolute; inset: 0; }
+.scene-plate { width: 100%; height: 116%; position: absolute; inset: -8% 0; object-fit: cover; transform: translateY(var(--shift, 0px)); }
+.hero .scene-plate { object-position: 62% 54%; }
+.hero .scene-art::after { background: linear-gradient(90deg, #0b120f42 0%, transparent 64%), linear-gradient(0deg, #101916 0%, transparent 15%); }
+.hero-content {
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding-block: calc(var(--mast-height) + 1.65rem) clamp(5rem, 10vh, 8rem);
+}
+.hero-copy { width: min(100%, 39rem); }
+.hero h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.025em; }
+.hero h1 { font-size: clamp(4.2rem, min(8.1vw, 13.5vh), 8.7rem); line-height: .99; }
+:root:lang(zh) .hero h1 { font-family: var(--serif); font-weight: 650; }
+:root:lang(en) .hero h1 { font-size: clamp(5rem, min(9.4vw, 17vh), 10.8rem); }
+.hero h1 > span { display: block; }
+.hero h1 > span + span { color: var(--lime); margin-top: .065em; }
+.hero-copy > p { max-width: 25em; margin-top: clamp(1.1rem, 2.5vw, 2.1rem); color: var(--night-muted); font-size: clamp(.98rem, 1.35vw, 1.22rem); line-height: 1.75; text-wrap: pretty; }
+:root:lang(en) .hero-copy > p { max-width: 39ch; }
+.hero-actions, .about-actions { display: flex; align-items: center; gap: .8rem 1rem; flex-wrap: wrap; margin-top: clamp(1.35rem, 2.9vw, 2.5rem); }
+.action { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3.15rem; padding: .55rem clamp(1.05rem, 2vw, 1.75rem); border: 1px solid transparent; font-size: .93rem; font-weight: 650; text-decoration: none; }
+.action-primary { background: var(--lime); color: var(--night); }
+.dark-band a.action-primary:hover { color: var(--night); background: #eef5bc; }
+.action-outline { border-color: #dce4d096; background: #10191642; }
+.dark-band a.action-outline:hover { border-color: var(--lime); }
+.hero-scroll {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  height: min(100%, 26rem);
-  overflow: hidden;
+  bottom: clamp(1.15rem, 3.65vh, 2.25rem);
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+  min-height: 2.75rem;
+  color: var(--night-muted);
+  font-size: .77rem;
+  text-decoration: none;
+}
+.hero-near {
+  position: absolute;
+  z-index: 1;
+  width: min(52vw, 56rem);
+  height: auto;
+  bottom: 2.5%;
+  right: -.9%;
   pointer-events: none;
-  --dust: var(--muted);
-  --spark: var(--signal);
+  transform: translateY(var(--shift, 0px));
 }
-.motion-enabled .particle-field { display: block; }
-.hero > .particle-field, .about > .particle-field { height: 100%; --dust: var(--fine-dust); --spark: var(--warm-spark); }
-.particle-field::before, .particle-field::after {
-  content: "";
-  position: absolute;
-  inset: -2rem -1rem;
-  background-repeat: repeat;
-  animation-play-state: paused;
-  mask-image: linear-gradient(to bottom, var(--mask-ink) 12%, var(--mask-ink) 62%, transparent 100%);
-}
-.particle-field::before {
-  background-size: 247px 181px;
-  background-image:
-    radial-gradient(circle at 11% 17%, var(--dust) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 37% 29%, var(--dust) 0 .8px, transparent 1.5px),
-    radial-gradient(circle at 67% 60%, var(--dust) 0 1.3px, transparent 2px),
-    radial-gradient(circle at 88% 13%, var(--spark) 0 1.2px, transparent 1.9px),
-    radial-gradient(circle at 74% 81%, var(--dust) 0 .7px, transparent 1.4px),
-    radial-gradient(circle at 25% 76%, var(--dust) 0 1.15px, transparent 1.8px),
-    radial-gradient(circle at 46% 54%, var(--spark) 0 .8px, transparent 1.55px);
-  animation-name: drifting-dust;
-  animation-duration: 8s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-.particle-field::after {
-  background-size: 319px 193px;
-  background-image:
-    radial-gradient(circle at 17% 42%, var(--spark) 0 1.5px, transparent 2.3px),
-    radial-gradient(circle at 57% 13%, var(--dust) 0 1.5px, transparent 2.2px),
-    radial-gradient(circle at 79% 75%, var(--spark) 0 1.2px, transparent 2px),
-    radial-gradient(circle at 94% 44%, var(--dust) 0 1px, transparent 1.75px);
-  animation-name: drifting-dust;
-  animation-duration: 11s;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-direction: alternate-reverse;
-}
-.journal .particle-field::after { background-position: 4rem 2.5rem; }
-.motion-enabled:not(.motion-frozen):not(.motion-hidden) .particle-field.is-visible::before,
-.motion-enabled:not(.motion-frozen):not(.motion-hidden) .particle-field.is-visible::after {
-  animation-play-state: running;
-}
-@keyframes drifting-dust {
-  0% { transform: translate(-.45rem, .8rem); opacity: .13; }
-  46% { opacity: .33; }
-  100% { transform: translate(.65rem, -.9rem); opacity: .22; }
-}
-.band { padding-block: clamp(3rem, 7vw, 6.3rem); }
-.section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem clamp(.8rem, 2.5vw, 2rem); margin-bottom: clamp(1.4rem, 3.25vw, 2.7rem); }
-.section-title h2, .about h2 { font: 400 clamp(2.65rem, 6vw, 6rem)/1.05 var(--display); letter-spacing: -.025em; overflow-wrap: break-word; min-width: 0; }
-.work-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--section-gap); align-items: start; }
-.work-art img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
-.projects { list-style: none; padding: 0; margin: 0; }
-.project { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); align-items: baseline; }
-.project:first-child { padding-top: 0; }
-.project h3 { grid-column: 1 / -1; font: bold clamp(1.45rem, 2.7vw, 2.45rem)/1.18 var(--serif); margin-bottom: .45rem; }
-.project h3 a { text-decoration: none; }
-.project:first-child h3 a { color: var(--accent); }
-.project h3 a:hover { text-decoration: underline; }
-.project p { color: var(--muted); }
-.project-link { font-size: .875rem; white-space: nowrap; }
-.journal { border-top: 4px solid var(--signal); }
-.journal-controls { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; padding-bottom: .5rem; border-bottom: 1px solid var(--rule); }
-.filters { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-.filters button, .modes button, .site-footer button, #load-more { background: transparent; border: 0; padding: .55rem .15rem; min-height: 2.75rem; }
-.filters button { color: var(--muted); border-bottom: 2px solid transparent; font-size: .875rem; }
-.filters button[aria-pressed=true], .modes button[aria-pressed=true] { color: var(--accent); border-bottom: 2px solid var(--signal); font-weight: 650; }
-.search-label { flex: 0 1 15rem; }
-#search { min-height: 2.75rem; width: 100%; border-radius: 5px; border: 1px solid var(--rule); background: transparent; padding: .5rem .7rem; }
+
+.work { padding-block: clamp(3rem, 8vw, 7.6rem) clamp(4rem, 9.5vw, 9rem); }
+.work-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: var(--section-gap); align-items: center; }
+.work-art { position: relative; aspect-ratio: 1.32; background: #26312b; overflow: hidden; }
+.work-art .scene-plate { object-position: 60% 51%; }
+h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
+.projects { list-style: none; margin: clamp(1.4rem, 3.2vw, 2.6rem) 0 0; padding: 0; border-top: 1px solid var(--night-rule); }
+.project { position: relative; border-bottom: 1px solid var(--night-rule); }
+.project a { display: block; padding-block: clamp(.75rem, 1.4vw, 1.16rem); padding-inline-end: 2.3rem; text-decoration: none; }
+.project h3 { font: 550 clamp(1.16rem, 1.9vw, 1.55rem)/1.3 var(--serif); }
+.project p { color: var(--night-muted); margin-top: .24rem; font-size: .87rem; }
+.project .icon { position: absolute; right: .2rem; top: calc(50% - .54em); color: var(--lime); }
+
+.journal { padding-block: clamp(3.6rem, 8.2vw, 8rem); }
+.journal-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: 1.35rem; }
+.search-label { position: relative; display: block; width: min(100%, 18rem); }
+.search-label > .icon { position: absolute; top: 50%; left: .92rem; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+#search { width: 100%; min-height: 2.9rem; border: 1px solid var(--rule); border-radius: 0; background: transparent; padding: .55rem .72rem .55rem 2.5rem; font-size: .9rem; }
 #search::placeholder { color: var(--muted); opacity: 1; }
-.article-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--section-gap); margin-top: 1.55rem; }
-.note-card { position: relative; min-width: 0; padding-block: .85rem; border-bottom: 1px solid var(--rule); }
-.note-card > a { display: grid; grid-template-columns: minmax(5.5rem, .75fr) minmax(0, 1fr); gap: clamp(.7rem, 2.2vw, 1.7rem); align-items: center; text-decoration: none; }
-.note-card img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 0; }
-.note-card h3 { font: bold clamp(1.15rem, 2.25vw, 1.68rem)/1.32 var(--serif); }
+.journal-controls { display: flex; align-items: center; justify-content: space-between; gap: 0 1.3rem; flex-wrap: wrap; border-bottom: 1px solid var(--rule); }
+.filters, .modes { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(.65rem, 1.7vw, 1.45rem); }
+.filters button, .modes button, .site-footer button {
+  min-height: 2.75rem; border: 0; border-bottom: 2px solid transparent; padding: .48rem .11rem; background: transparent; color: var(--muted); font-size: .86rem;
+}
+.filters button:hover, .modes button:hover { color: var(--accent); }
+.filters button[aria-pressed=true], .modes button[aria-pressed=true] { color: var(--accent); border-bottom-color: currentColor; font-weight: 700; }
+.article-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1rem, 3vw, 2.7rem); margin-top: 1.65rem; }
+.article-list.archive { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.85vw, 2.6rem) clamp(1rem, 2.25vw, 2rem); }
+.note-card { position: relative; min-width: 0; padding-block: .95rem .8rem; border-bottom: 1px solid var(--rule); }
+.note-card > a { display: grid; grid-template-columns: minmax(5.7rem, .62fr) minmax(0, 1fr); gap: .7rem 1.12rem; align-items: center; text-decoration: none; }
+.note-card img { width: 100%; height: auto; aspect-ratio: 1.65; object-fit: cover; background: var(--panel); }
+.note-card h3 { font: 650 clamp(1.04rem, 1.6vw, 1.42rem)/1.35 var(--serif); overflow-wrap: anywhere; }
 .note-card a:hover h3 { text-decoration: underline; }
-.byline { display: flex; gap: .4rem .75rem; flex-wrap: wrap; color: var(--muted); font-size: .82rem; margin-bottom: .35rem; }
+.byline { display: flex; flex-wrap: wrap; gap: .2rem .65rem; margin-bottom: .32rem; color: var(--muted); font-size: .76rem; }
 .byline time { font-family: var(--mono); }
-.row-summary { color: var(--muted); margin-top: .4rem; display: none; }
-.note-preview { background: transparent; border: 0; border-bottom: 1px solid var(--rule); padding: .25rem .15rem; color: var(--muted); font-size: .82rem; margin-top: .2rem; }
+.row-summary { display: none; }
+.archive .note-card { padding-top: 0; }
+.archive .note-card > a { display: block; }
+.archive .note-card .note-info { margin-top: .78rem; }
+.archive .note-card img { aspect-ratio: 3 / 2; }
+.archive .row-summary { display: block; margin-top: .45rem; color: var(--muted); font-size: .87rem; }
+.note-preview { border: 0; padding: .25rem .08rem; min-height: 2rem; margin-top: .35rem; background: transparent; color: var(--muted); font-size: .78rem; text-decoration: underline; text-underline-offset: .23em; }
+.article-list:not(.archive) .note-preview { margin-inline-start: calc((100% - 1.12rem) * .3827 + 1.12rem); }
 .note-preview:hover { color: var(--accent); }
-.article-list:not(.archive, .unfeatured) > .note-card:first-child { grid-row: span 3; padding-top: .85rem; }
-.article-list:not(.archive, .unfeatured) > .note-card:first-child > a, .article-list.archive .note-card > a { display: block; }
-.article-list:not(.archive, .unfeatured) > .note-card:first-child img { aspect-ratio: 16 / 9; border-radius: 0; }
-.article-list:not(.archive, .unfeatured) > .note-card:first-child .note-info, .article-list.archive .note-info { margin-top: .85rem; }
-.article-list:not(.archive, .unfeatured) > .note-card:first-child h3 { font-size: clamp(1.55rem, 3.05vw, 2.85rem); line-height: 1.2; }
-.article-list:not(.archive, .unfeatured) > .note-card:first-child .row-summary { display: block; }
-.article-list.archive { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.article-list.archive .note-card img { aspect-ratio: 3 / 2; }
-#empty { padding-block: 1.4rem; }
-.journal-footer, .journal-tools, .modes { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.journal-footer { justify-content: space-between; margin-top: 1rem; }
-#result-count { color: var(--muted); font: .86rem var(--mono); }
-.modes button { border-bottom: 2px solid transparent; font-size: .875rem; }
-#load-more { text-decoration: underline; text-underline-offset: .3em; }
-.about { background: var(--pine); color: var(--snow); border-top: .5rem solid var(--hero-accent); }
-.about-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, .7fr); gap: var(--section-gap); align-items: center; padding-block: clamp(3rem, 9vw, 8.3rem); }
-:root:lang(en) .hero-index { font: italic 1.2rem/1.2 var(--display); }
-.about p { font-size: clamp(1rem, 1.9vw, 1.44rem); margin-top: 1.1rem; max-width: 31ch; }
-.about #now { font-size: .9rem; }
-.about a:hover, .about button:hover { color: var(--dark-accent); }
-.about-links a { display: flex; padding-block: .65rem; align-items: center; min-height: 2.75rem; border-bottom: 1px solid var(--light-rule); text-decoration: none; font: 600 clamp(1.05rem, 2vw, 1.65rem)/1.3 var(--serif); }
-.site-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .2rem 1rem; border-top: 1px solid var(--light-rule); padding-block: 1rem; }
-.site-footer p { margin: 0; font: 1.1rem/1.2 var(--serif); }
+#empty { padding-block: 1.2rem; color: var(--muted); }
+.journal-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1rem; margin-top: 1.3rem; }
+#result-count { color: var(--muted); font-size: .85rem; }
+#load-more { border: 1px solid var(--rule); color: var(--ink); background: transparent; padding: .46rem .95rem; min-height: 2.75rem; font-size: .84rem; }
+#load-more:hover { border-color: var(--accent); color: var(--accent); }
+
+.about { min-height: clamp(32rem, 56vw, 48rem); }
+.about .scene-plate { object-position: 65% 48%; }
+.about .scene-art::after { background: linear-gradient(90deg, #10191683, transparent 70%), linear-gradient(0deg, #101916, transparent 22%); }
+.about-content { display: grid; align-items: center; padding-block: clamp(4rem, 11vw, 10rem); }
+.about-copy { max-width: 31rem; }
+.about-copy p { max-width: 30ch; margin-top: 1.25rem; color: var(--night-muted); font-size: clamp(.98rem, 1.45vw, 1.22rem); line-height: 1.75; text-wrap: pretty; }
+:root:lang(en) .about-copy p { max-width: 47ch; }
+.quiet-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .15rem; font-size: .86rem; }
+.site-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .3rem 1.3rem; border-top: 1px solid var(--night-rule); padding-block: .65rem; }
 .site-footer div { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; }
-.site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; }
-.site-footer button { font-size: .875rem; }
-#note-dialog { color: var(--ink); background: var(--paper); border: 1px solid var(--rule); max-height: 86dvh; width: min(92vw, 36rem); border-radius: 7px; padding: 0; }
-#note-dialog::backdrop { background: var(--overlay); }
+.site-footer div a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .81rem; text-decoration: none; }
+.site-footer div a:hover { text-decoration: underline; }
+.site-footer button { color: var(--night-muted); font-size: .81rem; }
+
+#note-dialog { color: var(--ink); background: var(--paper); border: 1px solid var(--rule); max-height: 86dvh; width: min(92vw, 36rem); padding: 0; }
+#note-dialog::backdrop { background: #0b120fce; }
 #note-dialog header, #note-dialog footer, .dialog-text { padding: .8rem 1.2rem; }
 #note-dialog header, #note-dialog footer { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
-#note-dialog button { border: 1px solid var(--rule); background: transparent; padding: .35rem .65rem; border-radius: 4px; min-height: 2.75rem; }
+#note-dialog button { border: 1px solid var(--rule); background: transparent; padding: .35rem .65rem; min-height: 2.75rem; }
 #note-dialog button:disabled { background: var(--panel); color: var(--muted); border-color: var(--panel); cursor: not-allowed; }
-#preview-image { width: 100%; max-height: 38vh; object-fit: cover; }
-#preview-title { margin-block: .25rem; font: bold clamp(1.45rem, 3vw, 2.1rem)/1.22 var(--serif); }
+#preview-image { width: 100%; max-height: 36vh; object-fit: cover; }
+#preview-title { margin-block: .25rem; font: 650 clamp(1.45rem, 3vw, 2.1rem)/1.22 var(--serif); }
 #preview-meta { color: var(--muted); font-size: .88rem; }
-#preview-read { display: inline-block; margin-top: .6rem; }
-@keyframes lift-in {
-  from { opacity: 0; transform: translateY(.85rem); }
-  to { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .js .hero-copy h1 { animation: lift-in .66s cubic-bezier(.2,.7,.2,1) both; }
-  .js .hero-copy > p { animation: lift-in .66s .15s cubic-bezier(.2,.7,.2,1) both; }
-  .js .hero-actions { animation: lift-in .66s .24s cubic-bezier(.2,.7,.2,1) both; }
-  #note-dialog[open] { animation: lift-in .26s ease-out both; }
-  html { scroll-behavior: smooth; }
-  a, button { transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
-  .hero-actions .solid:active { transform: translateY(1px); }
-  .note-card img, .work-art img { transition: filter .2s ease; }
-  .note-card a:hover img, .note-card a:focus-visible img { filter: saturate(1.2); }
-}
-@media (max-width: 67rem) {
-  .hero h1 { font-size: clamp(2.75rem, 7.6vw, 6.1rem); }
-}
-@media (max-width: 48rem) {
-  .hero, .work-layout, .about-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero { gap: 1.05rem; padding: 1.45rem 1.05rem .5rem; }
-  .hero-copy { padding-left: 0; }
-  .hero h1 { font-size: clamp(2.55rem, 9vw, 5.25rem); }
-  :root:lang(en) .hero h1 { font-size: clamp(2.65rem, 11vw, 5.2rem); }
-  .hero-copy > p { max-width: 31ch; }
-  .hero-meta { margin-top: 0; padding-block: .35rem; }
-  .article-list { grid-template-columns: minmax(0, 1fr); }
-  .article-list:not(.archive, .unfeatured) > .note-card:first-child { grid-row: auto; }
-  .article-list.archive { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .note-card > a { grid-template-columns: minmax(5.25rem, .55fr) minmax(0, 1fr); }
-  .section-title h2, .about h2 { font-size: clamp(2.45rem, 11vw, 4rem); }
-  .journal-controls { align-items: stretch; flex-direction: column-reverse; }
-  .search-label { flex: auto; }
-  .project { grid-template-columns: minmax(0,1fr) auto; }
-  .section-title { margin-bottom: 1.15rem; }
-}
-@media (max-width: 25rem) {
-  :root { --mast-height: 5.35rem; }
-  .mast-inner { display: grid; grid-template-columns: 1fr auto; gap: 0; }
-  .language { grid-column: 2; grid-row: 1; justify-self: end; }
-  #mainnav { grid-column: 1 / -1; grid-row: 2; margin-left: 0; gap: 1.15rem; }
-  #mainnav a { font-size: .875rem; min-height: 2.6rem; }
-  .brand { font-size: 1.65rem; }
-  .article-list.archive { grid-template-columns: minmax(0,1fr); }
-}
+#preview-read { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .35rem; }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, button { transition: color .17s ease, background-color .17s ease, border-color .17s ease; }
+}
+@media (max-width: 57rem) {
+  .article-list:not(.archive) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  :root { --mast-height: 4rem; }
+  .mast-inner { gap: .72rem; }
+  #mainnav { gap: clamp(.55rem, 2.8vw, 1rem); }
+  #mainnav a, .language { font-size: .78rem; }
+  .language { padding-inline-start: .52rem; }
+  .hero { min-block-size: max(35.5rem, 100vh); min-block-size: max(35.5rem, 100svh); }
+  .hero .scene-plate { height: 72%; inset: -6% 0 auto; object-position: 76% 57%; }
+  .hero .scene-art::after { background: linear-gradient(0deg, #0d1512 0% 37%, #0d1512e6 46%, #0d151233 67%, transparent 81%); }
+  .hero-content { align-items: end; padding-block: max(13rem, 36svh) 4.7rem; }
+  .hero h1 { font-size: clamp(3.2rem, 11.3vw, 5rem); }
+  :root:lang(en) .hero h1 { font-size: clamp(3.8rem, 13.2vw, 6rem); }
+  .hero-near { display: none; }
+  .hero-scroll { bottom: .6rem; }
+  .hero-copy > p { max-width: 22em; margin-top: 1rem; }
+  .hero-actions, .about-actions { margin-top: 1.25rem; }
+  .work-layout { grid-template-columns: minmax(0, 1fr); }
+  .work-art { aspect-ratio: 1.7; }
+  .journal-heading { align-items: stretch; flex-direction: column; }
+  .search-label { width: 100%; }
+  .article-list.archive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about .scene-plate { object-position: 66% 50%; }
+  .about .scene-art::after { background: linear-gradient(90deg, #0b120fd9, #0b120f62 86%), linear-gradient(0deg, #101916, transparent 22%); }
+}
+@media (max-width: 29rem) {
+  .article-list.archive { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 350px) {
+  :root { --gutter: .9rem; }
+  .mast-inner, #mainnav { gap: .53rem; }
+  #mainnav a, .language { font-size: .72rem; }
+}
+@media (max-width: 700px) and (max-height: 690px) {
+  .hero-content { padding-top: max(10.5rem, 30svh); }
+  .hero .scene-plate { height: 66%; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero-art.is-developing img { opacity: 1 !important; }
-  .hero-art.is-developing .hero-grain, .motion-toggle, .motion-enabled .particle-field { display: none; }
+  .scene-plate, .hero-near { transform: none; }
 }
 
 @font-face {
@@ -320,135 +263,172 @@ main > section { position: relative; isolation: isolate; }
   font-display: swap;
 }
 </style></head>
-<body id="home"><a class="skip" href="#main"><span data-zh="跳到正文" data-en="Skip to content" >跳到正文</span></a>
+<body id="home">
+<a class="skip" href="#main"><span data-zh="跳到正文" data-en="Skip to content" >跳到正文</span></a>
 <header class="mast"><div class="frame mast-inner">
-<a class="brand" href="#home">Young<span aria-hidden="true">.</span></a>
-<nav id="mainnav" aria-label="导航"><a data-zh="项目" data-en="Projects" href="#work">项目</a><a data-zh="手记" data-en="Journal" href="#writing">手记</a><a data-zh="关于" data-en="About" href="#about">关于</a></nav><button id="language" class="language" type="button">EN</button>
+  <a class="brand" href="#home" aria-label="Young · 工作手记" data-zh-label="Young · 工作手记" data-en-label="Young · Field Notes">Young<span aria-hidden="true">.</span></a>
+  <nav id="mainnav" aria-label="导航"><a data-zh="项目" data-en="Projects" href="#work">项目</a><a data-zh="手记" data-en="Journal" href="#writing">手记</a><a data-zh="关于" data-en="About" href="#about">关于</a></nav>
+  <button id="language" class="language" type="button" hidden>EN</button>
 </div></header>
-<main id="main">
-<section class="frame hero" aria-labelledby="hero-title"><div class="particle-field" aria-hidden="true"></div>
-<div class="hero-copy"><h1 id="hero-title"><span data-zh="把做过的事写下来" data-en="Notes from the workbench" >把做过的事写下来</span></h1>
-<p data-zh="我叫 Young，学电气工程。这里记我做过的项目、犯过的错，以及后来是怎么修好的。" data-en="I’m Young, an electrical engineering student. I write about what I build, what breaks and how I work through it." >我叫 Young，学电气工程。这里记我做过的项目、犯过的错，以及后来是怎么修好的。</p>
-<div class="hero-actions"><a class="solid" href="#work"><span data-zh="看项目" data-en="See the work" >看项目</span></a><a href="#writing"><span data-zh="翻手记" data-en="Browse the notes" >翻手记</span></a></div></div>
-<figure class="hero-art">
-<img src="/assets/portrait/young-wide-768.webp" srcset="/assets/portrait/young-wide-768.webp 768w, /assets/portrait/young-wide-1440.webp 1440w"
-     sizes="(max-width: 48rem) 92vw, (max-width: 98rem) 60vw, 58rem" width="768" height="432"
-     fetchpriority="high" decoding="async" alt="Young">
-<canvas class="hero-grain" aria-hidden="true"></canvas></figure>
-<div class="hero-meta"><p class="hero-index"><span data-zh="电气工程、程序与日常" data-en="Engineering, software and everyday life" >电气工程、程序与日常</span></p>
-<div class="hero-media"><a href="/assets/portrait/young-wide-3840.webp"><span data-zh="查看 4K 头像" data-en="View 4K portrait" >查看 4K 头像</span></a>
-<button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden><span data-zh="定格粒子" data-en="Freeze particles" >定格粒子</span></button></div></div>
+<main id="main" tabindex="-1">
+<section class="hero dark-band" aria-labelledby="hero-title" data-scene="hero">
+  <div class="scene-art" aria-hidden="true">
+    <img class="scene-plate" data-depth="background" src="/assets/workbench/blue-hour-800.webp" srcset="/assets/workbench/blue-hour-800.webp 800w, /assets/workbench/blue-hour-1664.webp 1664w"
+         sizes="(max-width: 700px) 780px, 100vw" width="1664" height="936" fetchpriority="high" alt="">
+  </div>
+  <div class="frame hero-content">
+    <div class="hero-copy">
+      <h1 id="hero-title"><span data-zh="Young 的" data-en="Young’s" >Young 的</span><span data-zh="工作手记" data-en="Field Notes" >工作手记</span></h1>
+      <p data-zh="我在这里记录电气学习、AI 工具和做过的项目，偶尔也写生活。" data-en="I write here about studying electrical engineering, trying AI tools, and building things. Sometimes I write about life, too." >我在这里记录电气学习、AI 工具和做过的项目，偶尔也写生活。</p>
+      <div class="hero-actions">
+        <a class="action action-primary" href="#writing"><span data-zh="读手记" data-en="Read the notes" >读手记</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="action action-outline" href="#work"><span data-zh="看项目" data-en="See projects" >看项目</span></a>
+      </div>
+    </div>
+    <a class="hero-scroll" href="#work"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg><span data-zh="向下探索" data-en="Explore below" >向下探索</span></a>
+  </div>
+  <img class="hero-near" data-depth="foreground" src="/assets/workbench/test-leads-820.webp" width="820" height="410" decoding="async" fetchpriority="low" alt="">
 </section>
-<section class="frame band" id="work" aria-labelledby="work-title"><div class="particle-field" aria-hidden="true"></div>
-<div class="section-title" id="explore"><h2 id="work-title"><span data-zh="项目怎么做成" data-en="How the work came together" >项目怎么做成</span></h2></div>
-<div class="work-layout"><figure class="work-art"><img src="/assets/field-journal/sydney-desk-720.webp" srcset="/assets/field-journal/sydney-desk-720.webp 720w, /assets/field-journal/sydney-desk-1360.webp 1360w" sizes="(max-width: 48rem) 90vw, 52vw" width="1360" height="765" loading="lazy" decoding="async" alt=""></figure>
-<ul class="projects"><li class="project">
-        <h3><a href="/posts/vps-review.html"><span data-zh="VPS 部署与维护" data-en="VPS setup and maintenance" >VPS 部署与维护</span></a></h3>
-        <p data-zh="从选机器、排查连接，到后来把它用顺手。" data-en="Choosing a server, tracing connection failures and making it useful day to day." >从选机器、排查连接，到后来把它用顺手。</p>
-        <a class="project-link" href="/posts/vps-review.html" data-zh-label="阅读 VPS 部署与维护" data-en-label="Read VPS setup and maintenance"><span data-zh="阅读全文" data-en="Read article" >阅读全文</span></a></li><li class="project">
-        <h3><a href="/posts/briefing-process.html"><span data-zh="AI 晨间简报" data-en="AI morning briefing" >AI 晨间简报</span></a></h3>
-        <p data-zh="整理每天的新闻和邮件，把需要确认的事情留在台面上。" data-en="Sorting the news and mail, with unresolved items kept in view." >整理每天的新闻和邮件，把需要确认的事情留在台面上。</p>
-        <a class="project-link" href="/posts/briefing-process.html" data-zh-label="阅读 AI 晨间简报" data-en-label="Read AI morning briefing"><span data-zh="阅读全文" data-en="Read article" >阅读全文</span></a></li><li class="project">
-        <h3><a href="/posts/website-build.html"><span data-zh="个人网站" data-en="This website" >个人网站</span></a></h3>
-        <p data-zh="记录这个站怎么建起来，又为什么重做。" data-en="How this site came together and why I rebuilt it." >记录这个站怎么建起来，又为什么重做。</p>
-        <a class="project-link" href="/posts/website-build.html" data-zh-label="阅读 个人网站" data-en-label="Read This website"><span data-zh="阅读全文" data-en="Read article" >阅读全文</span></a></li></ul></div>
+<section class="work dark-band" id="work" aria-labelledby="work-title" data-scene="work">
+  <div class="frame work-layout">
+    <figure class="work-art">
+      <img class="scene-plate" data-depth="background" src="/assets/workbench/project-desk-720.webp"
+           srcset="/assets/workbench/project-desk-720.webp 720w, /assets/workbench/project-desk-1440.webp 1440w"
+           sizes="(max-width: 700px) 90vw, 46vw" width="1440" height="810" loading="lazy" decoding="async" alt="">
+    </figure>
+    <div class="work-copy" id="explore">
+      <h2 id="work-title"><span data-zh="我做的项目" data-en="Things I’ve built" >我做的项目</span></h2>
+      <ul class="projects"><li class="project">
+        <a href="/posts/vps-review.html"><h3><span data-zh="VPS 部署与维护" data-en="VPS setup and maintenance" >VPS 部署与维护</span></h3>
+        <p data-zh="从选机器、排查连接，到后来把它用顺手。" data-en="Choosing a server, tracing connection failures and making it useful day to day." >从选机器、排查连接，到后来把它用顺手。</p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li><li class="project">
+        <a href="/posts/briefing-process.html"><h3><span data-zh="AI 晨间简报" data-en="AI morning briefing" >AI 晨间简报</span></h3>
+        <p data-zh="整理每天的新闻和邮件，把需要确认的事情留在台面上。" data-en="Sorting the news and mail, with unresolved items kept in view." >整理每天的新闻和邮件，把需要确认的事情留在台面上。</p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li><li class="project">
+        <a href="/posts/website-build.html"><h3><span data-zh="个人网站" data-en="This website" >个人网站</span></h3>
+        <p data-zh="记录这个站怎么建起来，又为什么重做。" data-en="How this site came together and why I rebuilt it." >记录这个站怎么建起来，又为什么重做。</p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li></ul>
+    </div>
+  </div>
 </section>
-<section class="frame band journal" id="writing" aria-labelledby="journal-title"><div class="particle-field" aria-hidden="true"></div>
-<div class="section-title" id="collection"><h2 id="journal-title"><span data-zh="工作手记" data-en="Field notes" >工作手记</span></h2></div>
-<div class="journal-controls"><div class="filters" aria-label="Topics"><button data-zh="全部" data-en="All" type="button" data-filter="all" aria-pressed="true">全部</button><button data-zh="个人心记" data-en="Personal Notes" type="button" data-filter="personal" aria-pressed="false">个人心记</button><button data-zh="AI玩法分享" data-en="AI Playbook" type="button" data-filter="ai" aria-pressed="false">AI玩法分享</button><button data-zh="创意工坊" data-en="Creative Studio" type="button" data-filter="creative" aria-pressed="false">创意工坊</button><button data-zh="学习感受" data-en="Study Reflections" type="button" data-filter="study_feelings" aria-pressed="false">学习感受</button><button data-zh="学习复盘" data-en="Study Review" type="button" data-filter="study_review" aria-pressed="false">学习复盘</button><button data-zh="生活碎片" data-en="Travel &amp; Life" type="button" data-filter="travel" aria-pressed="false">生活碎片</button><button data-zh="联系我" data-en="Contact" type="button" data-filter="contact" aria-pressed="false">联系我</button></div>
-<label class="search-label" for="search"><span class="visually-hidden"><span data-zh="搜索手记" data-en="Search the journal" >搜索手记</span></span>
-<input type="search" id="search" placeholder="搜索手记"></label></div>
-<div id="article-list" class="article-list"><article class="note-card" data-id="vps-review" data-category="study_review" data-search="两台 VPS，从能连到能维护 Keeping two VPSs running 从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。 From choosing, deploying and backing up two machines to tracing a Windows connection problem on a Sydney node. 学习复盘 Study Review">
-      <a href="/posts/vps-review.html"><img src="/assets/night-prints/vps-review-960.webp" srcset="/assets/night-prints/vps-review-960.webp 960w, /assets/night-prints/vps-review-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+<section class="journal" id="writing" aria-labelledby="journal-title">
+  <div class="frame">
+    <div class="journal-heading" id="collection">
+      <h2 id="journal-title"><span data-zh="手记索引" data-en="Journal index" >手记索引</span></h2>
+      <label class="search-label" for="search" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.75" cy="10.75" r="5.75"/><path d="m15 15 4.5 4.5"/></svg><span class="visually-hidden"><span data-zh="搜索手记" data-en="Search the journal" >搜索手记</span></span>
+        <input type="search" id="search" placeholder="搜索手记"></label>
+    </div>
+    <div class="journal-controls" hidden>
+      <div class="filters" role="group" aria-label="题材" data-zh-label="题材" data-en-label="Topics"><button data-zh="全部" data-en="All" type="button" data-filter="all" aria-pressed="true">全部</button><button data-zh="个人心记" data-en="Personal Notes" type="button" data-filter="personal" aria-pressed="false">个人心记</button><button data-zh="AI玩法分享" data-en="AI Playbook" type="button" data-filter="ai" aria-pressed="false">AI玩法分享</button><button data-zh="创意工坊" data-en="Creative Studio" type="button" data-filter="creative" aria-pressed="false">创意工坊</button><button data-zh="学习感受" data-en="Study Reflections" type="button" data-filter="study_feelings" aria-pressed="false">学习感受</button><button data-zh="学习复盘" data-en="Study Review" type="button" data-filter="study_review" aria-pressed="false">学习复盘</button><button data-zh="生活碎片" data-en="Travel &amp; Life" type="button" data-filter="travel" aria-pressed="false">生活碎片</button><button data-zh="联系我" data-en="Contact" type="button" data-filter="contact" aria-pressed="false">联系我</button></div>
+      <div class="modes" role="group" aria-label="显示方式" data-zh-label="显示方式" data-en-label="View">
+        <button type="button" data-view="archive" aria-pressed="true"><span data-zh="封面" data-en="Covers" >封面</span></button>
+        <button type="button" data-view="list" aria-pressed="false"><span data-zh="列表" data-en="List" >列表</span></button>
+      </div>
+    </div>
+    <div id="article-list" class="article-list archive"><article class="note-card" data-id="vps-review" data-category="study_review" data-search="两台 VPS，从能连到能维护 Keeping two VPSs running 从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。 From choosing, deploying and backing up two machines to tracing a Windows connection problem on a Sydney node. 学习复盘 Study Review">
+      <a href="/posts/vps-review.html"><img src="/assets/night-prints/vps-review-960.webp" srcset="/assets/night-prints/vps-review-960.webp 960w, /assets/night-prints/vps-review-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="两台 VPS，从能连到能维护" data-en="Keeping two VPSs running" >两台 VPS，从能连到能维护</h3><p data-zh="从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。" data-en="From choosing, deploying and backing up two machines to tracing a Windows connection problem on a Sydney node." class="row-summary">从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="briefing-process" data-category="ai" data-search="收到提醒之后，还得看账单 After the reminder, open the bill 晨间简报里，待处理、已确认和查不到都要写清楚。 In a morning brief I distinguish what’s pending, confirmed or unavailable. AI玩法分享 AI Playbook">
-      <a href="/posts/briefing-process.html"><img src="/assets/night-prints/briefing-process-960.webp" srcset="/assets/night-prints/briefing-process-960.webp 960w, /assets/night-prints/briefing-process-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/briefing-process.html"><img src="/assets/night-prints/briefing-process-960.webp" srcset="/assets/night-prints/briefing-process-960.webp 960w, /assets/night-prints/briefing-process-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="AI玩法分享" data-en="AI Playbook" class="cat">AI玩法分享</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="收到提醒之后，还得看账单" data-en="After the reminder, open the bill" >收到提醒之后，还得看账单</h3><p data-zh="晨间简报里，待处理、已确认和查不到都要写清楚。" data-en="In a morning brief I distinguish what’s pending, confirmed or unavailable." class="row-summary">晨间简报里，待处理、已确认和查不到都要写清楚。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="engineering-study" data-category="study_feelings" data-search="错两遍，再算给自己看 I got it wrong twice 从分部积分到逆矩阵，我给自己留了一步复核。 From integration by parts to matrix inverses, I leave a step for checking. 学习感受 Study Reflections">
-      <a href="/posts/engineering-study.html"><img src="/assets/night-prints/engineering-study-960.webp" srcset="/assets/night-prints/engineering-study-960.webp 960w, /assets/night-prints/engineering-study-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/engineering-study.html"><img src="/assets/night-prints/engineering-study-960.webp" srcset="/assets/night-prints/engineering-study-960.webp 960w, /assets/night-prints/engineering-study-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="学习感受" data-en="Study Reflections" class="cat">学习感受</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="错两遍，再算给自己看" data-en="I got it wrong twice" >错两遍，再算给自己看</h3><p data-zh="从分部积分到逆矩阵，我给自己留了一步复核。" data-en="From integration by parts to matrix inverses, I leave a step for checking." class="row-summary">从分部积分到逆矩阵，我给自己留了一步复核。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="night-talk" data-category="personal" data-search="聊了一晚未来，先把手机放远 A long talk about the future, then the phone went away 从投资聊到买房和工作。能马上动手的，是把注意力收回来。 From investing to housing and work, the thing I could change that evening was where I put my attention. 个人心记 Personal Notes">
-      <a href="/posts/night-talk.html"><img src="/assets/night-prints/night-talk-960.webp" srcset="/assets/night-prints/night-talk-960.webp 960w, /assets/night-prints/night-talk-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/night-talk.html"><img src="/assets/night-prints/night-talk-960.webp" srcset="/assets/night-prints/night-talk-960.webp 960w, /assets/night-prints/night-talk-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="个人心记" data-en="Personal Notes" class="cat">个人心记</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="聊了一晚未来，先把手机放远" data-en="A long talk about the future, then the phone went away" >聊了一晚未来，先把手机放远</h3><p data-zh="从投资聊到买房和工作。能马上动手的，是把注意力收回来。" data-en="From investing to housing and work, the thing I could change that evening was where I put my attention." class="row-summary">从投资聊到买房和工作。能马上动手的，是把注意力收回来。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="a-share-quant-research" data-category="study_review" data-search="回测报出收益之前，我先查了什么 What I check before reading the return 一组 A 股模拟实验。规则、财报时点、成交量和成本都要能复算。 In these A-share simulations, rules, filing dates, volumes and costs all need to stand up to a rerun. 学习复盘 Study Review">
-      <a href="/posts/a-share-quant-research.html"><img src="/assets/night-prints/a-share-quant-research-960.webp" srcset="/assets/night-prints/a-share-quant-research-960.webp 960w, /assets/night-prints/a-share-quant-research-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/a-share-quant-research.html"><img src="/assets/night-prints/a-share-quant-research-960.webp" srcset="/assets/night-prints/a-share-quant-research-960.webp 960w, /assets/night-prints/a-share-quant-research-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="回测报出收益之前，我先查了什么" data-en="What I check before reading the return" >回测报出收益之前，我先查了什么</h3><p data-zh="一组 A 股模拟实验。规则、财报时点、成交量和成本都要能复算。" data-en="In these A-share simulations, rules, filing dates, volumes and costs all need to stand up to a rerun." class="row-summary">一组 A 股模拟实验。规则、财报时点、成交量和成本都要能复算。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="garden-origin" data-category="personal" data-search="给草稿留一个地址 An address for my drafts 从一道没算完的题和几份找不回来的笔记开始。 It started with an unfinished problem and some notes I couldn’t find. 个人心记 Personal Notes">
-      <a href="/posts/garden-origin.html"><img src="/assets/night-prints/garden-origin-960.webp" srcset="/assets/night-prints/garden-origin-960.webp 960w, /assets/night-prints/garden-origin-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/garden-origin.html"><img src="/assets/night-prints/garden-origin-960.webp" srcset="/assets/night-prints/garden-origin-960.webp 960w, /assets/night-prints/garden-origin-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="个人心记" data-en="Personal Notes" class="cat">个人心记</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="给草稿留一个地址" data-en="An address for my drafts" >给草稿留一个地址</h3><p data-zh="从一道没算完的题和几份找不回来的笔记开始。" data-en="It started with an unfinished problem and some notes I couldn’t find." class="row-summary">从一道没算完的题和几份找不回来的笔记开始。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="x-notes" data-category="personal" data-search="把旧帖翻到晚上八点半 Back to half past eight 旧帖里有两次错题、几只猫，还有跑完步抬头看到的天。 Old posts about two wrong answers, some cats and the sky after a run. 个人心记 Personal Notes">
-      <a href="/posts/x-notes.html"><img src="/assets/night-prints/x-notes-960.webp" srcset="/assets/night-prints/x-notes-960.webp 960w, /assets/night-prints/x-notes-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/x-notes.html"><img src="/assets/night-prints/x-notes-960.webp" srcset="/assets/night-prints/x-notes-960.webp 960w, /assets/night-prints/x-notes-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="个人心记" data-en="Personal Notes" class="cat">个人心记</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="把旧帖翻到晚上八点半" data-en="Back to half past eight" >把旧帖翻到晚上八点半</h3><p data-zh="旧帖里有两次错题、几只猫，还有跑完步抬头看到的天。" data-en="Old posts about two wrong answers, some cats and the sky after a run." class="row-summary">旧帖里有两次错题、几只猫，还有跑完步抬头看到的天。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="my-path" data-category="personal" data-search="合上答案以后 After I close the answer book 我在学电气工程。每周挑一件能自己做、也能讲清楚的事。 I study electrical engineering. Each week I look for one thing I can do and explain myself. 个人心记 Personal Notes">
-      <a href="/posts/my-path.html"><img src="/assets/night-prints/my-path-960.webp" srcset="/assets/night-prints/my-path-960.webp 960w, /assets/night-prints/my-path-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/my-path.html"><img src="/assets/night-prints/my-path-960.webp" srcset="/assets/night-prints/my-path-960.webp 960w, /assets/night-prints/my-path-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="个人心记" data-en="Personal Notes" class="cat">个人心记</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="合上答案以后" data-en="After I close the answer book" >合上答案以后</h3><p data-zh="我在学电气工程。每周挑一件能自己做、也能讲清楚的事。" data-en="I study electrical engineering. Each week I look for one thing I can do and explain myself." class="row-summary">我在学电气工程。每周挑一件能自己做、也能讲清楚的事。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="study-rhythm" data-category="study_feelings" data-search="跑慢了，也算出门了 A slow run still counts 把一天安排松一点，先做完最要紧的一两件事。 I make a little room in the day and start with the one or two things that matter. 学习感受 Study Reflections">
-      <a href="/posts/study-rhythm.html"><img src="/assets/night-prints/study-rhythm-960.webp" srcset="/assets/night-prints/study-rhythm-960.webp 960w, /assets/night-prints/study-rhythm-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/study-rhythm.html"><img src="/assets/night-prints/study-rhythm-960.webp" srcset="/assets/night-prints/study-rhythm-960.webp 960w, /assets/night-prints/study-rhythm-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="学习感受" data-en="Study Reflections" class="cat">学习感受</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="跑慢了，也算出门了" data-en="A slow run still counts" >跑慢了，也算出门了</h3><p data-zh="把一天安排松一点，先做完最要紧的一两件事。" data-en="I make a little room in the day and start with the one or two things that matter." class="row-summary">把一天安排松一点，先做完最要紧的一两件事。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="touchpad-review" data-category="study_review" data-search="触控板的「正常」查到了哪一步 What did the touchpad’s status actually check? 设备状态写着正常，手指划过去，光标却纹丝不动。 The status said healthy. Moving a finger did nothing. 学习复盘 Study Review">
-      <a href="/posts/touchpad-review.html"><img src="/assets/night-prints/touchpad-review-960.webp" srcset="/assets/night-prints/touchpad-review-960.webp 960w, /assets/night-prints/touchpad-review-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/touchpad-review.html"><img src="/assets/night-prints/touchpad-review-960.webp" srcset="/assets/night-prints/touchpad-review-960.webp 960w, /assets/night-prints/touchpad-review-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="触控板的「正常」查到了哪一步" data-en="What did the touchpad’s status actually check?" >触控板的「正常」查到了哪一步</h3><p data-zh="设备状态写着正常，手指划过去，光标却纹丝不动。" data-en="The status said healthy. Moving a finger did nothing." class="row-summary">设备状态写着正常，手指划过去，光标却纹丝不动。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="system-maintenance" data-category="study_review" data-search="清 C 盘前，先点进去看看 Before I delete anything from C: 几个目录看起来一模一样，里面各自留着不同的结果。 Several folders looked identical by name. Each held different results. 学习复盘 Study Review">
-      <a href="/posts/system-maintenance.html"><img src="/assets/night-prints/system-maintenance-960.webp" srcset="/assets/night-prints/system-maintenance-960.webp 960w, /assets/night-prints/system-maintenance-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/system-maintenance.html"><img src="/assets/night-prints/system-maintenance-960.webp" srcset="/assets/night-prints/system-maintenance-960.webp 960w, /assets/night-prints/system-maintenance-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="清 C 盘前，先点进去看看" data-en="Before I delete anything from C:" >清 C 盘前，先点进去看看</h3><p data-zh="几个目录看起来一模一样，里面各自留着不同的结果。" data-en="Several folders looked identical by name. Each held different results." class="row-summary">几个目录看起来一模一样，里面各自留着不同的结果。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="ai-workflow" data-category="ai" data-search="先把链接点开 First, open the link 做完一个 AI 项目，我会到真实页面上走一遍。 When an AI project is ready, I try the real thing. AI玩法分享 AI Playbook">
-      <a href="/posts/ai-workflow.html"><img src="/assets/night-prints/ai-workflow-960.webp" srcset="/assets/night-prints/ai-workflow-960.webp 960w, /assets/night-prints/ai-workflow-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/ai-workflow.html"><img src="/assets/night-prints/ai-workflow-960.webp" srcset="/assets/night-prints/ai-workflow-960.webp 960w, /assets/night-prints/ai-workflow-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="AI玩法分享" data-en="AI Playbook" class="cat">AI玩法分享</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="先把链接点开" data-en="First, open the link" >先把链接点开</h3><p data-zh="做完一个 AI 项目，我会到真实页面上走一遍。" data-en="When an AI project is ready, I try the real thing." class="row-summary">做完一个 AI 项目，我会到真实页面上走一遍。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="website-build" data-category="ai" data-search="一张空卡片怎么改成一篇能读的文章 The empty card that changed the site 我以为是网络卡住了，后来发现是空栏目和固定高度。 I blamed the connection. The problem was an empty category with a fixed height. AI玩法分享 AI Playbook">
-      <a href="/posts/website-build.html"><img src="/assets/night-prints/website-build-960.webp" srcset="/assets/night-prints/website-build-960.webp 960w, /assets/night-prints/website-build-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/website-build.html"><img src="/assets/night-prints/website-build-960.webp" srcset="/assets/night-prints/website-build-960.webp 960w, /assets/night-prints/website-build-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="AI玩法分享" data-en="AI Playbook" class="cat">AI玩法分享</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="一张空卡片怎么改成一篇能读的文章" data-en="The empty card that changed the site" >一张空卡片怎么改成一篇能读的文章</h3><p data-zh="我以为是网络卡住了，后来发现是空栏目和固定高度。" data-en="I blamed the connection. The problem was an empty category with a fixed height." class="row-summary">我以为是网络卡住了，后来发现是空栏目和固定高度。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="night-video" data-category="creative" data-search="《追夜》的字幕要留几秒 How long should a subtitle stay on screen? 五城夜景剪完，回头看字幕、版权和每一版封面。 Five cities at night, with another pass for subtitles, sources and covers. 创意工坊 Creative Studio">
-      <a href="/posts/night-video.html"><img src="/assets/night-prints/night-video-960.webp" srcset="/assets/night-prints/night-video-960.webp 960w, /assets/night-prints/night-video-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/night-video.html"><img src="/assets/night-prints/night-video-960.webp" srcset="/assets/night-prints/night-video-960.webp 960w, /assets/night-prints/night-video-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="创意工坊" data-en="Creative Studio" class="cat">创意工坊</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="《追夜》的字幕要留几秒" data-en="How long should a subtitle stay on screen?" >《追夜》的字幕要留几秒</h3><p data-zh="五城夜景剪完，回头看字幕、版权和每一版封面。" data-en="Five cities at night, with another pass for subtitles, sources and covers." class="row-summary">五城夜景剪完，回头看字幕、版权和每一版封面。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="creative-reading" data-category="creative" data-search="留住散场后的几秒 A few seconds after the credits 哪一幕忘不掉，哪段旋律听了三四遍，我就记下来。 I keep the scene that sticks or the phrase I played three or four times. 创意工坊 Creative Studio">
-      <a href="/posts/creative-reading.html"><img src="/assets/night-prints/creative-reading-960.webp" srcset="/assets/night-prints/creative-reading-960.webp 960w, /assets/night-prints/creative-reading-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/creative-reading.html"><img src="/assets/night-prints/creative-reading-960.webp" srcset="/assets/night-prints/creative-reading-960.webp 960w, /assets/night-prints/creative-reading-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="创意工坊" data-en="Creative Studio" class="cat">创意工坊</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="留住散场后的几秒" data-en="A few seconds after the credits" >留住散场后的几秒</h3><p data-zh="哪一幕忘不掉，哪段旋律听了三四遍，我就记下来。" data-en="I keep the scene that sticks or the phrase I played three or four times." class="row-summary">哪一幕忘不掉，哪段旋律听了三四遍，我就记下来。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="network-life" data-category="travel" data-search="电脑合上以后，出去跑一圈 One run after I close the laptop 几块屏幕之间折腾完，路上的猫和晚霞更容易记住。 After a day switching screens, it’s the cat and the evening sky I remember. 生活碎片 Travel &amp; Life">
-      <a href="/posts/network-life.html"><img src="/assets/night-prints/network-life-960.webp" srcset="/assets/night-prints/network-life-960.webp 960w, /assets/night-prints/network-life-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/network-life.html"><img src="/assets/night-prints/network-life-960.webp" srcset="/assets/night-prints/network-life-960.webp 960w, /assets/night-prints/network-life-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="生活碎片" data-en="Travel &amp; Life" class="cat">生活碎片</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="电脑合上以后，出去跑一圈" data-en="One run after I close the laptop" >电脑合上以后，出去跑一圈</h3><p data-zh="几块屏幕之间折腾完，路上的猫和晚霞更容易记住。" data-en="After a day switching screens, it’s the cat and the evening sky I remember." class="row-summary">几块屏幕之间折腾完，路上的猫和晚霞更容易记住。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="f1-business" data-category="travel" data-search="F1 的看台和围场，各在为什么买单 What are we paying for at an F1 race? 从新加坡和上海的围场，看到赛事生意，也想起做救援的人。 From the paddocks in Singapore and Shanghai to the people who run towards a fire. 生活碎片 Travel &amp; Life">
-      <a href="/posts/f1-business.html"><img src="/assets/night-prints/f1-business-960.webp" srcset="/assets/night-prints/f1-business-960.webp 960w, /assets/night-prints/f1-business-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/f1-business.html"><img src="/assets/night-prints/f1-business-960.webp" srcset="/assets/night-prints/f1-business-960.webp 960w, /assets/night-prints/f1-business-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="生活碎片" data-en="Travel &amp; Life" class="cat">生活碎片</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="F1 的看台和围场，各在为什么买单" data-en="What are we paying for at an F1 race?" >F1 的看台和围场，各在为什么买单</h3><p data-zh="从新加坡和上海的围场，看到赛事生意，也想起做救援的人。" data-en="From the paddocks in Singapore and Shanghai to the people who run towards a fire." class="row-summary">从新加坡和上海的围场，看到赛事生意，也想起做救援的人。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="contact-me" data-category="contact" data-search="给我写封邮件 Write to me 想聊电气、网站和 AI，或者有一页打不开，都可以来信。 Write about engineering, the site, AI or a page that won’t open. 联系我 Contact">
-      <a href="/posts/contact-me.html"><img src="/assets/night-prints/contact-me-960.webp" srcset="/assets/night-prints/contact-me-960.webp 960w, /assets/night-prints/contact-me-1536.webp 1536w" sizes="(max-width: 720px) 88vw, 38vw" width="960" height="640" loading="lazy" alt="">
+      <a href="/posts/contact-me.html"><img src="/assets/night-prints/contact-me-960.webp" srcset="/assets/night-prints/contact-me-960.webp 960w, /assets/night-prints/contact-me-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="联系我" data-en="Contact" class="cat">联系我</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="给我写封邮件" data-en="Write to me" >给我写封邮件</h3><p data-zh="想聊电气、网站和 AI，或者有一页打不开，都可以来信。" data-en="Write about engineering, the site, AI or a page that won’t open." class="row-summary">想聊电气、网站和 AI，或者有一页打不开，都可以来信。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article></div>
-<p id="empty" hidden><span data-zh="没找到这篇手记。试试另一个关键词。" data-en="No notes found. Try another keyword." >没找到这篇手记。试试另一个关键词。</span></p>
-<div class="journal-footer"><output id="result-count" aria-live="polite"></output><div class="journal-tools">
-<div class="modes"><button type="button" data-view="list" aria-pressed="true"><span data-zh="索引" data-en="Index" >索引</span></button>
-<button type="button" data-view="archive" aria-pressed="false"><span data-zh="封面" data-en="Covers" >封面</span></button></div>
-<button id="load-more" type="button" aria-controls="article-list" hidden></button></div></div>
+    <p id="empty" hidden><span data-zh="没有找到匹配的手记。" data-en="No matching notes found." >没有找到匹配的手记。</span></p>
+    <div class="journal-footer"><output id="result-count" aria-live="polite"></output>
+      <button id="load-more" type="button" aria-controls="article-list" hidden></button>
+    </div>
+  </div>
 </section>
-<section class="about" id="about" aria-labelledby="about-title"><div class="particle-field" aria-hidden="true"></div><div class="frame">
-<div class="about-grid" id="contact">
-<div><h2 id="about-title"><span data-zh="来聊聊" data-en="Let’s talk" >来聊聊</span></h2>
-<p data-zh="如果你也遇到过某篇手记里的问题，或者想给我看看你做的东西，可以写封邮件。" data-en="If you’ve run into a problem I wrote about or have something you’d like to show me, send me a note." >如果你也遇到过某篇手记里的问题，或者想给我看看你做的东西，可以写封邮件。</p>
-<p id="now"><a href="/posts/my-path.html"><span data-zh="我的学习记录" data-en="What I’m learning" >我的学习记录</span></a></p></div>
-<div class="about-links"><a href="mailto:1809039935@qq.com"><span data-zh="写邮件" data-en="Email me" >写邮件</span></a>
-<a href="https://github.com/YOUNG7788-WEB">GitHub</a><a href="/lite.html"><span data-zh="省流目录" data-en="Text-only index" >省流目录</span></a></div>
-</div>
-<footer class="site-footer"><p>Young · <span data-zh="工作手记" data-en="Field Notes" >工作手记</span></p><div><a href="/feed.xml">RSS</a>
-<button id="theme" type="button" hidden></button><a href="#home"><span data-zh="回到顶部" data-en="Back to top" >回到顶部</span></a></div></footer>
-</div></section>
+<section class="about dark-band" id="about" aria-labelledby="about-title" data-scene="about">
+  <div class="scene-art" aria-hidden="true">
+    <img class="scene-plate" data-depth="background" src="/assets/workbench/window-at-dawn-768.webp"
+         srcset="/assets/workbench/window-at-dawn-768.webp 768w, /assets/workbench/window-at-dawn-1376.webp 1376w"
+         sizes="(max-width: 700px) 768px, 100vw" width="1376" height="768" loading="lazy" decoding="async" alt="">
+  </div>
+  <div class="frame about-content" id="contact">
+    <div class="about-copy">
+      <h2 id="about-title"><span data-zh="关于我" data-en="About me" >关于我</span></h2>
+      <p data-zh="我是 Young。我学电气工程，也喜欢折腾工具。遇到有意思的问题，我会试着把排查过程和最后的结果记下来。" data-en="I’m Young. I study electrical engineering and like tinkering with tools. When a problem catches my attention, I write down how I worked through it and what happened." >我是 Young。我学电气工程，也喜欢折腾工具。遇到有意思的问题，我会试着把排查过程和最后的结果记下来。</p>
+      <div class="about-actions">
+        <a class="action action-primary" href="mailto:1809039935@qq.com"><span data-zh="联系我" data-en="Get in touch" >联系我</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="quiet-link" id="now" href="/posts/my-path.html"><span data-zh="我的学习记录" data-en="What I’m learning" >我的学习记录</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
+<footer class="dark-band footer-band">
+  <div class="frame site-footer">
+    <a class="brand" href="#home">Young<span aria-hidden="true">.</span></a>
+    <div>
+      <a href="https://github.com/YOUNG7788-WEB">GitHub</a><a href="/lite.html"><span data-zh="轻量版" data-en="Text-only" >轻量版</span></a><a href="/feed.xml">RSS</a>
+      <button id="theme" type="button" hidden></button>
+      <a href="#home"><span data-zh="回到开头" data-en="Back to top" >回到开头</span></a>
+    </div>
+  </div>
+</footer>
 <dialog id="note-dialog" aria-labelledby="preview-title"><header><output id="preview-position"></output><button type="button" id="preview-close" autofocus><span data-zh="关闭" data-en="Close" >关闭</span></button></header>
 <img id="preview-image" src="/assets/night-prints/vps-review-960.webp" loading="lazy" width="960" height="640" sizes="(max-width: 680px) calc(100vw - 34px), 440px" alt=""><div class="dialog-text"><p id="preview-meta"></p><h2 id="preview-title"></h2><p id="preview-summary"></p><a id="preview-read" href="/lite.html"><span data-zh="阅读全文" data-en="Read article" >阅读全文</span></a></div>
 <footer><button type="button" id="preview-previous"><span data-zh="上一篇" data-en="Previous" >上一篇</span></button><button type="button" id="preview-next"><span data-zh="下一篇" data-en="Next" >下一篇</span></button></footer></dialog>
@@ -462,10 +442,10 @@ main > section { position: relative; isolation: isolate; }
   const views = all('[data-view]');
   const root = document.documentElement;
   const articleList = one('#article-list');
-  const initialNotes = 4;
+  const initialNotes = 3;
   const theme = one('#theme');
   root.classList.add('js');
-  theme.hidden = false;
+  all('#theme, #language, .search-label, .journal-controls').forEach(control => { control.hidden = false; });
   let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
   let category = 'all';
   let expanded = false;
@@ -483,7 +463,6 @@ main > section { position: relative; isolation: isolate; }
   function display() {
     const query = normalize(search.value);
     let found = 0, visible = 0;
-    articleList.classList.toggle("unfeatured", category !== "all" || Boolean(query));
     for (const row of rows) {
       const body = stories.get(lang + row.dataset.id);
       const words = row.dataset.search + ' ' + (body || '');
@@ -660,208 +639,45 @@ main > section { position: relative; isolation: isolate; }
 })();
 
 (() => {
-  if (!window.matchMedia || !window.requestAnimationFrame) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const root = document.documentElement;
-  const figure = document.querySelector('.hero-art');
-  const photo = figure.querySelector('img');
-  const canvas = figure.querySelector('canvas');
-  const toggle = document.querySelector('#motion-toggle');
-  const fields = document.querySelectorAll('.particle-field');
-  const context = canvas.getContext('2d');
-  const colors = ['#b6c0f4', '#d6dfff', '#fff6ec', '#ffca9f'];
-  const revealDuration = 1750;
-  const holdUntil = 4900;
-  const cycleDuration = holdUntil + revealDuration;
+  const mast = document.querySelector('.mast');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const scenes = Array.from(document.querySelectorAll('[data-scene]'), scene => ({
+    scene,
+    background: scene.querySelector('[data-depth="background"]'),
+    foreground: scene.querySelector('[data-depth="foreground"]'),
+  }));
+  const clamp = value => Math.min(1, Math.max(0, value));
+  let frame = 0;
 
-  let portrait;
-  let enabled = false, frozen = false, visible = !window.IntersectionObserver;
-  let frame = 0, timer = 0, phase = 0, startedAt = null;
-
-  function samplePortrait() {
-    const width = figure.clientWidth;
-    const height = figure.clientHeight;
-    if (!width || !height) return null;
-
-    const columns = Math.min(172, Math.ceil(width / 3.3));
-    const rows = Math.ceil(columns * height / width);
-    const sampler = document.createElement('canvas');
-    sampler.width = columns;
-    sampler.height = rows;
-    const pixels = sampler.getContext('2d', {willReadFrequently: true});
-    if (!pixels) return null;
-    pixels.drawImage(photo, 0, 0, columns, rows);
-    const data = pixels.getImageData(0, 0, columns, rows).data;
-    const cell = width / columns;
-    const ratio = Math.min(1.5, window.devicePixelRatio || 1);
-    canvas.width = Math.ceil(width * ratio);
-    canvas.height = Math.ceil(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-    const layers = Array.from({length: 4}, () => []);
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < columns; col++) {
-        const index = 4 * (row * columns + col);
-        const coverage = data[index + 3] / 255;
-        if (!coverage) continue;
-        const light = (.2126 * data[index] + .7152 * data[index + 1] + .0722 * data[index + 2]) / 255;
-        const warm = data[index] - data[index + 1] > 38;
-        const darkness = 1 - light;
-        if (Math.random() > (.13 + darkness * .87) * coverage) continue;
-        layers[warm ? 3 : Math.min(2, Math.floor(darkness * 3))].push({
-          x: (col + .5 + (Math.random() - .5) * .38) * cell,
-          y: (row + .5 + (Math.random() - .5) * .38) * height / rows,
-          driftX: (Math.random() - .5) * cell * 29,
-          driftY: (Math.random() - .5) * cell * 23,
-          size: cell * (.12 + darkness * darkness * .54),
-        });
+  function update() {
+    frame = 0;
+    mast.classList.toggle('is-scrolled', window.scrollY > 36);
+    const height = window.innerHeight;
+    for (const {scene, background, foreground} of scenes) {
+      if (reduced.matches) {
+        background.style.removeProperty('--shift');
+        foreground?.style.removeProperty('--shift');
+        continue;
       }
-    }
-    return {width, height, layers};
-  }
-
-  function drawPortrait(now) {
-    const elapsed = (phase + now - startedAt) % cycleDuration;
-    const progress = Math.max(0, Math.min(1, (elapsed <= holdUntil ? elapsed : cycleDuration - elapsed) / revealDuration));
-    const settle = Math.pow(1 - Math.min(1, progress / .61), 3);
-    const finish = Math.max(0, (progress - .57) / .43);
-    const color = finish * finish * (3 - 2 * finish);
-    photo.style.opacity = color;
-    canvas.style.opacity = 1 - color;
-
-    if (elapsed >= revealDuration && elapsed < holdUntil) {
-      timer = setTimeout(() => {
-        frame = requestAnimationFrame(drawPortrait);
-      }, holdUntil - elapsed);
-      return;
-    }
-
-    const {width, height, layers} = portrait;
-    context.clearRect(0, 0, width, height);
-    context.globalAlpha = (.32 + .68 * Math.min(1, progress * 6)) * (.8 + .2 * (1 - settle));
-    layers.forEach((dots, index) => {
-      context.fillStyle = colors[index];
-      context.beginPath();
-      for (const dot of dots) {
-        context.rect(dot.x + dot.driftX * settle, dot.y + dot.driftY * settle, dot.size, dot.size);
-      }
-      context.fill();
-    });
-    frame = requestAnimationFrame(drawPortrait);
-  }
-
-  function syncPortrait() {
-    const now = performance.now();
-    if (enabled && !frozen && !document.hidden && visible && portrait) {
-      if (startedAt === null) {
-        startedAt = now;
-        figure.classList.add('is-developing');
-        frame = requestAnimationFrame(drawPortrait);
-      }
-      return;
-    }
-    if (startedAt !== null) {
-      phase = (phase + now - startedAt) % cycleDuration;
-      startedAt = null;
-    }
-    cancelAnimationFrame(frame);
-    clearTimeout(timer);
-    if (!enabled) {
-      phase = 0;
-      figure.classList.remove('is-developing');
-      photo.style.removeProperty('opacity');
-      canvas.style.removeProperty('opacity');
+      const bounds = scene.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= height) continue;
+      const hero = scene.dataset.scene === 'hero';
+      const progress = hero ? clamp(-bounds.top / bounds.height) : clamp((height - bounds.top) / (height + bounds.height));
+      const span = Math.min(64, bounds.height * .085);
+      const offset = hero ? span * progress : span * (progress - .5);
+      background.style.setProperty('--shift', offset.toFixed(1) + 'px');
+      foreground?.style.setProperty('--shift', (-offset * 2.15).toFixed(1) + 'px');
     }
   }
 
-  function syncSettings() {
-    enabled = !reduced.matches;
-    root.classList.toggle('motion-enabled', enabled);
-    root.classList.toggle('motion-frozen', frozen);
-    root.classList.toggle('motion-hidden', document.hidden);
-    toggle.hidden = !enabled;
-    toggle.setAttribute('aria-pressed', String(frozen));
-    syncPortrait();
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
   }
 
-  function toggleFreeze() {
-    if (!enabled) return;
-    frozen = !frozen;
-    syncSettings();
-  }
-
-  async function preparePortrait() {
-    if (!enabled || portrait || !context || !photo.decode) return;
-    try {
-      await photo.decode();
-      if (!portrait) portrait = samplePortrait();
-      syncPortrait();
-    } catch {
-      // The original photo remains visible if canvas sampling is unavailable.
-    }
-  }
-
-  toggle.addEventListener('click', toggleFreeze);
-  document.querySelector('main').addEventListener('click', event => {
-    if (event.defaultPrevented || event.target.closest('a, button, input, label, select, textarea, summary, [contenteditable]')) return;
-    if (window.getSelection()?.isCollapsed === false) return;
-    if (event.target.closest('main > section')) toggleFreeze();
-  });
-  document.addEventListener('visibilitychange', syncSettings);
-  reduced.addEventListener('change', () => {
-    syncSettings();
-    preparePortrait();
-  });
-
-  if (window.IntersectionObserver) {
-    const visibility = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.target === figure) visible = entry.isIntersecting;
-        else entry.target.classList.toggle('is-visible', entry.isIntersecting);
-      }
-      syncPortrait();
-    });
-    visibility.observe(figure);
-    for (const field of fields) visibility.observe(field);
-  } else {
-    for (const field of fields) field.classList.add('is-visible');
-  }
-  syncSettings();
-  preparePortrait();
-
-  if (!window.IntersectionObserver || !Element.prototype.animate) return;
-  const groups = new Map([
-    [document.querySelector('#work'), '.section-title, .work-art, .project'],
-    [document.querySelector('#writing'), '.section-title, .journal-controls, .note-card:not([hidden])'],
-    [document.querySelector('#about'), '.about-grid > div, .site-footer'],
-  ]);
-  const animations = new Set();
-  reduced.addEventListener('change', () => {
-    if (reduced.matches) {
-      for (const animation of animations) animation.cancel();
-      animations.clear();
-    }
-  });
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const section = entry.target;
-      observer.unobserve(section);
-      if (!enabled || frozen || section.contains(document.activeElement)) continue;
-
-      section.querySelectorAll(groups.get(section)).forEach((part, index) => {
-        const animation = part.animate(
-          [
-            {opacity: 0, transform: 'translateY(19px)'},
-            {opacity: 1, transform: 'none'},
-          ],
-          {duration: 620, delay: Math.min(index, 5) * 75, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'}
-        );
-        animations.add(animation);
-        animation.onfinish = animation.oncancel = () => animations.delete(animation);
-      });
-    }
-  }, {rootMargin: '0px 0px -42px 0px'});
-  for (const section of groups.keys()) observer.observe(section);
+  window.addEventListener('scroll', schedule, {passive: true});
+  window.addEventListener('resize', schedule, {passive: true});
+  window.addEventListener('pageshow', schedule);
+  reduced.addEventListener('change', schedule);
+  update();
 })();
 </script></body></html>
