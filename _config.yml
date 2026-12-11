@@ -5,6 +5,7 @@ exclude:
   - scripts
   - README.md
   - AGENTS.md
+  - PRD.md
   - REDESIGN.md
   - DESIGN.md
   - SECURITY.md

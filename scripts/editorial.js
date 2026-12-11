@@ -38,7 +38,7 @@
       if (!row.hidden) visible++;
     }
     one('#empty').hidden = found > 0;
-    one('#result-count').textContent = lang === 'zh' ? '已显示 ' + visible + ' / ' + found + ' 篇' : visible + ' of ' + found + ' notes';
+    one('#result-count').textContent = lang === 'zh' ? '已显示 ' + visible + ' / ' + found + ' 篇' : visible + ' of ' + found + ' articles';
     more.hidden = category !== 'all' || Boolean(query) || found <= initialNotes;
     more.setAttribute('aria-expanded', String(expanded));
     more.textContent = lang === 'zh' ? (expanded ? '收起' : '显示全部') : (expanded ? 'Show fewer' : 'Show all');
@@ -52,11 +52,11 @@
         anchor.setAttribute('href', (lang === 'en' ? '/en' : '') + path.replace(/^\/en\//, '/'));
       }
     });
-    document.title = lang === 'en' ? 'Field Notes · Young' : '工作手记 · Young';
+    document.title = lang === 'en' ? 'Young · Personal website' : 'Young · 个人网站';
     one('#mainnav').setAttribute('aria-label', lang === 'en' ? 'Navigation' : '导航');
     one('#language').textContent = lang === 'en' ? '中文' : 'EN';
     one('#language').setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
-    search.placeholder = lang === 'en' ? 'Search the journal' : '搜索手记';
+    search.placeholder = lang === 'en' ? 'Search articles' : '搜索文章';
     all('[data-zh-label]').forEach(node => node.setAttribute('aria-label', node.dataset[lang + 'Label']));
     all('[data-zh-alt]').forEach(node => { node.alt = node.dataset[lang + 'Alt']; });
     themeLabel();

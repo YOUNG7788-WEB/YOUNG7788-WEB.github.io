@@ -15,7 +15,6 @@ def icon(paths):
 
 
 ARROW = icon('<path d="M4 12h15m-6-6 6 6-6 6"/>')
-DOWN = icon('<path d="M12 4v15m-6-6 6 6 6-6"/>')
 SEARCH = icon('<circle cx="10.75" cy="10.75" r="5.75"/><path d="m15 15 4.5 4.5"/>')
 
 
@@ -42,45 +41,58 @@ def render(data, root, out):
     items = [i for i in data['items'] if i.get('status') == 'published' and not i.get('placeholder')]
     cats = sorted(data['categories'], key=lambda c: c['order'])
     labels = {c['id']: c for c in cats}
-    featured = ('vps-review', 'briefing-process', 'engineering-study', 'night-talk')
+    featured = ('engineering-study', 'ai-workflow', 'night-video')
     priority = {ident: index for index, ident in enumerate(featured)}
     journal = sorted(items, key=lambda item: priority.get(item['id'], len(priority)))
     entries = ''.join(note_entry(i, labels[i['category']]) for i in journal)
     filters = tr('button', '全部', 'All', 'type="button" data-filter="all" aria-pressed="true"')
     for cat in cats:
         filters += tr('button', cat['zh'], cat['en'], f'type="button" data-filter="{cat["id"]}" aria-pressed="false"')
-    sections = [('work', '项目', 'Projects'), ('writing', '手记', 'Journal'), ('about', '关于', 'About')]
+    sections = [('work', '项目', 'Work'), ('experience', '经历', 'Experience'),
+                ('writing', '文章', 'Writing'), ('about', '联系', 'Contact')]
     nav = ''.join(tr('a', zh, en, f'href="#{ident}"') for ident, zh, en in sections)
     projects = [
+        ('website-build', '个人网站', 'Personal website',
+         '从建站到改版，我把写过的文章和做过的项目整理到一个地方。', 'Building and revising a home for my writing and projects.'),
         ('vps-review', 'VPS 部署与维护', 'VPS setup and maintenance',
          '从选机器、排查连接，到后来把它用顺手。', 'Choosing a server, tracing connection failures and making it useful day to day.'),
         ('briefing-process', 'AI 晨间简报', 'AI morning briefing',
          '整理每天的新闻和邮件，把需要确认的事情留在台面上。', 'Sorting the news and mail, with unresolved items kept in view.'),
-        ('website-build', '个人网站', 'This website',
-         '记录这个站怎么建起来，又为什么重做。', 'How this site came together and why I rebuilt it.'),
     ]
     work = []
     for ident, zh, en, desc, desc_en in projects:
-        work.append(f'''<li class="project">
-        <a href="{link(ident)}"><h3>{tr('span', zh, en)}</h3>
-        {tr('p', desc, desc_en)}{ARROW}</a></li>''')
+        sizes = '(max-width: 700px) 92vw, 53vw' if ident == 'website-build' else '(max-width: 700px) 92vw, 43vw'
+        work.append(f'''<li class="project"><a href="{link(ident)}">
+        <img {cover_sources(ident, sizes)} width="960" height="640" loading="lazy" decoding="async" alt="">
+        <div class="project-copy"><h3>{tr('span', zh, en)}</h3>{tr('p', desc, desc_en)}
+        <span class="project-more">{tr('span','查看项目','View project')}{ARROW}</span></div></a></li>''')
+    experience = []
+    for ident, zh, en in [('engineering-study','电气工程学习','Electrical engineering'),
+                          ('ai-workflow','AI 工作流','AI workflows'),
+                          ('night-video','影像剪辑','Film editing')]:
+        item = next(note for note in items if note['id'] == ident)
+        experience.append(f'''<li><a href="{link(ident)}">
+        {tr('span',zh,en,'class="experience-topic"')}
+        <div>{tr('h3',item['title']['zh'],item['title']['en'])}
+        {tr('p',item['summary']['zh'],item['summary']['en'])}</div>
+        {ARROW}</a></li>''')
     mail = escape(data['site']['contact']['zh'], quote=True)
-    template = (root/'scripts/nightflight.html').read_text()
-    css = '\n'.join((root/'scripts'/name).read_text() for name in ['editorial.css', 'type.css'])
+    template = (root/'scripts/portfolio.html').read_text()
+    css = (root/'scripts/editorial.css').read_text()
     js = '\n'.join((root/'scripts'/name).read_text() for name in [
-        'editorial.js', 'note_preview.js', 'interface_motion.js', 'portrait_motion.js', 'window_rain.js',
+        'editorial.js', 'note_preview.js', 'portfolio.js',
     ])
     template = re.sub(r'\{%([^|]+)\|([^|]+)\|(.+?)%\}', lambda m: tr(*m.groups()), template)
     slots = dict(css=css, js=js, nav=nav, entries=entries, filters=filters,
-                 work=''.join(work), mail=mail, preview_sizes=PREVIEW_SIZES,
-                 arrow=ARROW, down=DOWN, search_icon=SEARCH)
+                 work=''.join(work), experience=''.join(experience), mail=mail, preview_sizes=PREVIEW_SIZES,
+                 arrow=ARROW, search_icon=SEARCH)
     html = re.sub(r'\{\{(\w+)\}\}',lambda m: slots[m[1]],template)
     (out/'index.html').write_text(html)
-    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#101916"/><path d="M13 16h13v4h-3l10 14 10-14h-4v-4h12v4h-3L35 38v10h6v4H24v-4h6V38L17 20h-4z" fill="#f3f1e7"/><circle cx="49" cy="47" r="4" fill="#dbe992"/></svg>')
+    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#2145ed"/><path d="M13 15h10l10 16 10-16h10L38 40v12H28V40z" fill="#fff"/><circle cx="51" cy="48" r="4" fill="#fff"/></svg>')
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
     origin = 'https://young7788-web.github.io'
-    for tag, value in [('title', 'Young 的工作手记'), ('link', origin + '/'),
+    for tag, value in [('title', 'Young 的文章'), ('link', origin + '/'),
                        ('description', data['site']['description']['zh']), ('language', 'zh-CN')]:
         ET.SubElement(channel, tag).text = value
     for note in sorted(items, key=lambda note: note['date'], reverse=True):

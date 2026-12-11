@@ -1,386 +1,287 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-d8YzgwtmtsLfHuPftzbXVpwMV/fOK6i29DyH4tdSLDE=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101916"><meta name="description" content="Young 的工作手记。写电气工程、AI 工具、项目复盘和屏幕外的生活。">
-<title>工作手记 · Young</title><link rel="canonical" href="https://young7788-web.github.io/">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-GxWXVLl359ty01dvF3TitAHqXEk4Dd9gtV4tUVNNM4k=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f1"><meta name="description" content="Young 的个人网站。这里有电气工程学习、AI 实践、项目和文章。">
+<title>Young · 个人网站</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
-<meta property="og:title" content="工作手记 · Young"><meta property="og:description" content="电气学习、AI 工具、项目和生活手记。">
-<meta property="og:image" content="https://young7788-web.github.io/assets/workbench/blue-hour-1664.webp">
+<meta property="og:title" content="Young · 个人网站"><meta property="og:description" content="电气工程、AI 实践、项目和文章。">
+<meta property="og:image" content="https://young7788-web.github.io/assets/portrait/young-540.webp">
 <style>:root {
   color-scheme: light;
-  --paper: #f3f1e7;
-  --ink: #18231c;
-  --muted: #46544b;
-  --rule: #c8c9bb;
-  --panel: #e8e9dc;
-  --accent: #394e2e;
-  --night: #101916;
-  --ivory: #f3f1e7;
-  --night-muted: #d1d7ca;
-  --night-rule: #535f55;
-  --lime: #dbe992;
-  --display: "Instrument Serif", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
-  --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
-  --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-  --gutter: clamp(1.35rem, 7vw, 8rem);
-  --mast-height: clamp(4.25rem, 5.3vw, 5.3rem);
-  --section-gap: clamp(1.5rem, 4.5vw, 5.2rem);
+  --paper: #f7f6f1;
+  --ink: #131722;
+  --muted: #4d5361;
+  --rule: #a6a9b2;
+  --panel: #e8e8e3;
+  --blue: #2145ed;
+  --accent: #2145ed;
+  --white: #fff;
+  --sans: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --gutter: clamp(1.15rem, 6.6vw, 7.5rem);
 }
 :root.dark {
   color-scheme: dark;
-  --paper: #1b261f;
-  --ink: #f1f2e6;
-  --muted: #c3cebf;
-  --rule: #5b695d;
-  --panel: #28352b;
-  --accent: #dbe992;
+  --paper: #181c27;
+  --ink: #f6f5ee;
+  --muted: #bcc2d1;
+  --rule: #677086;
+  --panel: #242b3b;
+  --accent: #a8baff;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: var(--mast-height); }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--sans); }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 var(--sans); }
 h1, h2, h3, p, figure { margin: 0; }
-a { color: inherit; text-underline-offset: .24em; }
+a { color: inherit; text-underline-offset: .28em; }
 a:hover { color: var(--accent); }
-a, button, input { -webkit-tap-highlight-color: transparent; }
+img { display: block; max-width: 100%; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .frame { width: min(calc(100% - 2 * var(--gutter)), 86rem); margin-inline: auto; }
-.visually-hidden, .skip:not(:focus) {
-  position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap;
-}
-.skip:focus { position: fixed; z-index: 12; top: .7rem; left: .7rem; background: var(--paper); padding: .6rem 1rem; }
-.icon { width: 1.08em; height: 1.08em; flex: 0 0 auto; }
+.icon { width: 1.1em; height: 1.1em; flex: none; }
+.visually-hidden, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.skip:focus { position: fixed; z-index: 4; top: .4rem; left: .4rem; background: var(--paper); padding: .6rem 1rem; }
 
-.mast {
-  position: sticky;
-  z-index: 8;
-  top: 0;
-  height: var(--mast-height);
-  margin-bottom: calc(-1 * var(--mast-height));
-  color: var(--ivory);
-  background: linear-gradient(#0b120feb, #0b120f45);
-}
-.mast.is-scrolled { background: var(--night); box-shadow: 0 1px 0 #ffffff28; }
-.mast-inner { display: flex; align-items: center; gap: clamp(.9rem, 2.4vw, 2.15rem); min-height: 100%; border-bottom: 1px solid #f3f1e752; }
-.mast.is-scrolled .mast-inner { border-color: transparent; }
-.brand { color: var(--ivory); font: 650 clamp(1.75rem, 2.25vw, 2.4rem)/1 var(--serif); letter-spacing: -.05em; text-decoration: none; white-space: nowrap; }
-.brand span { color: var(--lime); }
-#mainnav { display: flex; gap: clamp(.8rem, 2.45vw, 2.15rem); margin-inline-start: auto; }
-#mainnav a, .language { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; font-size: .86rem; font-weight: 550; text-decoration: none; white-space: nowrap; }
-#mainnav a:hover, .language:hover, .mast .brand:hover { color: var(--lime); }
-.language { border: 0; border-inline-start: 1px solid #f3f1e752; padding: 0 0 0 clamp(.75rem, 1.9vw, 1.65rem); background: transparent; }
-.dark-band { color: var(--ivory); background: var(--night); }
-.dark-band a:hover, .dark-band button:hover { color: var(--lime); }
-.dark-band :focus-visible, .mast :focus-visible { outline-color: var(--lime); }
+.mast { display: flex; gap: clamp(.7rem, 2.15vw, 2rem); align-items: center; min-height: clamp(4.1rem, 6vw, 5.4rem); border-bottom: 1px solid var(--rule); }
+.brand { font-size: clamp(1.5rem, 2.55vw, 2.3rem); font-weight: 800; line-height: 1; letter-spacing: -.085em; text-decoration: none; white-space: nowrap; }
+.brand span, .hero h1 span { color: var(--accent); }
+#mainnav { display: flex; flex-wrap: wrap; gap: 0 clamp(.8rem, 3vw, 2.8rem); margin-inline-start: auto; }
+#mainnav a, .language { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.language { border: 0; border-inline-start: 1px solid var(--rule); background: none; padding: 0 0 0 .85rem; }
+.language:hover { color: var(--accent); }
 
-.hero, .about { position: relative; isolation: isolate; display: grid; overflow: hidden; }
-.hero { min-block-size: max(39rem, 100vh); min-block-size: max(39rem, 100svh); }
-.scene-art { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
-.scene-art::after { content: ""; position: absolute; inset: 0; }
-.scene-plate { width: 100%; height: 116%; position: absolute; inset: -8% 0; object-fit: cover; transform: translateY(var(--shift, 0px)); }
-.hero .scene-plate { object-position: 62% 54%; }
-.hero .scene-art::after { background: linear-gradient(90deg, #0b120f42 0%, transparent 64%), linear-gradient(0deg, #101916 0%, transparent 15%); }
-.hero-content {
-  position: relative;
-  display: grid;
-  align-items: center;
-  padding-block: calc(var(--mast-height) + 1.65rem) clamp(5rem, 10vh, 8rem);
-}
-.hero-copy { width: min(100%, 39rem); }
-.hero h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.025em; }
-.hero h1 { font-size: clamp(4.2rem, min(8.1vw, 13.5vh), 8.7rem); line-height: .99; }
-:root:lang(zh) .hero h1 { font-family: var(--serif); font-weight: 650; }
-:root:lang(en) .hero h1 { font-size: clamp(5rem, min(9.4vw, 17vh), 10.8rem); }
-.hero h1 > span { display: block; }
-.hero h1 > span + span { color: var(--lime); margin-top: .065em; }
-.hero-copy > p { max-width: 25em; margin-top: clamp(1.1rem, 2.5vw, 2.1rem); color: var(--night-muted); font-size: clamp(.98rem, 1.35vw, 1.22rem); line-height: 1.75; text-wrap: pretty; }
-:root:lang(en) .hero-copy > p { max-width: 39ch; }
-.hero-actions, .about-actions { display: flex; align-items: center; gap: .8rem 1rem; flex-wrap: wrap; margin-top: clamp(1.35rem, 2.9vw, 2.5rem); }
-.action { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 3.15rem; padding: .55rem clamp(1.05rem, 2vw, 1.75rem); border: 1px solid transparent; font-size: .93rem; font-weight: 650; text-decoration: none; }
-.action-primary { background: var(--lime); color: var(--night); }
-.dark-band a.action-primary:hover { color: var(--night); background: #eef5bc; }
-.action-outline { border-color: #dce4d096; background: #10191642; }
-.dark-band a.action-outline:hover { border-color: var(--lime); }
-.hero-scroll {
-  position: absolute;
-  bottom: clamp(1.15rem, 3.65vh, 2.25rem);
-  left: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: .42rem;
-  min-height: 2.75rem;
-  color: var(--night-muted);
-  font-size: .77rem;
-  text-decoration: none;
-}
-.hero-near {
-  position: absolute;
-  z-index: 1;
-  width: min(52vw, 56rem);
-  height: auto;
-  bottom: 2.5%;
-  right: -.9%;
-  pointer-events: none;
-  transform: translateY(var(--shift, 0px));
+.hero { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(2.6rem, 7vw, 6.8rem) clamp(2rem, 5.35vw, 5rem); }
+.hero h1 { font-size: clamp(5rem, 13vw, 13rem); font-weight: 800; letter-spacing: -.093em; line-height: .87; }
+.hero-copy > p:first-of-type { margin-top: clamp(1.25rem, 2.25vw, 2rem); font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 750; }
+.hero-copy > p + p { max-width: 30em; margin-top: .75rem; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.16rem); }
+.action { display: inline-flex; align-items: center; gap: .8rem; justify-content: center; min-height: 3rem; padding: .62rem 1.18rem; margin-top: 1.55rem; background: var(--blue); color: var(--white); font-weight: 700; text-decoration: none; }
+.action:hover { color: var(--white); background: #1732b7; }
+.portrait { max-width: 30rem; width: 100%; justify-self: end; }
+.portrait-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 4.65; background: var(--panel); isolation: isolate; }
+.portrait-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 34%; }
+@media (prefers-reduced-motion:no-preference) {
+  .portrait.is-exploring .portrait-frame::after {
+    content: ""; position: absolute; left: var(--x); top: var(--y); width: 2.4rem; aspect-ratio: 1; border: 1px solid #fff9;
+    border-radius: 50%; pointer-events: none; animation: portrait-ripple .9s ease-out both;
+  }
+  @keyframes portrait-ripple { from { transform: translate(-50%,-50%) scale(.55); opacity: .85; } to { transform: translate(-50%,-50%) scale(3); opacity: 0; } }
 }
 
-.work { padding-block: clamp(3rem, 8vw, 7.6rem) clamp(4rem, 9.5vw, 9rem); }
-.work-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: var(--section-gap); align-items: center; }
-.work-art { position: relative; aspect-ratio: 1.32; background: #26312b; overflow: hidden; }
-.work-art .scene-plate { object-position: 60% 51%; }
-h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
-.projects { list-style: none; margin: clamp(1.4rem, 3.2vw, 2.6rem) 0 0; padding: 0; border-top: 1px solid var(--night-rule); }
-.project { position: relative; border-bottom: 1px solid var(--night-rule); }
-.project a { display: block; padding-block: clamp(.75rem, 1.4vw, 1.16rem); padding-inline-end: 2.3rem; text-decoration: none; }
-.project h3 { font: 550 clamp(1.16rem, 1.9vw, 1.55rem)/1.3 var(--serif); }
-.project p { color: var(--night-muted); margin-top: .24rem; font-size: .87rem; }
-.project .icon { position: absolute; right: .2rem; top: calc(50% - .54em); color: var(--lime); }
+.section { border-top: 1px solid var(--rule); padding-block: clamp(2.25rem, 5vw, 4.65rem); }
+.section h2, .contact h2 { font-size: clamp(2.55rem, 5.2vw, 5.05rem); letter-spacing: -.06em; font-weight: 800; line-height: 1.05; }
+.section h2 { display: flex; align-items: center; gap: .28em; }
+.section h2::before { content: ""; display: block; width: .13em; height: .84em; background: var(--accent); }
+.projects { list-style: none; padding: 0; margin: clamp(1.3rem, 3vw, 2.55rem) 0 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1.35rem, 4vw, 3.6rem); }
+.project { min-width: 0; }
+.project:first-child { grid-column: 1 / -1; }
+.project a { display: block; text-decoration: none; }
+.project:first-child a { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); align-items: center; gap: clamp(1.7rem, 6vw, 5rem); }
+.project img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; background: var(--panel); }
+.project:first-child img { aspect-ratio: 1.6; }
+.project h3 { font-size: clamp(1.35rem, 2.8vw, 2.35rem); line-height: 1.08; letter-spacing: -.04em; }
+.project:first-child h3 { font-size: clamp(1.9rem, 4vw, 4rem); }
+.project:not(:first-child) .project-copy { margin-top: .95rem; }
+.project p { margin-top: .55rem; color: var(--muted); max-width: 32em; }
+.project-more { display: inline-flex; gap: .6rem; align-items: center; min-height: 2.75rem; margin-top: .4rem; color: var(--accent); font-weight: 700; font-size: .9rem; }
+.project a:hover .project-more { text-decoration: underline; }
+@media (min-width: 68.75rem) {
+  .project:not(:first-child) { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+  .project:not(:first-child) a { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.86fr); align-items: center; gap: 1.1rem; }
+  .project:not(:first-child) img { aspect-ratio: 1.55; }
+  .project:not(:first-child) .project-copy { margin-top: 0; }
+}
+.experience ul { list-style: none; margin: 1.4rem 0 0; padding: 0; }
+.experience li { border-bottom: 1px solid var(--rule); }
+.experience li:first-child { border-top: 1px solid var(--rule); }
+.experience li a { display: grid; grid-template-columns: minmax(7rem, .37fr) minmax(0,1fr) auto; align-items: center; gap: 1rem; padding-block: 1.05rem; text-decoration: none; }
+.experience-topic { font-weight: 750; }
+.experience h3 { font-size: clamp(1rem, 1.6vw, 1.3rem); line-height: 1.35; }
+.experience p { color: var(--muted); margin-top: .15rem; font-size: .91rem; }
+.experience .icon { color: var(--accent); }
 
-.journal { padding-block: clamp(3.6rem, 8.2vw, 8rem); }
-.journal-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: 1.35rem; }
-.search-label { position: relative; display: block; width: min(100%, 18rem); }
-.search-label > .icon { position: absolute; top: 50%; left: .92rem; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-#search { width: 100%; min-height: 2.9rem; border: 1px solid var(--rule); border-radius: 0; background: transparent; padding: .55rem .72rem .55rem 2.5rem; font-size: .9rem; }
+.journal-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.search-label { position: relative; display: block; width: min(100%, 21rem); }
+.search-label .icon { position: absolute; top: 50%; right: .85rem; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
+#search { border: 1px solid var(--rule); border-radius: 0; background: transparent; width: 100%; min-height: 2.85rem; padding: .55rem 2.5rem .55rem .85rem; }
 #search::placeholder { color: var(--muted); opacity: 1; }
-.journal-controls { display: flex; align-items: center; justify-content: space-between; gap: 0 1.3rem; flex-wrap: wrap; border-bottom: 1px solid var(--rule); }
-.filters, .modes { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(.65rem, 1.7vw, 1.45rem); }
-.filters button, .modes button, .site-footer button {
-  min-height: 2.75rem; border: 0; border-bottom: 2px solid transparent; padding: .48rem .11rem; background: transparent; color: var(--muted); font-size: .86rem;
-}
-.filters button:hover, .modes button:hover { color: var(--accent); }
-.filters button[aria-pressed=true], .modes button[aria-pressed=true] { color: var(--accent); border-bottom-color: currentColor; font-weight: 700; }
-.article-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1rem, 3vw, 2.7rem); margin-top: 1.65rem; }
-.article-list.archive { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.85vw, 2.6rem) clamp(1rem, 2.25vw, 2rem); }
-.note-card { position: relative; min-width: 0; padding-block: .95rem .8rem; border-bottom: 1px solid var(--rule); }
-.note-card > a { display: grid; grid-template-columns: minmax(5.7rem, .62fr) minmax(0, 1fr); gap: .7rem 1.12rem; align-items: center; text-decoration: none; }
-.note-card img { width: 100%; height: auto; aspect-ratio: 1.65; object-fit: cover; background: var(--panel); }
-.note-card h3 { font: 650 clamp(1.04rem, 1.6vw, 1.42rem)/1.35 var(--serif); overflow-wrap: anywhere; }
+.journal-controls { display: flex; gap: 0 1.25rem; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--rule); margin-top: 1.1rem; }
+.filters, .modes { display: flex; flex-wrap: wrap; gap: 0 clamp(.72rem, 1.8vw, 1.45rem); }
+.filters button, .modes button, .site-footer button { background: transparent; border: 0; border-bottom: 2px solid transparent; min-height: 2.75rem; padding: .3rem 0; color: var(--muted); font-size: .88rem; }
+.filters button[aria-pressed=true], .modes button[aria-pressed=true] { color: var(--accent); border-bottom-color: currentColor; font-weight: 750; }
+.article-list { display: grid; gap: 0 1.8rem; margin-top: 1.35rem; }
+.article-list.archive { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.45rem clamp(1rem, 2.6vw, 2.45rem); }
+.note-card { min-width: 0; border-bottom: 1px solid var(--rule); padding-bottom: .55rem; }
+.note-card > a { display: block; text-decoration: none; }
+.note-card img { width: 100%; height: auto; aspect-ratio: 2.2; object-fit: cover; background: var(--panel); }
+.article-list:not(.archive) .note-card > a { display: grid; grid-template-columns: minmax(4.5rem, 9rem) minmax(0,1fr); gap: 1rem; align-items: center; padding-top: .7rem; }
+.note-info { margin-top: .52rem; }
+.byline { color: var(--muted); display: flex; flex-wrap: wrap; gap: .32rem .75rem; font-size: .77rem; }
+.byline time { font-variant-numeric: tabular-nums; }
+.note-card h3 { font-size: clamp(1.03rem, 1.55vw, 1.36rem); line-height: 1.35; }
 .note-card a:hover h3 { text-decoration: underline; }
-.byline { display: flex; flex-wrap: wrap; gap: .2rem .65rem; margin-bottom: .32rem; color: var(--muted); font-size: .76rem; }
-.byline time { font-family: var(--mono); }
-.row-summary { display: none; }
-.archive .note-card { padding-top: 0; }
-.archive .note-card > a { display: block; }
-.archive .note-card .note-info { margin-top: .78rem; }
-.archive .note-card img { aspect-ratio: 3 / 2; }
-.archive .row-summary { display: block; margin-top: .45rem; color: var(--muted); font-size: .87rem; }
-.note-preview { border: 0; padding: .25rem .08rem; min-height: 2rem; margin-top: .35rem; background: transparent; color: var(--muted); font-size: .78rem; text-decoration: underline; text-underline-offset: .23em; }
-.article-list:not(.archive) .note-preview { margin-inline-start: calc((100% - 1.12rem) * .3827 + 1.12rem); }
-.note-preview:hover { color: var(--accent); }
-#empty { padding-block: 1.2rem; color: var(--muted); }
-.journal-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1rem; margin-top: 1.3rem; }
-#result-count { color: var(--muted); font-size: .85rem; }
-#load-more { border: 1px solid var(--rule); color: var(--ink); background: transparent; padding: .46rem .95rem; min-height: 2.75rem; font-size: .84rem; }
+.row-summary { color: var(--muted); font-size: .86rem; line-height: 1.55; margin-top: .36rem; }
+.note-preview { background: none; border: 0; padding: .2rem 0; min-height: 2rem; color: var(--accent); font-size: .82rem; text-decoration: underline; text-underline-offset: .24em; }
+#empty { padding-block: 1.2rem; }
+.journal-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .9rem; color: var(--muted); font-size: .88rem; }
+#load-more { min-height: 2.75rem; padding: .42rem .85rem; background: none; border: 1px solid var(--rule); color: var(--ink); }
 #load-more:hover { border-color: var(--accent); color: var(--accent); }
 
-.about { min-height: clamp(32rem, 56vw, 48rem); }
-.about .scene-plate { object-position: 65% 48%; }
-.about .scene-art::after { background: linear-gradient(90deg, #10191683, transparent 70%), linear-gradient(0deg, #101916, transparent 22%); }
-.about-content { display: grid; align-items: center; padding-block: clamp(4rem, 11vw, 10rem); }
-.about-copy { max-width: 31rem; }
-.about-copy p { max-width: 30ch; margin-top: 1.25rem; color: var(--night-muted); font-size: clamp(.98rem, 1.45vw, 1.22rem); line-height: 1.75; text-wrap: pretty; }
-:root:lang(en) .about-copy p { max-width: 47ch; }
-.quiet-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .15rem; font-size: .86rem; }
-.site-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .3rem 1.3rem; border-top: 1px solid var(--night-rule); padding-block: .65rem; }
-.site-footer div { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; }
-.site-footer div a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .81rem; text-decoration: none; }
-.site-footer div a:hover { text-decoration: underline; }
-.site-footer button { color: var(--night-muted); font-size: .81rem; }
+.contact { background: var(--blue); color: var(--white); }
+.contact a:hover, .contact button:hover { color: var(--white); }
+.contact :focus-visible { outline-color: var(--white); }
+.contact-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.8fr); align-items: center; gap: 1rem 3rem; min-height: 25rem; }
+.contact-copy { padding-block: clamp(2.75rem, 7vw, 6.5rem); }
+.contact h2 { font-size: clamp(3.3rem, 9vw, 8.5rem); }
+.contact-copy > p { max-width: 29em; margin-block: .8rem 1rem; font-size: clamp(1rem, 1.4vw, 1.25rem); }
+.email-row { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+.email-row a, .copy-email { display: inline-flex; align-items: center; padding: .55rem .73rem; min-height: 2.75rem; border: 1px solid #fff9; font-weight: 650; font-size: .86rem; color: #fff; background: none; overflow-wrap: anywhere; }
+.contact .copy-email { background: #fff; color: #1732b7; }
+.contact .copy-email:hover { background: #e4eaff; color: #1732b7; }
+.contact-copy .copy-status { min-height: 1.35rem; font-size: .82rem; margin-block: .3rem .55rem; }
+#now { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; font-size: .91rem; }
+.badge-stage { display: grid; justify-items: center; align-content: end; min-height: 25rem; overflow: hidden; perspective: 800px; }
+.badge-lanyard { width: .85rem; height: 5.4rem; background: #132792; border-inline: 1px solid #92a4ff; transform-origin: top; transform: skewX(-9deg) rotate(var(--lanyard-angle, 0deg)); }
+.contact-badge { display: block; padding: 0; border: 0; border-radius: .4rem; background: none; color: #131722; width: min(72%, 13rem); aspect-ratio: .79; cursor: grab; touch-action: pan-y; user-select: none; transform: translate(var(--drag-x, 0px),var(--drag-y, 0px)) rotate(var(--drag-angle, -5deg)); }
+.contact-badge.is-dragging { cursor: grabbing; }
+.badge-body { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; }
+.contact-badge[aria-pressed=true] .badge-body { transform: rotateY(180deg); }
+.badge-front, .badge-back { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .27rem; padding: .8rem; background: #f7f6f1; color: #131722; border-radius: .38rem; box-shadow: 0 .85rem 1.3rem #111d7d77; backface-visibility: hidden; }
+.badge-front img { height: 53%; width: 69%; object-fit: cover; object-position: center 36%; pointer-events: none; margin-bottom: .3rem; }
+.badge-front::before, .badge-back::before { content: ""; position: absolute; top: .6rem; width: 1.4rem; height: .2rem; background: #8190c7; border-radius: 1rem; }
+.badge-front strong, .badge-back strong { font-size: clamp(1.4rem, 3vw, 2.65rem); line-height: 1; letter-spacing: -.07em; }
+.badge-front > span, .badge-back > span { font-size: .73rem; overflow-wrap: anywhere; }
+.badge-back { transform: rotateY(180deg); }
+.badge-caption { text-align: center; padding: .95rem 0 1.3rem; font-size: .8rem; }
+.site-footer { min-height: 5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; padding-block: .7rem; }
+.site-footer div { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1rem; font-size: .85rem; }
+.site-footer div a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 #note-dialog { color: var(--ink); background: var(--paper); border: 1px solid var(--rule); max-height: 86dvh; width: min(92vw, 36rem); padding: 0; }
-#note-dialog::backdrop { background: #0b120fce; }
+#note-dialog::backdrop { background: #131722b8; }
 #note-dialog header, #note-dialog footer, .dialog-text { padding: .8rem 1.2rem; }
 #note-dialog header, #note-dialog footer { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
 #note-dialog button { border: 1px solid var(--rule); background: transparent; padding: .35rem .65rem; min-height: 2.75rem; }
-#note-dialog button:disabled { background: var(--panel); color: var(--muted); border-color: var(--panel); cursor: not-allowed; }
+#note-dialog button:disabled { background: var(--panel); color: var(--muted); cursor: default; }
 #preview-image { width: 100%; max-height: 36vh; object-fit: cover; }
-#preview-title { margin-block: .25rem; font: 650 clamp(1.45rem, 3vw, 2.1rem)/1.22 var(--serif); }
-#preview-meta { color: var(--muted); font-size: .88rem; }
-#preview-read { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .35rem; }
+#preview-title { margin-block: .25rem; font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.2; }
+#preview-meta { color: var(--muted); font-size: .86rem; }
+#preview-read { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .35rem; color: var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  a, button { transition: color .17s ease, background-color .17s ease, border-color .17s ease; }
-}
-@media (max-width: 57rem) {
-  .article-list:not(.archive) { grid-template-columns: minmax(0, 1fr); }
+  .contact-badge:not(.is-dragging) { transition: transform .42s cubic-bezier(.25,1.45,.5,1); }
+  .badge-body { transition: transform .47s ease; }
+  .badge-stage:not(:has(.is-dragging)) .badge-lanyard { transition: transform .42s ease; }
 }
 @media (max-width: 700px) {
-  :root { --mast-height: 4rem; }
-  .mast-inner { gap: .72rem; }
-  #mainnav { gap: clamp(.55rem, 2.8vw, 1rem); }
-  #mainnav a, .language { font-size: .78rem; }
-  .language { padding-inline-start: .52rem; }
-  .hero { min-block-size: max(35.5rem, 100vh); min-block-size: max(35.5rem, 100svh); }
-  .hero .scene-plate { height: 72%; inset: -6% 0 auto; object-position: 76% 57%; }
-  .hero .scene-art::after { background: linear-gradient(0deg, #0d1512 0% 37%, #0d1512e6 46%, #0d151233 67%, transparent 81%); }
-  .hero-content { align-items: end; padding-block: max(13rem, 36svh) 4.7rem; }
-  .hero h1 { font-size: clamp(3.2rem, 11.3vw, 5rem); }
-  :root:lang(en) .hero h1 { font-size: clamp(3.8rem, 13.2vw, 6rem); }
-  .hero-near { display: none; }
-  .hero-scroll { bottom: .6rem; }
-  .hero-copy > p { max-width: 22em; margin-top: 1rem; }
-  .hero-actions, .about-actions { margin-top: 1.25rem; }
-  .work-layout { grid-template-columns: minmax(0, 1fr); }
-  .work-art { aspect-ratio: 1.7; }
+  .mast { gap: .56rem; }
+  #mainnav { gap: 0 .9rem; }
+  #mainnav a, .language { font-size: .8rem; }
+  .language { padding-inline-start: .5rem; }
+  .hero { grid-template-columns: minmax(0,1fr); gap: 1.4rem; padding-block: 2.6rem 1.1rem; }
+  .hero h1 { font-size: clamp(5rem, 20vw, 8rem); }
+  .portrait { justify-self: start; max-width: 100%; }
+  .portrait-frame { aspect-ratio: 6 / 4.8; object-position: center 31%; }
+  .project:first-child a { display: block; }
+  .project:first-child .project-copy { margin-top: .95rem; }
+  .experience li a { grid-template-columns: minmax(0,1fr) auto; gap: .28rem .6rem; }
+  .experience-topic { grid-column: 1 / -1; color: var(--accent); font-size: .81rem; }
   .journal-heading { align-items: stretch; flex-direction: column; }
   .search-label { width: 100%; }
-  .article-list.archive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .about .scene-plate { object-position: 66% 50%; }
-  .about .scene-art::after { background: linear-gradient(90deg, #0b120fd9, #0b120f62 86%), linear-gradient(0deg, #101916, transparent 22%); }
+  .article-list.archive { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .contact-layout { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .contact-copy { padding-block: 2.5rem .7rem; }
+  .badge-stage { min-height: 18rem; }
+  .badge-lanyard { height: 2.25rem; }
+  .contact-badge { width: min(58%, 10rem); }
 }
-@media (max-width: 29rem) {
-  .article-list.archive { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 430px) {
+  #mainnav { gap: 0 .63rem; }
+  #mainnav a, .language { font-size: .77rem; }
+  .projects, .article-list.archive { grid-template-columns: minmax(0,1fr); }
+  .note-card img { aspect-ratio: 2; }
 }
-@media (max-width: 350px) {
-  :root { --gutter: .9rem; }
-  .mast-inner, #mainnav { gap: .53rem; }
-  #mainnav a, .language { font-size: .72rem; }
-}
-@media (max-width: 700px) and (max-height: 690px) {
-  .hero-content { padding-top: max(10.5rem, 30svh); }
-  .hero .scene-plate { height: 66%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scene-plate, .hero-near { transform: none; }
-}
-
-.hero-portrait {
-  position: absolute;
-  inset: auto -9% -1% auto;
-  width: min(52vw, 46rem);
-  pointer-events: none;
-  mask-image: linear-gradient(#000 74%, transparent 100%);
-}
-.hero-content { z-index: 2; }
-.hero-portrait img { width: 100%; height: auto; opacity: var(--portrait-opacity, 1); }
-.hero-portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-copy { position: relative; }
-.scene-control {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 1.25rem;
-  min-height: 2.75rem;
-  padding: .4rem .75rem;
-  border: 1px solid #f3f1e773;
-  background: #101916e8;
-  color: var(--ivory);
-  font-size: .78rem;
-}
-.about-content { position: relative; }
-.about-plate > img, .window-rain { position: absolute; inset: 0; width: 100%; height: 100%; }
-.about-plate > img { object-fit: cover; object-position: inherit; }
-.window-rain { pointer-events: none; }
-@media (max-width: 700px) {
-  .hero-portrait { inset: calc(var(--mast-height) + 1.15rem) -1.1rem auto auto; width: min(80vw, 24rem); }
-  .portrait-toggle { bottom: .6rem; }
-}
-@media (max-width: 700px) and (max-height: 690px) {
-  .hero-portrait { inset-block-start: calc(var(--mast-height) + .4rem); width: min(70vw, 18rem); }
-}
-
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/assets/type/instrument-serif-regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/assets/type/instrument-serif-italic.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
+@media (max-width: 445px) {
+  :root:lang(en) .mast { flex-wrap: wrap; gap: 0 .65rem; align-content: center; }
+  :root:lang(en) #mainnav { order: 3; flex-basis: 100%; margin-inline-start: 0; }
+  :root:lang(en) .language { margin-inline-start: auto; }
 }
 </style></head>
 <body id="home">
 <a class="skip" href="#main"><span data-zh="跳到正文" data-en="Skip to content" >跳到正文</span></a>
-<header class="mast"><div class="frame mast-inner">
-  <a class="brand" href="#home" aria-label="Young · 工作手记" data-zh-label="Young · 工作手记" data-en-label="Young · Field Notes">Young<span aria-hidden="true">.</span></a>
-  <nav id="mainnav" aria-label="导航"><a data-zh="项目" data-en="Projects" href="#work">项目</a><a data-zh="手记" data-en="Journal" href="#writing">手记</a><a data-zh="关于" data-en="About" href="#about">关于</a></nav>
+<header class="mast frame"><a class="brand" href="#home" aria-label="Young">Young<span aria-hidden="true">.</span></a>
+  <nav id="mainnav" aria-label="主导航"><a data-zh="项目" data-en="Work" href="#work">项目</a><a data-zh="经历" data-en="Experience" href="#experience">经历</a><a data-zh="文章" data-en="Writing" href="#writing">文章</a><a data-zh="联系" data-en="Contact" href="#about">联系</a></nav>
   <button id="language" class="language" type="button" hidden>EN</button>
-</div></header>
+</header>
 <main id="main" tabindex="-1">
-<section class="hero dark-band" aria-labelledby="hero-title" data-scene="hero">
-  <div class="scene-art" aria-hidden="true">
-    <img class="scene-plate" data-depth="background" src="/assets/workbench/blue-hour-800.webp" srcset="/assets/workbench/blue-hour-800.webp 800w, /assets/workbench/blue-hour-1664.webp 1664w"
-         sizes="(max-width: 700px) 780px, 100vw" width="1664" height="936" fetchpriority="high" alt="">
+<section class="hero frame" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Young<span>.</span></h1>
+    <p data-zh="电气工程 · AI 实践 · 写作" data-en="Electrical engineering · AI practice · Writing" >电气工程 · AI 实践 · 写作</p>
+    <p data-zh="我在学电气工程，也做网站、试 AI 工具。这里放我做过的项目，以及从中学到的东西。" data-en="I study electrical engineering, build websites, and try out AI tools. This is where I share what I’ve made and what I’ve learned along the way." >我在学电气工程，也做网站、试 AI 工具。这里放我做过的项目，以及从中学到的东西。</p>
+    <a class="action" href="#work"><span data-zh="查看项目" data-en="View work" >查看项目</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
   </div>
-  <div class="frame hero-content">
-    <figure class="hero-portrait">
-      <img src="/assets/portrait/young-wide-768.webp" width="768" height="432" decoding="async"
-           alt="Young 的头像" data-zh-alt="Young 的头像" data-en-alt="Portrait of Young">
-      <canvas aria-hidden="true"></canvas>
-    </figure>
-    <div class="hero-copy">
-      <h1 id="hero-title"><span data-zh="Young 的" data-en="Young’s" >Young 的</span><span data-zh="工作手记" data-en="Field Notes" >工作手记</span></h1>
-      <p data-zh="我在这里记录电气学习、AI 工具和做过的项目，偶尔也写生活。" data-en="I write here about studying electrical engineering, trying AI tools, and building things. Sometimes I write about life, too." >我在这里记录电气学习、AI 工具和做过的项目，偶尔也写生活。</p>
-      <div class="hero-actions">
-        <a class="action action-primary" href="#writing"><span data-zh="读手记" data-en="Read the notes" >读手记</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        <a class="action action-outline" href="#work"><span data-zh="看项目" data-en="See projects" >看项目</span></a>
-      </div>
+  <figure class="portrait">
+    <div class="portrait-frame">
+      <img class="portrait-base" src="/assets/portrait/young-540.webp" srcset="/assets/portrait/young-540.webp 540w, /assets/portrait/young-1080.webp 1080w" sizes="(max-width: 700px) 90vw, 35vw" width="540" height="960" fetchpriority="high" alt="Young 的肖像" data-zh-alt="Young 的肖像" data-en-alt="Portrait of Young">
     </div>
-    <a class="hero-scroll" href="#work"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg><span data-zh="向下探索" data-en="Explore below" >向下探索</span></a>
-    <button class="scene-control portrait-toggle" type="button" hidden>
-      <span data-zh="暂停头像动效" data-en="Pause portrait animation" >暂停头像动效</span><span data-zh="继续头像动效" data-en="Resume portrait animation" >继续头像动效</span>
-    </button>
-  </div>
-  <img class="hero-near" data-depth="foreground" src="/assets/workbench/test-leads-820.webp" width="820" height="410" decoding="async" fetchpriority="low" alt="">
+  </figure>
 </section>
-<section class="work dark-band" id="work" aria-labelledby="work-title" data-scene="work">
-  <div class="frame work-layout">
-    <figure class="work-art">
-      <img class="scene-plate" data-depth="background" src="/assets/workbench/project-desk-720.webp"
-           srcset="/assets/workbench/project-desk-720.webp 720w, /assets/workbench/project-desk-1440.webp 1440w"
-           sizes="(max-width: 700px) 90vw, 46vw" width="1440" height="810" loading="lazy" decoding="async" alt="">
-    </figure>
-    <div class="work-copy" id="explore">
-      <h2 id="work-title"><span data-zh="我做的项目" data-en="Things I’ve built" >我做的项目</span></h2>
-      <ul class="projects"><li class="project">
-        <a href="/posts/vps-review.html"><h3><span data-zh="VPS 部署与维护" data-en="VPS setup and maintenance" >VPS 部署与维护</span></h3>
-        <p data-zh="从选机器、排查连接，到后来把它用顺手。" data-en="Choosing a server, tracing connection failures and making it useful day to day." >从选机器、排查连接，到后来把它用顺手。</p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li><li class="project">
-        <a href="/posts/briefing-process.html"><h3><span data-zh="AI 晨间简报" data-en="AI morning briefing" >AI 晨间简报</span></h3>
-        <p data-zh="整理每天的新闻和邮件，把需要确认的事情留在台面上。" data-en="Sorting the news and mail, with unresolved items kept in view." >整理每天的新闻和邮件，把需要确认的事情留在台面上。</p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li><li class="project">
-        <a href="/posts/website-build.html"><h3><span data-zh="个人网站" data-en="This website" >个人网站</span></h3>
-        <p data-zh="记录这个站怎么建起来，又为什么重做。" data-en="How this site came together and why I rebuilt it." >记录这个站怎么建起来，又为什么重做。</p><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li></ul>
+<section class="work frame section" id="work" aria-labelledby="work-title">
+  <h2 id="work-title"><span data-zh="项目" data-en="Work" >项目</span></h2>
+  <ul class="projects" id="explore"><li class="project"><a href="/posts/website-build.html">
+        <img src="/assets/night-prints/website-build-960.webp" srcset="/assets/night-prints/website-build-960.webp 960w, /assets/night-prints/website-build-1536.webp 1536w" sizes="(max-width: 700px) 92vw, 53vw" width="960" height="640" loading="lazy" decoding="async" alt="">
+        <div class="project-copy"><h3><span data-zh="个人网站" data-en="Personal website" >个人网站</span></h3><p data-zh="从建站到改版，我把写过的文章和做过的项目整理到一个地方。" data-en="Building and revising a home for my writing and projects." >从建站到改版，我把写过的文章和做过的项目整理到一个地方。</p>
+        <span class="project-more"><span data-zh="查看项目" data-en="View project" >查看项目</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></a></li><li class="project"><a href="/posts/vps-review.html">
+        <img src="/assets/night-prints/vps-review-960.webp" srcset="/assets/night-prints/vps-review-960.webp 960w, /assets/night-prints/vps-review-1536.webp 1536w" sizes="(max-width: 700px) 92vw, 43vw" width="960" height="640" loading="lazy" decoding="async" alt="">
+        <div class="project-copy"><h3><span data-zh="VPS 部署与维护" data-en="VPS setup and maintenance" >VPS 部署与维护</span></h3><p data-zh="从选机器、排查连接，到后来把它用顺手。" data-en="Choosing a server, tracing connection failures and making it useful day to day." >从选机器、排查连接，到后来把它用顺手。</p>
+        <span class="project-more"><span data-zh="查看项目" data-en="View project" >查看项目</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></a></li><li class="project"><a href="/posts/briefing-process.html">
+        <img src="/assets/night-prints/briefing-process-960.webp" srcset="/assets/night-prints/briefing-process-960.webp 960w, /assets/night-prints/briefing-process-1536.webp 1536w" sizes="(max-width: 700px) 92vw, 43vw" width="960" height="640" loading="lazy" decoding="async" alt="">
+        <div class="project-copy"><h3><span data-zh="AI 晨间简报" data-en="AI morning briefing" >AI 晨间简报</span></h3><p data-zh="整理每天的新闻和邮件，把需要确认的事情留在台面上。" data-en="Sorting the news and mail, with unresolved items kept in view." >整理每天的新闻和邮件，把需要确认的事情留在台面上。</p>
+        <span class="project-more"><span data-zh="查看项目" data-en="View project" >查看项目</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></a></li></ul>
+</section>
+<section class="experience frame section" id="experience" aria-labelledby="experience-title">
+  <h2 id="experience-title"><span data-zh="经历" data-en="Experience" >经历</span></h2>
+  <ul><li><a href="/posts/engineering-study.html">
+        <span data-zh="电气工程学习" data-en="Electrical engineering" class="experience-topic">电气工程学习</span>
+        <div><h3 data-zh="错两遍，再算给自己看" data-en="I got it wrong twice" >错两遍，再算给自己看</h3>
+        <p data-zh="从分部积分到逆矩阵，我给自己留了一步复核。" data-en="From integration by parts to matrix inverses, I leave a step for checking." >从分部积分到逆矩阵，我给自己留了一步复核。</p></div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li><li><a href="/posts/ai-workflow.html">
+        <span data-zh="AI 工作流" data-en="AI workflows" class="experience-topic">AI 工作流</span>
+        <div><h3 data-zh="先把链接点开" data-en="First, open the link" >先把链接点开</h3>
+        <p data-zh="做完一个 AI 项目，我会到真实页面上走一遍。" data-en="When an AI project is ready, I try the real thing." >做完一个 AI 项目，我会到真实页面上走一遍。</p></div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li><li><a href="/posts/night-video.html">
+        <span data-zh="影像剪辑" data-en="Film editing" class="experience-topic">影像剪辑</span>
+        <div><h3 data-zh="《追夜》的字幕要留几秒" data-en="How long should a subtitle stay on screen?" >《追夜》的字幕要留几秒</h3>
+        <p data-zh="五城夜景剪完，回头看字幕、版权和每一版封面。" data-en="Five cities at night, with another pass for subtitles, sources and covers." >五城夜景剪完，回头看字幕、版权和每一版封面。</p></div>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></li></ul>
+</section>
+<section class="journal frame section" id="writing" aria-labelledby="journal-title">
+  <div class="journal-heading" id="collection">
+    <h2 id="journal-title"><span data-zh="文章" data-en="Writing" >文章</span></h2>
+    <label class="search-label" for="search" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.75" cy="10.75" r="5.75"/><path d="m15 15 4.5 4.5"/></svg><span class="visually-hidden"><span data-zh="搜索文章" data-en="Search articles" >搜索文章</span></span>
+      <input type="search" id="search" placeholder="搜索文章"></label>
+  </div>
+  <div class="journal-controls" hidden>
+    <div class="filters" role="group" aria-label="主题" data-zh-label="主题" data-en-label="Topics"><button data-zh="全部" data-en="All" type="button" data-filter="all" aria-pressed="true">全部</button><button data-zh="个人心记" data-en="Personal Notes" type="button" data-filter="personal" aria-pressed="false">个人心记</button><button data-zh="AI玩法分享" data-en="AI Playbook" type="button" data-filter="ai" aria-pressed="false">AI玩法分享</button><button data-zh="创意工坊" data-en="Creative Studio" type="button" data-filter="creative" aria-pressed="false">创意工坊</button><button data-zh="学习感受" data-en="Study Reflections" type="button" data-filter="study_feelings" aria-pressed="false">学习感受</button><button data-zh="学习复盘" data-en="Study Review" type="button" data-filter="study_review" aria-pressed="false">学习复盘</button><button data-zh="生活碎片" data-en="Travel &amp; Life" type="button" data-filter="travel" aria-pressed="false">生活碎片</button><button data-zh="联系我" data-en="Contact" type="button" data-filter="contact" aria-pressed="false">联系我</button></div>
+    <div class="modes" role="group" aria-label="显示方式" data-zh-label="显示方式" data-en-label="View">
+      <button type="button" data-view="archive" aria-pressed="true"><span data-zh="封面" data-en="Covers" >封面</span></button>
+      <button type="button" data-view="list" aria-pressed="false"><span data-zh="列表" data-en="List" >列表</span></button>
     </div>
   </div>
-</section>
-<section class="journal" id="writing" aria-labelledby="journal-title">
-  <div class="frame">
-    <div class="journal-heading" id="collection">
-      <h2 id="journal-title"><span data-zh="手记索引" data-en="Journal index" >手记索引</span></h2>
-      <label class="search-label" for="search" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.75" cy="10.75" r="5.75"/><path d="m15 15 4.5 4.5"/></svg><span class="visually-hidden"><span data-zh="搜索手记" data-en="Search the journal" >搜索手记</span></span>
-        <input type="search" id="search" placeholder="搜索手记"></label>
-    </div>
-    <div class="journal-controls" hidden>
-      <div class="filters" role="group" aria-label="题材" data-zh-label="题材" data-en-label="Topics"><button data-zh="全部" data-en="All" type="button" data-filter="all" aria-pressed="true">全部</button><button data-zh="个人心记" data-en="Personal Notes" type="button" data-filter="personal" aria-pressed="false">个人心记</button><button data-zh="AI玩法分享" data-en="AI Playbook" type="button" data-filter="ai" aria-pressed="false">AI玩法分享</button><button data-zh="创意工坊" data-en="Creative Studio" type="button" data-filter="creative" aria-pressed="false">创意工坊</button><button data-zh="学习感受" data-en="Study Reflections" type="button" data-filter="study_feelings" aria-pressed="false">学习感受</button><button data-zh="学习复盘" data-en="Study Review" type="button" data-filter="study_review" aria-pressed="false">学习复盘</button><button data-zh="生活碎片" data-en="Travel &amp; Life" type="button" data-filter="travel" aria-pressed="false">生活碎片</button><button data-zh="联系我" data-en="Contact" type="button" data-filter="contact" aria-pressed="false">联系我</button></div>
-      <div class="modes" role="group" aria-label="显示方式" data-zh-label="显示方式" data-en-label="View">
-        <button type="button" data-view="archive" aria-pressed="true"><span data-zh="封面" data-en="Covers" >封面</span></button>
-        <button type="button" data-view="list" aria-pressed="false"><span data-zh="列表" data-en="List" >列表</span></button>
-      </div>
-    </div>
-    <div id="article-list" class="article-list archive"><article class="note-card" data-id="vps-review" data-category="study_review" data-search="两台 VPS，从能连到能维护 Keeping two VPSs running 从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。 From choosing, deploying and backing up two machines to tracing a Windows connection problem on a Sydney node. 学习复盘 Study Review">
-      <a href="/posts/vps-review.html"><img src="/assets/night-prints/vps-review-960.webp" srcset="/assets/night-prints/vps-review-960.webp 960w, /assets/night-prints/vps-review-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
-      <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-11-14">2026-11-14</time></div>
-      <h3 data-zh="两台 VPS，从能连到能维护" data-en="Keeping two VPSs running" >两台 VPS，从能连到能维护</h3><p data-zh="从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。" data-en="From choosing, deploying and backing up two machines to tracing a Windows connection problem on a Sydney node." class="row-summary">从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。</p></div></a>
-      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="briefing-process" data-category="ai" data-search="收到提醒之后，还得看账单 After the reminder, open the bill 晨间简报里，待处理、已确认和查不到都要写清楚。 In a morning brief I distinguish what’s pending, confirmed or unavailable. AI玩法分享 AI Playbook">
-      <a href="/posts/briefing-process.html"><img src="/assets/night-prints/briefing-process-960.webp" srcset="/assets/night-prints/briefing-process-960.webp 960w, /assets/night-prints/briefing-process-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
-      <div class="note-info"><div class="byline"><span data-zh="AI玩法分享" data-en="AI Playbook" class="cat">AI玩法分享</span><time datetime="2026-11-14">2026-11-14</time></div>
-      <h3 data-zh="收到提醒之后，还得看账单" data-en="After the reminder, open the bill" >收到提醒之后，还得看账单</h3><p data-zh="晨间简报里，待处理、已确认和查不到都要写清楚。" data-en="In a morning brief I distinguish what’s pending, confirmed or unavailable." class="row-summary">晨间简报里，待处理、已确认和查不到都要写清楚。</p></div></a>
-      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="engineering-study" data-category="study_feelings" data-search="错两遍，再算给自己看 I got it wrong twice 从分部积分到逆矩阵，我给自己留了一步复核。 From integration by parts to matrix inverses, I leave a step for checking. 学习感受 Study Reflections">
+  <div id="article-list" class="article-list archive"><article class="note-card" data-id="engineering-study" data-category="study_feelings" data-search="错两遍，再算给自己看 I got it wrong twice 从分部积分到逆矩阵，我给自己留了一步复核。 From integration by parts to matrix inverses, I leave a step for checking. 学习感受 Study Reflections">
       <a href="/posts/engineering-study.html"><img src="/assets/night-prints/engineering-study-960.webp" srcset="/assets/night-prints/engineering-study-960.webp 960w, /assets/night-prints/engineering-study-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="学习感受" data-en="Study Reflections" class="cat">学习感受</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="错两遍，再算给自己看" data-en="I got it wrong twice" >错两遍，再算给自己看</h3><p data-zh="从分部积分到逆矩阵，我给自己留了一步复核。" data-en="From integration by parts to matrix inverses, I leave a step for checking." class="row-summary">从分部积分到逆矩阵，我给自己留了一步复核。</p></div></a>
-      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="night-talk" data-category="personal" data-search="聊了一晚未来，先把手机放远 A long talk about the future, then the phone went away 从投资聊到买房和工作。能马上动手的，是把注意力收回来。 From investing to housing and work, the thing I could change that evening was where I put my attention. 个人心记 Personal Notes">
-      <a href="/posts/night-talk.html"><img src="/assets/night-prints/night-talk-960.webp" srcset="/assets/night-prints/night-talk-960.webp 960w, /assets/night-prints/night-talk-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
-      <div class="note-info"><div class="byline"><span data-zh="个人心记" data-en="Personal Notes" class="cat">个人心记</span><time datetime="2026-11-14">2026-11-14</time></div>
-      <h3 data-zh="聊了一晚未来，先把手机放远" data-en="A long talk about the future, then the phone went away" >聊了一晚未来，先把手机放远</h3><p data-zh="从投资聊到买房和工作。能马上动手的，是把注意力收回来。" data-en="From investing to housing and work, the thing I could change that evening was where I put my attention." class="row-summary">从投资聊到买房和工作。能马上动手的，是把注意力收回来。</p></div></a>
+      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="ai-workflow" data-category="ai" data-search="先把链接点开 First, open the link 做完一个 AI 项目，我会到真实页面上走一遍。 When an AI project is ready, I try the real thing. AI玩法分享 AI Playbook">
+      <a href="/posts/ai-workflow.html"><img src="/assets/night-prints/ai-workflow-960.webp" srcset="/assets/night-prints/ai-workflow-960.webp 960w, /assets/night-prints/ai-workflow-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
+      <div class="note-info"><div class="byline"><span data-zh="AI玩法分享" data-en="AI Playbook" class="cat">AI玩法分享</span><time datetime="2026-11-14">2026-11-14</time></div>
+      <h3 data-zh="先把链接点开" data-en="First, open the link" >先把链接点开</h3><p data-zh="做完一个 AI 项目，我会到真实页面上走一遍。" data-en="When an AI project is ready, I try the real thing." class="row-summary">做完一个 AI 项目，我会到真实页面上走一遍。</p></div></a>
+      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="night-video" data-category="creative" data-search="《追夜》的字幕要留几秒 How long should a subtitle stay on screen? 五城夜景剪完，回头看字幕、版权和每一版封面。 Five cities at night, with another pass for subtitles, sources and covers. 创意工坊 Creative Studio">
+      <a href="/posts/night-video.html"><img src="/assets/night-prints/night-video-960.webp" srcset="/assets/night-prints/night-video-960.webp 960w, /assets/night-prints/night-video-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
+      <div class="note-info"><div class="byline"><span data-zh="创意工坊" data-en="Creative Studio" class="cat">创意工坊</span><time datetime="2026-11-14">2026-11-14</time></div>
+      <h3 data-zh="《追夜》的字幕要留几秒" data-en="How long should a subtitle stay on screen?" >《追夜》的字幕要留几秒</h3><p data-zh="五城夜景剪完，回头看字幕、版权和每一版封面。" data-en="Five cities at night, with another pass for subtitles, sources and covers." class="row-summary">五城夜景剪完，回头看字幕、版权和每一版封面。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="a-share-quant-research" data-category="study_review" data-search="回测报出收益之前，我先查了什么 What I check before reading the return 一组 A 股模拟实验。规则、财报时点、成交量和成本都要能复算。 In these A-share simulations, rules, filing dates, volumes and costs all need to stand up to a rerun. 学习复盘 Study Review">
       <a href="/posts/a-share-quant-research.html"><img src="/assets/night-prints/a-share-quant-research-960.webp" srcset="/assets/night-prints/a-share-quant-research-960.webp 960w, /assets/night-prints/a-share-quant-research-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-11-14">2026-11-14</time></div>
@@ -397,10 +298,18 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
       <a href="/posts/my-path.html"><img src="/assets/night-prints/my-path-960.webp" srcset="/assets/night-prints/my-path-960.webp 960w, /assets/night-prints/my-path-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="个人心记" data-en="Personal Notes" class="cat">个人心记</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="合上答案以后" data-en="After I close the answer book" >合上答案以后</h3><p data-zh="我在学电气工程。每周挑一件能自己做、也能讲清楚的事。" data-en="I study electrical engineering. Each week I look for one thing I can do and explain myself." class="row-summary">我在学电气工程。每周挑一件能自己做、也能讲清楚的事。</p></div></a>
+      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="night-talk" data-category="personal" data-search="聊了一晚未来，先把手机放远 A long talk about the future, then the phone went away 从投资聊到买房和工作。能马上动手的，是把注意力收回来。 From investing to housing and work, the thing I could change that evening was where I put my attention. 个人心记 Personal Notes">
+      <a href="/posts/night-talk.html"><img src="/assets/night-prints/night-talk-960.webp" srcset="/assets/night-prints/night-talk-960.webp 960w, /assets/night-prints/night-talk-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
+      <div class="note-info"><div class="byline"><span data-zh="个人心记" data-en="Personal Notes" class="cat">个人心记</span><time datetime="2026-11-14">2026-11-14</time></div>
+      <h3 data-zh="聊了一晚未来，先把手机放远" data-en="A long talk about the future, then the phone went away" >聊了一晚未来，先把手机放远</h3><p data-zh="从投资聊到买房和工作。能马上动手的，是把注意力收回来。" data-en="From investing to housing and work, the thing I could change that evening was where I put my attention." class="row-summary">从投资聊到买房和工作。能马上动手的，是把注意力收回来。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="study-rhythm" data-category="study_feelings" data-search="跑慢了，也算出门了 A slow run still counts 把一天安排松一点，先做完最要紧的一两件事。 I make a little room in the day and start with the one or two things that matter. 学习感受 Study Reflections">
       <a href="/posts/study-rhythm.html"><img src="/assets/night-prints/study-rhythm-960.webp" srcset="/assets/night-prints/study-rhythm-960.webp 960w, /assets/night-prints/study-rhythm-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="学习感受" data-en="Study Reflections" class="cat">学习感受</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="跑慢了，也算出门了" data-en="A slow run still counts" >跑慢了，也算出门了</h3><p data-zh="把一天安排松一点，先做完最要紧的一两件事。" data-en="I make a little room in the day and start with the one or two things that matter." class="row-summary">把一天安排松一点，先做完最要紧的一两件事。</p></div></a>
+      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="vps-review" data-category="study_review" data-search="两台 VPS，从能连到能维护 Keeping two VPSs running 从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。 From choosing, deploying and backing up two machines to tracing a Windows connection problem on a Sydney node. 学习复盘 Study Review">
+      <a href="/posts/vps-review.html"><img src="/assets/night-prints/vps-review-960.webp" srcset="/assets/night-prints/vps-review-960.webp 960w, /assets/night-prints/vps-review-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
+      <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-11-14">2026-11-14</time></div>
+      <h3 data-zh="两台 VPS，从能连到能维护" data-en="Keeping two VPSs running" >两台 VPS，从能连到能维护</h3><p data-zh="从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。" data-en="From choosing, deploying and backing up two machines to tracing a Windows connection problem on a Sydney node." class="row-summary">从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="touchpad-review" data-category="study_review" data-search="触控板的「正常」查到了哪一步 What did the touchpad’s status actually check? 设备状态写着正常，手指划过去，光标却纹丝不动。 The status said healthy. Moving a finger did nothing. 学习复盘 Study Review">
       <a href="/posts/touchpad-review.html"><img src="/assets/night-prints/touchpad-review-960.webp" srcset="/assets/night-prints/touchpad-review-960.webp 960w, /assets/night-prints/touchpad-review-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-11-14">2026-11-14</time></div>
@@ -409,18 +318,14 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
       <a href="/posts/system-maintenance.html"><img src="/assets/night-prints/system-maintenance-960.webp" srcset="/assets/night-prints/system-maintenance-960.webp 960w, /assets/night-prints/system-maintenance-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="清 C 盘前，先点进去看看" data-en="Before I delete anything from C:" >清 C 盘前，先点进去看看</h3><p data-zh="几个目录看起来一模一样，里面各自留着不同的结果。" data-en="Several folders looked identical by name. Each held different results." class="row-summary">几个目录看起来一模一样，里面各自留着不同的结果。</p></div></a>
-      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="ai-workflow" data-category="ai" data-search="先把链接点开 First, open the link 做完一个 AI 项目，我会到真实页面上走一遍。 When an AI project is ready, I try the real thing. AI玩法分享 AI Playbook">
-      <a href="/posts/ai-workflow.html"><img src="/assets/night-prints/ai-workflow-960.webp" srcset="/assets/night-prints/ai-workflow-960.webp 960w, /assets/night-prints/ai-workflow-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
-      <div class="note-info"><div class="byline"><span data-zh="AI玩法分享" data-en="AI Playbook" class="cat">AI玩法分享</span><time datetime="2026-11-14">2026-11-14</time></div>
-      <h3 data-zh="先把链接点开" data-en="First, open the link" >先把链接点开</h3><p data-zh="做完一个 AI 项目，我会到真实页面上走一遍。" data-en="When an AI project is ready, I try the real thing." class="row-summary">做完一个 AI 项目，我会到真实页面上走一遍。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="website-build" data-category="ai" data-search="一张空卡片怎么改成一篇能读的文章 The empty card that changed the site 我以为是网络卡住了，后来发现是空栏目和固定高度。 I blamed the connection. The problem was an empty category with a fixed height. AI玩法分享 AI Playbook">
       <a href="/posts/website-build.html"><img src="/assets/night-prints/website-build-960.webp" srcset="/assets/night-prints/website-build-960.webp 960w, /assets/night-prints/website-build-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="AI玩法分享" data-en="AI Playbook" class="cat">AI玩法分享</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="一张空卡片怎么改成一篇能读的文章" data-en="The empty card that changed the site" >一张空卡片怎么改成一篇能读的文章</h3><p data-zh="我以为是网络卡住了，后来发现是空栏目和固定高度。" data-en="I blamed the connection. The problem was an empty category with a fixed height." class="row-summary">我以为是网络卡住了，后来发现是空栏目和固定高度。</p></div></a>
-      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="night-video" data-category="creative" data-search="《追夜》的字幕要留几秒 How long should a subtitle stay on screen? 五城夜景剪完，回头看字幕、版权和每一版封面。 Five cities at night, with another pass for subtitles, sources and covers. 创意工坊 Creative Studio">
-      <a href="/posts/night-video.html"><img src="/assets/night-prints/night-video-960.webp" srcset="/assets/night-prints/night-video-960.webp 960w, /assets/night-prints/night-video-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
-      <div class="note-info"><div class="byline"><span data-zh="创意工坊" data-en="Creative Studio" class="cat">创意工坊</span><time datetime="2026-11-14">2026-11-14</time></div>
-      <h3 data-zh="《追夜》的字幕要留几秒" data-en="How long should a subtitle stay on screen?" >《追夜》的字幕要留几秒</h3><p data-zh="五城夜景剪完，回头看字幕、版权和每一版封面。" data-en="Five cities at night, with another pass for subtitles, sources and covers." class="row-summary">五城夜景剪完，回头看字幕、版权和每一版封面。</p></div></a>
+      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="briefing-process" data-category="ai" data-search="收到提醒之后，还得看账单 After the reminder, open the bill 晨间简报里，待处理、已确认和查不到都要写清楚。 In a morning brief I distinguish what’s pending, confirmed or unavailable. AI玩法分享 AI Playbook">
+      <a href="/posts/briefing-process.html"><img src="/assets/night-prints/briefing-process-960.webp" srcset="/assets/night-prints/briefing-process-960.webp 960w, /assets/night-prints/briefing-process-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
+      <div class="note-info"><div class="byline"><span data-zh="AI玩法分享" data-en="AI Playbook" class="cat">AI玩法分享</span><time datetime="2026-11-14">2026-11-14</time></div>
+      <h3 data-zh="收到提醒之后，还得看账单" data-en="After the reminder, open the bill" >收到提醒之后，还得看账单</h3><p data-zh="晨间简报里，待处理、已确认和查不到都要写清楚。" data-en="In a morning brief I distinguish what’s pending, confirmed or unavailable." class="row-summary">晨间简报里，待处理、已确认和查不到都要写清楚。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article><article class="note-card" data-id="creative-reading" data-category="creative" data-search="留住散场后的几秒 A few seconds after the credits 哪一幕忘不掉，哪段旋律听了三四遍，我就记下来。 I keep the scene that sticks or the phrase I played three or four times. 创意工坊 Creative Studio">
       <a href="/posts/creative-reading.html"><img src="/assets/night-prints/creative-reading-960.webp" srcset="/assets/night-prints/creative-reading-960.webp 960w, /assets/night-prints/creative-reading-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
       <div class="note-info"><div class="byline"><span data-zh="创意工坊" data-en="Creative Studio" class="cat">创意工坊</span><time datetime="2026-11-14">2026-11-14</time></div>
@@ -438,45 +343,41 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
       <div class="note-info"><div class="byline"><span data-zh="联系我" data-en="Contact" class="cat">联系我</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="给我写封邮件" data-en="Write to me" >给我写封邮件</h3><p data-zh="想聊电气、网站和 AI，或者有一页打不开，都可以来信。" data-en="Write about engineering, the site, AI or a page that won’t open." class="row-summary">想聊电气、网站和 AI，或者有一页打不开，都可以来信。</p></div></a>
       <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></article></div>
-    <p id="empty" hidden><span data-zh="没有找到匹配的手记。" data-en="No matching notes found." >没有找到匹配的手记。</span></p>
-    <div class="journal-footer"><output id="result-count" aria-live="polite"></output>
-      <button id="load-more" type="button" aria-controls="article-list" hidden></button>
-    </div>
-  </div>
+  <p id="empty" hidden><span data-zh="没有找到匹配的文章。" data-en="No matching articles found." >没有找到匹配的文章。</span></p>
+  <div class="journal-footer"><output id="result-count" aria-live="polite"></output><button id="load-more" type="button" aria-controls="article-list" hidden></button></div>
 </section>
-<section class="about dark-band" id="about" aria-labelledby="about-title" data-scene="about">
-  <div class="scene-art" aria-hidden="true">
-    <div class="scene-plate about-plate" data-depth="background">
-      <img src="/assets/workbench/window-at-dawn-768.webp"
-         srcset="/assets/workbench/window-at-dawn-768.webp 768w, /assets/workbench/window-at-dawn-1376.webp 1376w"
-         sizes="(max-width: 700px) 768px, 100vw" width="1376" height="768" loading="lazy" decoding="async" alt="">
-      <canvas class="window-rain" aria-hidden="true"></canvas>
+<section class="contact" id="about" aria-labelledby="about-title">
+  <div class="frame contact-layout" id="contact">
+    <div class="contact-copy">
+      <h2 id="about-title"><span data-zh="联系" data-en="Contact" >联系</span></h2>
+      <p data-zh="如果你也在做类似的项目，或者想聊某篇文章，欢迎写信给我。" data-en="If you’re working on something similar or want to talk about an article, I’d love to hear from you." >如果你也在做类似的项目，或者想聊某篇文章，欢迎写信给我。</p>
+      <div class="email-row"><a id="contact-email" href="mailto:1809039935@qq.com">1809039935@qq.com</a>
+        <button class="copy-email" type="button" hidden><span data-zh="复制邮箱" data-en="Copy email" >复制邮箱</span></button></div>
+      <p class="copy-status" role="status"></p>
+      <a id="now" href="/posts/my-path.html"><span data-zh="我的学习记录" data-en="What I’m learning" >我的学习记录</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
     </div>
-  </div>
-  <div class="frame about-content" id="contact">
-    <div class="about-copy">
-      <h2 id="about-title"><span data-zh="关于我" data-en="About me" >关于我</span></h2>
-      <p data-zh="我是 Young。我学电气工程，也喜欢折腾工具。遇到有意思的问题，我会试着把排查过程和最后的结果记下来。" data-en="I’m Young. I study electrical engineering and like tinkering with tools. When a problem catches my attention, I write down how I worked through it and what happened." >我是 Young。我学电气工程，也喜欢折腾工具。遇到有意思的问题，我会试着把排查过程和最后的结果记下来。</p>
-      <div class="about-actions">
-        <a class="action action-primary" href="mailto:1809039935@qq.com"><span data-zh="联系我" data-en="Get in touch" >联系我</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        <a class="quiet-link" id="now" href="/posts/my-path.html"><span data-zh="我的学习记录" data-en="What I’m learning" >我的学习记录</span></a>
-      </div>
+    <div class="badge-stage" hidden>
+      <div class="badge-lanyard" aria-hidden="true"></div>
+      <button type="button" class="contact-badge" aria-pressed="false">
+        <span class="visually-hidden"><span data-zh="翻转工牌" data-en="Flip contact card" >翻转工牌</span></span>
+        <span class="badge-body" aria-hidden="true">
+          <span class="badge-front">
+            <img src="/assets/portrait/young-540.webp" width="540" height="960" loading="lazy" alt="">
+            <strong>Young.</strong>
+            <span data-zh="电气工程 · AI 实践" data-en="Engineering · AI practice" >电气工程 · AI 实践</span>
+          </span>
+          <span class="badge-back"><strong>Young.</strong><span>1809039935@qq.com</span></span>
+        </span>
+      </button>
+      <p class="badge-caption"><span data-zh="拖动或点击翻面" data-en="Drag or tap to flip" >拖动或点击翻面</span></p>
     </div>
-    <button class="scene-control rain-toggle" type="button" hidden>
-      <span data-zh="暂停雨景" data-en="Pause rain" >暂停雨景</span><span data-zh="继续雨景" data-en="Resume rain" >继续雨景</span>
-    </button>
   </div>
 </section>
 </main>
-<footer class="dark-band footer-band">
-  <div class="frame site-footer">
-    <a class="brand" href="#home">Young<span aria-hidden="true">.</span></a>
-    <div>
-      <a href="https://github.com/YOUNG7788-WEB">GitHub</a><a href="/lite.html"><span data-zh="轻量版" data-en="Text-only" >轻量版</span></a><a href="/feed.xml">RSS</a>
-      <button id="theme" type="button" hidden></button>
-      <a href="#home"><span data-zh="回到开头" data-en="Back to top" >回到开头</span></a>
-    </div>
-  </div>
+<footer class="frame site-footer">
+  <a class="brand" href="#home">Young<span aria-hidden="true">.</span></a>
+  <div><a href="https://github.com/YOUNG7788-WEB">GitHub</a><a href="/lite.html"><span data-zh="纯文字目录" data-en="Text-only" >纯文字目录</span></a><a href="/feed.xml">RSS</a>
+  <button id="theme" type="button" hidden></button><a href="#home"><span data-zh="回到顶部" data-en="Back to top" >回到顶部</span></a></div>
 </footer>
 <dialog id="note-dialog" aria-labelledby="preview-title"><header><output id="preview-position"></output><button type="button" id="preview-close" autofocus><span data-zh="关闭" data-en="Close" >关闭</span></button></header>
 <img id="preview-image" src="/assets/night-prints/vps-review-960.webp" loading="lazy" width="960" height="640" sizes="(max-width: 680px) calc(100vw - 34px), 440px" alt=""><div class="dialog-text"><p id="preview-meta"></p><h2 id="preview-title"></h2><p id="preview-summary"></p><a id="preview-read" href="/lite.html"><span data-zh="阅读全文" data-en="Read article" >阅读全文</span></a></div>
@@ -521,7 +422,7 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
       if (!row.hidden) visible++;
     }
     one('#empty').hidden = found > 0;
-    one('#result-count').textContent = lang === 'zh' ? '已显示 ' + visible + ' / ' + found + ' 篇' : visible + ' of ' + found + ' notes';
+    one('#result-count').textContent = lang === 'zh' ? '已显示 ' + visible + ' / ' + found + ' 篇' : visible + ' of ' + found + ' articles';
     more.hidden = category !== 'all' || Boolean(query) || found <= initialNotes;
     more.setAttribute('aria-expanded', String(expanded));
     more.textContent = lang === 'zh' ? (expanded ? '收起' : '显示全部') : (expanded ? 'Show fewer' : 'Show all');
@@ -535,11 +436,11 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
         anchor.setAttribute('href', (lang === 'en' ? '/en' : '') + path.replace(/^\/en\//, '/'));
       }
     });
-    document.title = lang === 'en' ? 'Field Notes · Young' : '工作手记 · Young';
+    document.title = lang === 'en' ? 'Young · Personal website' : 'Young · 个人网站';
     one('#mainnav').setAttribute('aria-label', lang === 'en' ? 'Navigation' : '导航');
     one('#language').textContent = lang === 'en' ? '中文' : 'EN';
     one('#language').setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
-    search.placeholder = lang === 'en' ? 'Search the journal' : '搜索手记';
+    search.placeholder = lang === 'en' ? 'Search articles' : '搜索文章';
     all('[data-zh-label]').forEach(node => node.setAttribute('aria-label', node.dataset[lang + 'Label']));
     all('[data-zh-alt]').forEach(node => { node.alt = node.dataset[lang + 'Alt']; });
     themeLabel();
@@ -689,258 +590,78 @@ h2 { font-size: clamp(2.65rem, 5.3vw, 5.05rem); line-height: 1.05; }
 })();
 
 (() => {
-  const mast = document.querySelector('.mast');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const scenes = Array.from(document.querySelectorAll('[data-scene]'), scene => ({
-    scene,
-    background: scene.querySelector('[data-depth="background"]'),
-    foreground: scene.querySelector('[data-depth="foreground"]'),
-  }));
-  const clamp = value => Math.min(1, Math.max(0, value));
-  let frame = 0;
-
-  function update() {
-    frame = 0;
-    mast.classList.toggle('is-scrolled', window.scrollY > 36);
-    const height = window.innerHeight;
-    for (const {scene, background, foreground} of scenes) {
-      if (reduced.matches) {
-        background.style.removeProperty('--shift');
-        foreground?.style.removeProperty('--shift');
-        continue;
-      }
-      const bounds = scene.getBoundingClientRect();
-      if (bounds.bottom <= 0 || bounds.top >= height) continue;
-      const hero = scene.dataset.scene === 'hero';
-      const progress = hero ? clamp(-bounds.top / bounds.height) : clamp((height - bounds.top) / (height + bounds.height));
-      const span = Math.min(64, bounds.height * .085);
-      const offset = hero ? span * progress : span * (progress - .5);
-      background.style.setProperty('--shift', offset.toFixed(1) + 'px');
-      foreground?.style.setProperty('--shift', (-offset * 2.15).toFixed(1) + 'px');
-    }
-  }
-
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
-
-  window.addEventListener('scroll', schedule, {passive: true});
-  window.addEventListener('resize', schedule, {passive: true});
-  window.addEventListener('pageshow', schedule);
-  reduced.addEventListener('change', schedule);
-  update();
-})();
-
-(() => {
-  const figure = document.querySelector('.hero-portrait');
-  const image = figure.querySelector('img');
-  const canvas = figure.querySelector('canvas');
-  const button = document.querySelector('.portrait-toggle');
-  const [pauseLabel, resumeLabel] = button.children;
-  const context = canvas.getContext('2d');
+  const portrait = document.querySelector('.portrait');
+  const photo = portrait.querySelector('.portrait-frame');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!context || !image.decode || !window.IntersectionObserver) return;
 
-  const duration = 1470;
-  const hold = 3000;
-  let frame = 0, timer = 0, sampleData;
-  let ready = false, visible = false, paused = false;
-
-  function stop() {
-    cancelAnimationFrame(frame);
-    clearTimeout(timer);
-    frame = 0;
-    timer = 0;
-    canvas.hidden = true;
-    figure.style.removeProperty('--portrait-opacity');
+  function ripple(event) {
+    if (reduced.matches) return;
+    const rect = photo.getBoundingClientRect();
+    photo.style.setProperty('--x', (event.clientX - rect.left) + 'px');
+    photo.style.setProperty('--y', (event.clientY - rect.top) + 'px');
+    portrait.classList.add('is-exploring');
   }
+  photo.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') ripple(event); });
+  photo.addEventListener('pointerdown', event => { if (event.pointerType === 'touch') ripple(event); });
+  photo.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') portrait.classList.remove('is-exploring'); });
+  photo.addEventListener('animationend', () => portrait.classList.remove('is-exploring'));
 
-  function prepare() {
-    const width = figure.clientWidth;
-    const height = figure.clientHeight;
-    if (!width || !height) return;
-    const scale = Math.min(2, devicePixelRatio);
-    if (sampleData?.width === width && sampleData.height === height && sampleData.scale === scale) {
-      return sampleData;
+  const stage = document.querySelector('.badge-stage');
+  const badge = stage.querySelector('.contact-badge');
+  stage.hidden = false;
+  let drag;
+  let ignoreClickUntil = 0;
+
+  badge.addEventListener('click', event => {
+    if (event.detail && performance.now() < ignoreClickUntil) return;
+    badge.setAttribute('aria-pressed', String(badge.getAttribute('aria-pressed') !== 'true'));
+  });
+  badge.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary || reduced.matches) return;
+    drag = {id: event.pointerId, x: event.clientX, y: event.clientY, moved: false};
+    badge.setPointerCapture(event.pointerId);
+  });
+  badge.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 7) return;
+    drag.moved = true;
+    badge.classList.add('is-dragging');
+    const x = Math.max(-74, Math.min(74, dx * .65));
+    const y = Math.max(-38, Math.min(48, dy * .52));
+    badge.style.setProperty('--drag-x', x + 'px');
+    badge.style.setProperty('--drag-y', y + 'px');
+    badge.style.setProperty('--drag-angle', (-5 + x / 6) + 'deg');
+    stage.style.setProperty('--lanyard-angle', (-x / 5) + 'deg');
+  });
+  function release(event) {
+    if (drag?.id !== event.pointerId) return;
+    if (drag.moved) ignoreClickUntil = performance.now() + 350;
+    drag = undefined;
+    badge.classList.remove('is-dragging');
+    for (const property of ['--drag-x','--drag-y','--drag-angle']) badge.style.removeProperty(property);
+    stage.style.removeProperty('--lanyard-angle');
+  }
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) badge.addEventListener(event, release);
+
+  const copy = document.querySelector('.copy-email');
+  const status = document.querySelector('.copy-status');
+  const email = document.querySelector('#contact-email');
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    const english = document.documentElement.lang === 'en';
+    try {
+      await navigator.clipboard.writeText(email.textContent.trim());
+      status.textContent = english ? 'Email copied' : '邮箱已复制';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(email);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = english ? 'Email selected. You can copy it now.' : '已选中邮箱，可以手动复制。';
     }
-    const sample = document.createElement('canvas');
-    const columns = Math.min(104, Math.ceil(width / 3.7));
-    const rows = Math.ceil(columns * height / width);
-    sample.width = columns;
-    sample.height = rows;
-    const pixels = sample.getContext('2d');
-    if (!pixels) return;
-    pixels.drawImage(image, 0, 0, columns, rows);
-    const data = pixels.getImageData(0, 0, columns, rows).data;
-    const cell = width / columns;
-    const colors = ['#f4efd0', '#ccda95', '#cf935a'];
-    const points = colors.map(() => []);
-
-    for (let row = 0; row < rows; row++) {
-      for (let column = 0; column < columns; column++) {
-        const index = 4 * (row * columns + column);
-        if (data[index + 3] < 134 || Math.random() > .66) continue;
-        const brightness = (data[index] + data[index + 1] + data[index + 2]) / 765;
-        const group = data[index] > data[index + 2] + 52 ? 2 : Number(brightness < .43);
-        points[group].push({
-          x: (column + .5) * cell, y: (row + .5) * height / rows,
-          dx: (Math.random() - .5) * cell * 32, dy: (Math.random() - .54) * cell * 22,
-          size: cell * (.22 + Math.random() * .48),
-        });
-      }
-    }
-
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    context.setTransform(scale, 0, 0, scale, 0, 0);
-    sampleData = {width, height, scale, colors, points};
-    return sampleData;
-  }
-
-  function animate(assembling) {
-    const data = prepare();
-    if (!data) return;
-    const {width, height, colors, points} = data;
-    canvas.hidden = false;
-    const time = assembling ? duration : duration * .68;
-    let start;
-
-    function draw(now) {
-      start ??= now;
-      const elapsed = Math.min(1, (now - start) / time);
-      if (elapsed === 1) {
-        if (assembling) {
-          stop();
-          timer = setTimeout(() => { timer = 0; animate(false); }, hold);
-        } else {
-          animate(true);
-        }
-        return;
-      }
-      const progress = assembling ? elapsed : 1 - elapsed;
-      const drift = (1 - progress) ** 3;
-      const fade = Math.max(0, (progress - .35) / .65);
-      context.clearRect(0, 0, width, height);
-      context.globalAlpha = Math.min(1, progress * 7 + .28) * (1 - fade);
-      figure.style.setProperty('--portrait-opacity', String(.07 + .93 * fade));
-      points.forEach((group, index) => {
-        context.fillStyle = colors[index];
-        context.beginPath();
-        for (const dot of group) {
-          context.rect(dot.x + dot.dx * drift, dot.y + dot.dy * drift, dot.size, dot.size);
-        }
-        context.fill();
-      });
-      frame = requestAnimationFrame(draw);
-    }
-    frame = requestAnimationFrame(draw);
-  }
-
-  function settings() {
-    button.hidden = !ready || reduced.matches;
-    pauseLabel.hidden = paused;
-    resumeLabel.hidden = !paused;
-    if (!ready || !visible || paused || reduced.matches || document.hidden) {
-      stop();
-    } else if (!frame && !timer) {
-      animate(true);
-    }
-  }
-
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; settings(); }).observe(figure);
-  button.addEventListener('click', () => { paused = !paused; settings(); });
-  reduced.addEventListener('change', settings);
-  document.addEventListener('visibilitychange', settings);
-  image.decode().then(() => { ready = true; settings(); }).catch(() => {});
-})();
-
-(() => {
-  const section = document.querySelector('.about');
-  const image = section.querySelector('.about-plate img');
-  const canvas = section.querySelector('.window-rain');
-  const button = section.querySelector('.rain-toggle');
-  const [pauseLabel, resumeLabel] = button.children;
-  const context = canvas.getContext('2d');
-  if (!context || !window.IntersectionObserver || !window.ResizeObserver) return;
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const drops = Array.from({length: 155}, () => ({
-    x: Math.random(), y: Math.random(), speed: .22 + Math.random() * .49,
-    length: 8 + Math.random() * 20, opacity: .13 + Math.random() * .35,
-  }));
-  let width = 0, height = 0, frame = 0, previous = 0;
-  let visible = false, paused = false, glass;
-
-  function measure() {
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    if (!width || !height) return;
-    const ratio = Math.min(1.5, devicePixelRatio);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const [alignX, alignY] = getComputedStyle(image).objectPosition.split(' ').map(value => parseFloat(value) / 100);
-    const aspect = image.naturalWidth / image.naturalHeight || 1376 / 768;
-    const photoWidth = Math.max(width, height * aspect);
-    const photoHeight = photoWidth / aspect;
-    const x = value => (width - photoWidth) * alignX + photoWidth * value;
-    const y = value => (height - photoHeight) * alignY + photoHeight * value;
-    glass = new Path2D();
-    glass.moveTo(x(.502), y(0));
-    glass.lineTo(x(1), y(0));
-    glass.lineTo(x(1), y(.88));
-    glass.lineTo(x(.502), y(.75));
-    glass.closePath();
-  }
-
-  function paint(now) {
-    const dt = previous ? Math.min(.045, (now - previous) / 1000) : 0;
-    previous = now;
-    context.clearRect(0, 0, width, height);
-    if (glass) {
-      context.save();
-      context.clip(glass);
-      context.strokeStyle = '#d6e4de';
-      context.lineCap = 'round';
-      for (const drop of drops) {
-        drop.x = (drop.x + dt * drop.speed * .12) % 1;
-        drop.y = (drop.y + dt * drop.speed) % 1;
-        const x = drop.x * (width + 34) - 20;
-        const y = drop.y * (height + 36) - 30;
-        const length = drop.length * Math.min(1, width / 530);
-        context.globalAlpha = drop.opacity;
-        context.lineWidth = .55 + drop.speed;
-        context.beginPath();
-        context.moveTo(x, y);
-        context.lineTo(x + length * .21, y + length);
-        context.stroke();
-      }
-      context.restore();
-    }
-    frame = requestAnimationFrame(paint);
-  }
-
-  function sync() {
-    button.hidden = reduced.matches;
-    pauseLabel.hidden = paused;
-    resumeLabel.hidden = !paused;
-    if (visible && !paused && !reduced.matches && !document.hidden) {
-      if (!frame) frame = requestAnimationFrame(paint);
-      return;
-    }
-    cancelAnimationFrame(frame);
-    frame = 0;
-    previous = 0;
-    context.clearRect(0, 0, width, height);
-  }
-
-  new ResizeObserver(measure).observe(canvas);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(section);
-  button.addEventListener('click', () => { paused = !paused; sync(); });
-  image.addEventListener('load', measure);
-  reduced.addEventListener('change', sync);
-  document.addEventListener('visibilitychange', sync);
-  measure();
-  sync();
+  });
 })();
 </script></body></html>

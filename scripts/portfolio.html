@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f1"><meta name="description" content="Young 的个人网站。这里有电气工程学习、AI 实践、项目和文章。">
+<title>Young · 个人网站</title><link rel="canonical" href="https://young7788-web.github.io/">
+<link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
+<meta property="og:title" content="Young · 个人网站"><meta property="og:description" content="电气工程、AI 实践、项目和文章。">
+<meta property="og:image" content="https://young7788-web.github.io/assets/portrait/young-540.webp">
+<style>{{css}}</style></head>
+<body id="home">
+<a class="skip" href="#main">{%span|跳到正文|Skip to content%}</a>
+<header class="mast frame"><a class="brand" href="#home" aria-label="Young">Young<span aria-hidden="true">.</span></a>
+  <nav id="mainnav" aria-label="主导航">{{nav}}</nav>
+  <button id="language" class="language" type="button" hidden>EN</button>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero frame" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Young<span>.</span></h1>
+    {%p|电气工程 · AI 实践 · 写作|Electrical engineering · AI practice · Writing%}
+    {%p|我在学电气工程，也做网站、试 AI 工具。这里放我做过的项目，以及从中学到的东西。|I study electrical engineering, build websites, and try out AI tools. This is where I share what I’ve made and what I’ve learned along the way.%}
+    <a class="action" href="#work">{%span|查看项目|View work%}{{arrow}}</a>
+  </div>
+  <figure class="portrait">
+    <div class="portrait-frame">
+      <img class="portrait-base" src="/assets/portrait/young-540.webp" srcset="/assets/portrait/young-540.webp 540w, /assets/portrait/young-1080.webp 1080w" sizes="(max-width: 700px) 90vw, 35vw" width="540" height="960" fetchpriority="high" alt="Young 的肖像" data-zh-alt="Young 的肖像" data-en-alt="Portrait of Young">
+    </div>
+  </figure>
+</section>
+<section class="work frame section" id="work" aria-labelledby="work-title">
+  <h2 id="work-title">{%span|项目|Work%}</h2>
+  <ul class="projects" id="explore">{{work}}</ul>
+</section>
+<section class="experience frame section" id="experience" aria-labelledby="experience-title">
+  <h2 id="experience-title">{%span|经历|Experience%}</h2>
+  <ul>{{experience}}</ul>
+</section>
+<section class="journal frame section" id="writing" aria-labelledby="journal-title">
+  <div class="journal-heading" id="collection">
+    <h2 id="journal-title">{%span|文章|Writing%}</h2>
+    <label class="search-label" for="search" hidden>{{search_icon}}<span class="visually-hidden">{%span|搜索文章|Search articles%}</span>
+      <input type="search" id="search" placeholder="搜索文章"></label>
+  </div>
+  <div class="journal-controls" hidden>
+    <div class="filters" role="group" aria-label="主题" data-zh-label="主题" data-en-label="Topics">{{filters}}</div>
+    <div class="modes" role="group" aria-label="显示方式" data-zh-label="显示方式" data-en-label="View">
+      <button type="button" data-view="archive" aria-pressed="true">{%span|封面|Covers%}</button>
+      <button type="button" data-view="list" aria-pressed="false">{%span|列表|List%}</button>
+    </div>
+  </div>
+  <div id="article-list" class="article-list archive">{{entries}}</div>
+  <p id="empty" hidden>{%span|没有找到匹配的文章。|No matching articles found.%}</p>
+  <div class="journal-footer"><output id="result-count" aria-live="polite"></output><button id="load-more" type="button" aria-controls="article-list" hidden></button></div>
+</section>
+<section class="contact" id="about" aria-labelledby="about-title">
+  <div class="frame contact-layout" id="contact">
+    <div class="contact-copy">
+      <h2 id="about-title">{%span|联系|Contact%}</h2>
+      {%p|如果你也在做类似的项目，或者想聊某篇文章，欢迎写信给我。|If you’re working on something similar or want to talk about an article, I’d love to hear from you.%}
+      <div class="email-row"><a id="contact-email" href="mailto:{{mail}}">{{mail}}</a>
+        <button class="copy-email" type="button" hidden>{%span|复制邮箱|Copy email%}</button></div>
+      <p class="copy-status" role="status"></p>
+      <a id="now" href="/posts/my-path.html">{%span|我的学习记录|What I’m learning%}{{arrow}}</a>
+    </div>
+    <div class="badge-stage" hidden>
+      <div class="badge-lanyard" aria-hidden="true"></div>
+      <button type="button" class="contact-badge" aria-pressed="false">
+        <span class="visually-hidden">{%span|翻转工牌|Flip contact card%}</span>
+        <span class="badge-body" aria-hidden="true">
+          <span class="badge-front">
+            <img src="/assets/portrait/young-540.webp" width="540" height="960" loading="lazy" alt="">
+            <strong>Young.</strong>
+            {%span|电气工程 · AI 实践|Engineering · AI practice%}
+          </span>
+          <span class="badge-back"><strong>Young.</strong><span>{{mail}}</span></span>
+        </span>
+      </button>
+      <p class="badge-caption">{%span|拖动或点击翻面|Drag or tap to flip%}</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="frame site-footer">
+  <a class="brand" href="#home">Young<span aria-hidden="true">.</span></a>
+  <div><a href="https://github.com/YOUNG7788-WEB">GitHub</a><a href="/lite.html">{%span|纯文字目录|Text-only%}</a><a href="/feed.xml">RSS</a>
+  <button id="theme" type="button" hidden></button><a href="#home">{%span|回到顶部|Back to top%}</a></div>
+</footer>
+<dialog id="note-dialog" aria-labelledby="preview-title"><header><output id="preview-position"></output><button type="button" id="preview-close" autofocus>{%span|关闭|Close%}</button></header>
+<img id="preview-image" src="/assets/night-prints/vps-review-960.webp" loading="lazy" width="960" height="640" sizes="{{preview_sizes}}" alt=""><div class="dialog-text"><p id="preview-meta"></p><h2 id="preview-title"></h2><p id="preview-summary"></p><a id="preview-read" href="/lite.html">{%span|阅读全文|Read article%}</a></div>
+<footer><button type="button" id="preview-previous">{%span|上一篇|Previous%}</button><button type="button" id="preview-next">{%span|下一篇|Next%}</button></footer></dialog>
+<script>{{js}}</script></body></html>
