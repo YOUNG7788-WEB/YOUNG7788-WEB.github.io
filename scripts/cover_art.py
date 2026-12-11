@@ -1,14 +1,19 @@
 """Paths and responsive markup shared by cards and article mastheads."""
 
 from html import escape
+from pathlib import Path
 
 CARD_SIZES = '(max-width: 800px) 50vw, (max-width: 1280px) 31vw, 390px'
 ARTICLE_SIZES = '(max-width: 46rem) 93vw, min(93vw, 90rem)'
 PREVIEW_SIZES = '(max-width: 680px) calc(100vw - 34px), 440px'
+COVER_DIRECTORY = 'assets/night-prints/2026-12'
+SITE_ROOT = Path(__file__).resolve().parents[1]
 
 
 def cover_files(article_id):
-    prefix = f'assets/night-prints/{article_id}'
+    prefix = f'{COVER_DIRECTORY}/{article_id}'
+    if not (SITE_ROOT / f'{prefix}-960.webp').is_file():
+        prefix = f'assets/night-prints/{article_id}'
     return f'{prefix}-960.webp', f'{prefix}-1536.webp'
 
 

@@ -5,7 +5,7 @@ from html import escape
 import re
 import xml.etree.ElementTree as ET
 
-from cover_art import PREVIEW_SIZES, cover_sources
+from cover_art import PREVIEW_SIZES, cover_files, cover_sources
 
 
 def icon(paths):
@@ -85,6 +85,7 @@ def render(data, root, out):
     template = re.sub(r'\{%([^|]+)\|([^|]+)\|(.+?)%\}', lambda m: tr(*m.groups()), template)
     slots = dict(css=css, js=js, nav=nav, entries=entries, filters=filters,
                  work=''.join(work), experience=''.join(experience), mail=mail, preview_sizes=PREVIEW_SIZES,
+                 preview_cover='/' + cover_files('vps-review')[0],
                  arrow=ARROW, search_icon=SEARCH)
     html = re.sub(r'\{\{(\w+)\}\}',lambda m: slots[m[1]],template)
     (out/'index.html').write_text(html)
