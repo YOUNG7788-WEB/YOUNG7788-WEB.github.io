@@ -13,13 +13,14 @@ def policy_for(html):
         value="'sha256-"+base64.b64encode(hashlib.sha256(code.encode('utf-8')).digest()).decode()+"'"
         if value not in hashes:hashes.append(value)
     scripts=' '.join(hashes) if hashes else "'none'"
+    media = ["media-src https://github.com/YOUNG7788-WEB/YOUNG7788-WEB.github.io/releases/download/chasing-the-night-2026/chasing-the-night-1080p.mp4 https://release-assets.githubusercontent.com https://objects.githubusercontent.com"] if '<video ' in html and '/releases/download/chasing-the-night-2026/chasing-the-night-1080p.mp4' in html else []
     return "; ".join([
         "default-src 'none'",'script-src '+scripts,"script-src-attr 'none'",
         "style-src 'self' 'unsafe-inline'","img-src 'self' data:",
         "font-src 'self'","connect-src 'self'","object-src 'none'",
         "base-uri 'none'","form-action 'none'","frame-src 'none'",
         "worker-src 'none'","manifest-src 'self'",'upgrade-insecure-requests'
-    ])
+    ] + media)
 
 def harden_page(html):
     html=re.sub(r'<meta\b[^>]*(?:http-equiv=[\"\']Content-Security-Policy[\"\']|name=[\"\']referrer[\"\'])[^>]*>','',html,flags=re.I)

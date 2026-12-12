@@ -122,6 +122,25 @@ def head(title, description, path, alternate, lang, image=''):
         f'<meta property="og:description" content="{escape(description)}">{meta}<style>{css}</style></head>'
     )
 
+def night_video_player(label, poster):
+    video = 'https://github.com/YOUNG7788-WEB/YOUNG7788-WEB.github.io/releases/download/chasing-the-night-2026/chasing-the-night-1080p.mp4'
+    cities = [
+        ("巴黎", "Paris", "00:00", 0),
+        ("伦敦", "London", "03:24", 204),
+        ("纽约", "New York", "05:55", 355),
+        ("东京", "Tokyo", "09:01", 541),
+        ("上海", "Shanghai", "12:00", 720),
+    ]
+    links = ''.join(f'<li><a href="{video}#t={s}" data-night-start="{s}"><strong>{label(zh,en)}</strong><time>{tc}</time></a></li>' for zh,en,tc,s in cities)
+    title = label('追夜·世界亮灯了', 'Chasing the Night')
+    return f"""
+<section class="shell night-screen" aria-labelledby="watch-title" id="watch">
+<div class="night-screen__frame"><video controls playsinline preload="none" width="1920" height="1080" poster="{escape(poster)}" aria-label="{title}"><source src="{video}" type="video/mp4">{label("此浏览器无法播放该影片。","Your browser cannot play this film.")}</video></div>
+<div class="night-screen__legend"><h2 id="watch-title">{title}</h2><span>{label("14:15 · 五城夜景","14:15 · Five cities after dark")}</span></div>
+<ol class="night-screen__stops" aria-label="{label("五城章节","City chapters")}">{links}</ol>
+</section>
+"""
+
 def render_article(item, language):
     english = language == 'en'
     lang = 'en' if english else 'zh-CN'
@@ -150,7 +169,12 @@ def render_article(item, language):
     minutes = max(1, (len(text.split()) + 219) // 220 if english else (len(text) + 449) // 450)
     duration = label(f'约 {minutes} 分钟', f'{minutes} min read')
     switch = '<a href="/' + alternate + '" lang="' + label('en', 'zh-CN') + '">' + label('English', '中文') + '</a>'
-    html = head(title + ' · ' + brand, summary, path, alternate, lang, art_url) + f"""
+    is_night = item['id'] == 'night-video'
+    player = night_video_player(label, art_url) if is_night else ''
+    night_styles = '<style>' + Path(__file__).with_name('night-video.css').read_text() + '</style>' if is_night else ''
+    night_script = '<script>' + Path(__file__).with_name('night-video.js').read_text() + '</script>' if is_night else ''
+    article_head = head(title + ' · ' + brand, summary, path, alternate, lang, art_url)
+    html = article_head.replace('</head>', night_styles + '</head>') + f"""
 <body class="article-page"><a class="skip" href="#body">{label('跳到正文', 'Skip to article')}</a>
 <div class="shell"><header class="topbar article-header"><a class="brand" href="{home}">Young<span aria-hidden="true">.</span></a>
 <nav class="main-nav" aria-label="{label('主导航', 'Main navigation')}">
@@ -168,13 +192,13 @@ def render_article(item, language):
 <figcaption><a href="{art_url}">{label('查看高清封面', 'View full-size cover')}</a></figcaption>
 </figure>
 </header>
-<div class="shell reading-layout">{contents}
+{player}<div class="shell reading-layout">{contents}
 <article class="story" id="body">{body}</article></div>
 <div class="shell article-end"><a href="{home}#writing">{label('浏览更多文章', 'Read more articles')}</a></div></main>
 <div class="shell"><footer><span>{brand}</span><a href="mailto:{email}">{email}</a>
 <a href="/{prefix}lite.html">{label("纯文字目录", "Text-only index")}</a><a href="#main">{label('返回顶部', 'Back to top')}</a></footer></div><div class="progress" aria-hidden="true"></div>
 <button class="back-top" type="button" aria-label="{label('回到顶部', 'Back to top')}" hidden>↑</button>
-<script>{js}</script></body></html>"""
+<script>{js}</script>{night_script}</body></html>"""
     write(path, html)
 
 article_sizes = {}
