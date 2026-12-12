@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f6f1"><meta name="description" content="Young 的个人网站。这里有电气工程学习、AI 实践、项目和文章。">
+<meta name="theme-color" content="#faf9f5"><meta name="description" content="Young 的个人网站。这里有电气工程学习、AI 实践、项目和文章。">
 <title>Young · 个人网站</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
 <meta property="og:title" content="Young · 个人网站"><meta property="og:description" content="电气工程、AI 实践、项目和文章。">
@@ -15,14 +15,20 @@
 <main id="main" tabindex="-1">
 <section class="hero frame" aria-labelledby="hero-title">
   <div class="hero-copy">
+    {%p|你好，我是|Hi, I’m%}
     <h1 id="hero-title">Young<span>.</span></h1>
-    {%p|电气工程 · AI 实践 · 写作|Electrical engineering · AI practice · Writing%}
-    {%p|我在学电气工程，也做网站、试 AI 工具。这里放我做过的项目，以及从中学到的东西。|I study electrical engineering, build websites, and try out AI tools. This is where I share what I’ve made and what I’ve learned along the way.%}
-    <a class="action" href="#work">{%span|查看项目|View work%}{{arrow}}</a>
+    {%p|我学电气工程，课余折腾 AI、搭网站、剪视频。这里记录我做过的项目，和一路踩过的坑。|I study electrical engineering, experiment with AI, build websites and edit films. I write about what worked and what tripped me up.%}
+    <div class="hero-links">
+      <a class="action" href="#writing">{%span|读文章|Read articles%}{{arrow}}</a>
+      <a href="#work">{%span|查看项目|View work%}</a>
+    </div>
   </div>
   <figure class="portrait">
     <div class="portrait-frame">
-      <img class="portrait-base" src="/assets/portrait/young-540.webp" srcset="/assets/portrait/young-540.webp 540w, /assets/portrait/young-1080.webp 1080w" sizes="(max-width: 700px) 90vw, 35vw" width="540" height="960" fetchpriority="high" alt="Young 的肖像" data-zh-alt="Young 的肖像" data-en-alt="Portrait of Young">
+      <svg class="signal" viewBox="0 0 600 160" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M0 80 c33 -90 67 -90 100 0 s67 90 100 0 c33 -90 67 -90 100 0 s67 90 100 0 c33 -90 67 -90 100 0 s67 90 100 0"/>
+      </svg>
+      <img class="portrait-base" src="/assets/portrait/young-wide-768.webp" srcset="/assets/portrait/young-wide-768.webp 768w, /assets/portrait/young-wide-1440.webp 1440w" sizes="(max-width: 700px) 125vw, 65vw" width="768" height="432" fetchpriority="high" alt="Young 的肖像" data-zh-alt="Young 的肖像" data-en-alt="Portrait of Young">
     </div>
   </figure>
 </section>

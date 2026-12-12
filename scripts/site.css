@@ -1,26 +1,26 @@
 :root {
   color-scheme: light;
-  --bg: #f7f6f1;
-  --panel: #e8e8e3;
-  --ink: #131722;
-  --dim: #4d5361;
-  --edge: #a6a9b2;
-  --link: #2145ed;
-  --accent: #2145ed;
-  --display: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --bg: #faf9f5;
+  --panel: #eeeae1;
+  --ink: #25241f;
+  --dim: #605d55;
+  --edge: #cfcac0;
+  --link: #a34529;
+  --accent: #a34529;
+  --display: Georgia, "Songti SC", SimSun, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
   --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   --gutter: clamp(1rem, 3.4vw, 3.5rem);
 }
 :root.dark {
   color-scheme: dark;
-  --bg: #181c27;
-  --panel: #242b3b;
+  --bg: #201f1d;
+  --panel: #302e2a;
   --ink: #f6f5ee;
-  --dim: #bcc2d1;
-  --edge: #677086;
-  --link: #a8baff;
-  --accent: #a8baff;
+  --dim: #cdc7bc;
+  --edge: #736d63;
+  --link: #f7ac90;
+  --accent: #f7ac90;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 1.4rem; }

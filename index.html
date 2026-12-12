@@ -1,31 +1,31 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-GxWXVLl359ty01dvF3TitAHqXEk4Dd9gtV4tUVNNM4k=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f6f1"><meta name="description" content="Young 的个人网站。这里有电气工程学习、AI 实践、项目和文章。">
+<meta name="theme-color" content="#faf9f5"><meta name="description" content="Young 的个人网站。这里有电气工程学习、AI 实践、项目和文章。">
 <title>Young · 个人网站</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
 <meta property="og:title" content="Young · 个人网站"><meta property="og:description" content="电气工程、AI 实践、项目和文章。">
 <meta property="og:image" content="https://young7788-web.github.io/assets/portrait/young-540.webp">
 <style>:root {
   color-scheme: light;
-  --paper: #f7f6f1;
-  --ink: #131722;
-  --muted: #4d5361;
-  --rule: #a6a9b2;
-  --panel: #e8e8e3;
-  --blue: #2145ed;
-  --accent: #2145ed;
+  --paper: #faf9f5;
+  --ink: #25241f;
+  --muted: #605d55;
+  --rule: #cfcac0;
+  --panel: #eeeae1;
+  --display: Georgia, "Songti SC", SimSun, serif;
+  --accent: #a34529;
   --white: #fff;
   --sans: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --gutter: clamp(1.15rem, 6.6vw, 7.5rem);
 }
 :root.dark {
   color-scheme: dark;
-  --paper: #181c27;
+  --paper: #201f1d;
   --ink: #f6f5ee;
-  --muted: #bcc2d1;
-  --rule: #677086;
-  --panel: #242b3b;
-  --accent: #a8baff;
+  --muted: #cdc7bc;
+  --rule: #736d63;
+  --panel: #302e2a;
+  --accent: #f7ac90;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 1rem; }
@@ -38,28 +38,52 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.frame { width: min(calc(100% - 2 * var(--gutter)), 86rem); margin-inline: auto; }
+.frame { width: min(calc(100% - 2 * var(--gutter)), 75rem); margin-inline: auto; }
 .icon { width: 1.1em; height: 1.1em; flex: none; }
 .visually-hidden, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .skip:focus { position: fixed; z-index: 4; top: .4rem; left: .4rem; background: var(--paper); padding: .6rem 1rem; }
 
 .mast { display: flex; gap: clamp(.7rem, 2.15vw, 2rem); align-items: center; min-height: clamp(4.1rem, 6vw, 5.4rem); border-bottom: 1px solid var(--rule); }
-.brand { font-size: clamp(1.5rem, 2.55vw, 2.3rem); font-weight: 800; line-height: 1; letter-spacing: -.085em; text-decoration: none; white-space: nowrap; }
+.brand { font-size: clamp(1.5rem, 2.55vw, 2.3rem); font-family: var(--display); font-weight: 700; line-height: 1; letter-spacing: -.06em; text-decoration: none; white-space: nowrap; }
 .brand span, .hero h1 span { color: var(--accent); }
 #mainnav { display: flex; flex-wrap: wrap; gap: 0 clamp(.8rem, 3vw, 2.8rem); margin-inline-start: auto; }
 #mainnav a, .language { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
 .language { border: 0; border-inline-start: 1px solid var(--rule); background: none; padding: 0 0 0 .85rem; }
 .language:hover { color: var(--accent); }
 
-.hero { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); padding-block: clamp(2.6rem, 7vw, 6.8rem) clamp(2rem, 5.35vw, 5rem); }
-.hero h1 { font-size: clamp(5rem, 13vw, 13rem); font-weight: 800; letter-spacing: -.093em; line-height: .87; }
-.hero-copy > p:first-of-type { margin-top: clamp(1.25rem, 2.25vw, 2rem); font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 750; }
-.hero-copy > p + p { max-width: 30em; margin-top: .75rem; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.16rem); }
-.action { display: inline-flex; align-items: center; gap: .8rem; justify-content: center; min-height: 3rem; padding: .62rem 1.18rem; margin-top: 1.55rem; background: var(--blue); color: var(--white); font-weight: 700; text-decoration: none; }
-.action:hover { color: var(--white); background: #1732b7; }
-.portrait { max-width: 30rem; width: 100%; justify-self: end; }
-.portrait-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 4.65; background: var(--panel); isolation: isolate; }
-.portrait-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 34%; }
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 5%;
+  align-items: center;
+  padding-top: clamp(2.5rem, 5vw, 5rem);
+}
+.hero h1 { margin-left: -.04em; font: 500 clamp(6rem, 12.5vw, 11rem)/1.08 var(--display); letter-spacing: -.075em; }
+.hero-copy { padding-bottom: 2.5rem; }
+.hero-copy p:first-child { font-size: clamp(1.15rem, 2vw, 1.55rem); }
+.hero-copy h1 + p { max-width: 24em; margin-top: 1.25rem; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.85; }
+.hero-links { display: flex; align-items: center; gap: 1.65rem; margin-top: 1.6rem; }
+.action { display: inline-flex; align-items: center; gap: .85rem; min-height: 3rem; padding: .55rem 1.35rem; background: #a34529; color: white; border-radius: 2rem; text-decoration: none; }
+.action:hover { color: white; background: #78341f; }
+.portrait-frame { position: relative; overflow: hidden; aspect-ratio: 1.13; isolation: isolate; }
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: 8% 10% auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #df8865;
+}
+.signal { width: 150%; position: absolute; top: 37%; left: -8%; color: var(--ink); }
+.portrait-frame img { position: absolute; bottom: 0; left: 50%; translate: -50% 0; height: 97%; width: auto; max-width: none; transform-origin: bottom; }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-base { animation: breathe 5s ease-in-out infinite alternate; }
+  .signal { animation: current 12s linear infinite; }
+  @keyframes current { to { transform: translateX(-33.33333%); } }
+  @keyframes breathe { to { transform: scale(1.028) rotate(-.65deg); } }
+  .project img, .note-card img { transition: transform .35s cubic-bezier(.2,.8,.25,1); }
+  a:hover > img { transform: translateY(-4px); }
+}
 @media (prefers-reduced-motion:no-preference) {
   .portrait.is-exploring .portrait-frame::after {
     content: ""; position: absolute; left: var(--x); top: var(--y); width: 2.4rem; aspect-ratio: 1; border: 1px solid #fff9;
@@ -69,28 +93,15 @@ button { cursor: pointer; }
 }
 
 .section { border-top: 1px solid var(--rule); padding-block: clamp(2.25rem, 5vw, 4.65rem); }
-.section h2, .contact h2 { font-size: clamp(2.55rem, 5.2vw, 5.05rem); letter-spacing: -.06em; font-weight: 800; line-height: 1.05; }
-.section h2 { display: flex; align-items: center; gap: .28em; }
-.section h2::before { content: ""; display: block; width: .13em; height: .84em; background: var(--accent); }
-.projects { list-style: none; padding: 0; margin: clamp(1.3rem, 3vw, 2.55rem) 0 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1.35rem, 4vw, 3.6rem); }
-.project { min-width: 0; }
-.project:first-child { grid-column: 1 / -1; }
+.section h2, .contact h2 { font: 600 clamp(2rem, 3.5vw, 3rem)/1.2 var(--display); letter-spacing: -.035em; }
+.projects { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem, 2.6vw, 2.45rem); }
 .project a { display: block; text-decoration: none; }
-.project:first-child a { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); align-items: center; gap: clamp(1.7rem, 6vw, 5rem); }
-.project img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; background: var(--panel); }
-.project:first-child img { aspect-ratio: 1.6; }
-.project h3 { font-size: clamp(1.35rem, 2.8vw, 2.35rem); line-height: 1.08; letter-spacing: -.04em; }
-.project:first-child h3 { font-size: clamp(1.9rem, 4vw, 4rem); }
-.project:not(:first-child) .project-copy { margin-top: .95rem; }
-.project p { margin-top: .55rem; color: var(--muted); max-width: 32em; }
-.project-more { display: inline-flex; gap: .6rem; align-items: center; min-height: 2.75rem; margin-top: .4rem; color: var(--accent); font-weight: 700; font-size: .9rem; }
+.project img, .note-card img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .8rem; background: var(--panel); }
+.project h3 { margin-top: 1rem; font-size: clamp(1.2rem, 2vw, 1.6rem); }
+.project p { margin-top: .35rem; color: var(--muted); }
+.project-more { display: inline-flex; gap: .6rem; align-items: center; min-height: 2.75rem; margin-top: .4rem; color: var(--accent); font-size: .94rem; }
 .project a:hover .project-more { text-decoration: underline; }
-@media (min-width: 68.75rem) {
-  .project:not(:first-child) { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
-  .project:not(:first-child) a { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.86fr); align-items: center; gap: 1.1rem; }
-  .project:not(:first-child) img { aspect-ratio: 1.55; }
-  .project:not(:first-child) .project-copy { margin-top: 0; }
-}
+
 .experience ul { list-style: none; margin: 1.4rem 0 0; padding: 0; }
 .experience li { border-bottom: 1px solid var(--rule); }
 .experience li:first-child { border-top: 1px solid var(--rule); }
@@ -103,7 +114,7 @@ button { cursor: pointer; }
 .journal-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .search-label { position: relative; display: block; width: min(100%, 21rem); }
 .search-label .icon { position: absolute; top: 50%; right: .85rem; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
-#search { border: 1px solid var(--rule); border-radius: 0; background: transparent; width: 100%; min-height: 2.85rem; padding: .55rem 2.5rem .55rem .85rem; }
+#search { border: 1px solid var(--rule); border-radius: 2rem; background: transparent; width: 100%; min-height: 2.85rem; padding: .55rem 2.5rem .55rem .85rem; }
 #search::placeholder { color: var(--muted); opacity: 1; }
 .journal-controls { display: flex; gap: 0 1.25rem; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--rule); margin-top: 1.1rem; }
 .filters, .modes { display: flex; flex-wrap: wrap; gap: 0 clamp(.72rem, 1.8vw, 1.45rem); }
@@ -113,21 +124,41 @@ button { cursor: pointer; }
 .article-list.archive { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.45rem clamp(1rem, 2.6vw, 2.45rem); }
 .note-card { min-width: 0; border-bottom: 1px solid var(--rule); padding-bottom: .55rem; }
 .note-card > a { display: block; text-decoration: none; }
-.note-card img { width: 100%; height: auto; aspect-ratio: 2.2; object-fit: cover; background: var(--panel); }
 .article-list:not(.archive) .note-card > a { display: grid; grid-template-columns: minmax(4.5rem, 9rem) minmax(0,1fr); gap: 1rem; align-items: center; padding-top: .7rem; }
 .note-info { margin-top: .52rem; }
 .byline { color: var(--muted); display: flex; flex-wrap: wrap; gap: .32rem .75rem; font-size: .77rem; }
 .byline time { font-variant-numeric: tabular-nums; }
 .note-card h3 { font-size: clamp(1.03rem, 1.55vw, 1.36rem); line-height: 1.35; }
 .note-card a:hover h3 { text-decoration: underline; }
-.row-summary { color: var(--muted); font-size: .86rem; line-height: 1.55; margin-top: .36rem; }
+.row-summary { color: var(--muted); font-size: .75rem; line-height: 1.55; margin-top: .36rem; }
 .note-preview { background: none; border: 0; padding: .2rem 0; min-height: 2rem; color: var(--accent); font-size: .82rem; text-decoration: underline; text-underline-offset: .24em; }
 #empty { padding-block: 1.2rem; }
 .journal-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .9rem; color: var(--muted); font-size: .88rem; }
 #load-more { min-height: 2.75rem; padding: .42rem .85rem; background: none; border: 1px solid var(--rule); color: var(--ink); }
 #load-more:hover { border-color: var(--accent); color: var(--accent); }
 
-.contact { background: var(--blue); color: var(--white); }
+.contact { background: linear-gradient(90deg, #181b1df5, #191d2280), url("/assets/workbench/window-at-dawn-1376.webp") center / cover #242522; position: relative; isolation: isolate; color: var(--white); }
+@media (prefers-reduced-motion: no-preference) {
+  .contact { overflow: hidden; }
+  .contact::before, .contact::after {
+    content: "";
+    position: absolute;
+    inset: -200px -10rem;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse .8px 14px at 13px 33px, #ffffff50, transparent),
+      radial-gradient(ellipse .7px 10px at 49px 119px, #ffffff40, transparent),
+      radial-gradient(ellipse .8px 18px at 102px 76px, #ffffff42, transparent);
+    background-size: 129px 177px;
+    animation: rain 1.05s linear infinite;
+  }
+  .contact::after { background-size: 193px 177px; animation-duration: .74s; opacity: .72; }
+  @keyframes rain {
+    from { transform: skewX(-12deg) translateY(-177px); }
+    to { transform: skewX(-12deg) translateY(0); }
+  }
+}
 .contact a:hover, .contact button:hover { color: var(--white); }
 .contact :focus-visible { outline-color: var(--white); }
 .contact-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.8fr); align-items: center; gap: 1rem 3rem; min-height: 25rem; }
@@ -135,20 +166,20 @@ button { cursor: pointer; }
 .contact h2 { font-size: clamp(3.3rem, 9vw, 8.5rem); }
 .contact-copy > p { max-width: 29em; margin-block: .8rem 1rem; font-size: clamp(1rem, 1.4vw, 1.25rem); }
 .email-row { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
-.email-row a, .copy-email { display: inline-flex; align-items: center; padding: .55rem .73rem; min-height: 2.75rem; border: 1px solid #fff9; font-weight: 650; font-size: .86rem; color: #fff; background: none; overflow-wrap: anywhere; }
-.contact .copy-email { background: #fff; color: #1732b7; }
-.contact .copy-email:hover { background: #e4eaff; color: #1732b7; }
+.email-row a, .copy-email { display: inline-flex; align-items: center; padding: .55rem .73rem; min-height: 2.75rem; border: 1px solid #fff9; font-weight: 650; font-size: .75rem; color: #fff; background: none; overflow-wrap: anywhere; }
+.contact .copy-email { background: #fff; color: #78341f; }
+.contact .copy-email:hover { background: #f6e7df; color: #78341f; }
 .contact-copy .copy-status { min-height: 1.35rem; font-size: .82rem; margin-block: .3rem .55rem; }
 #now { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; font-size: .91rem; }
 .badge-stage { display: grid; justify-items: center; align-content: end; min-height: 25rem; overflow: hidden; perspective: 800px; }
-.badge-lanyard { width: .85rem; height: 5.4rem; background: #132792; border-inline: 1px solid #92a4ff; transform-origin: top; transform: skewX(-9deg) rotate(var(--lanyard-angle, 0deg)); }
-.contact-badge { display: block; padding: 0; border: 0; border-radius: .4rem; background: none; color: #131722; width: min(72%, 13rem); aspect-ratio: .79; cursor: grab; touch-action: pan-y; user-select: none; transform: translate(var(--drag-x, 0px),var(--drag-y, 0px)) rotate(var(--drag-angle, -5deg)); }
+.badge-lanyard { width: .85rem; height: 5.4rem; background: #793e2b; border-inline: 1px solid #e6ae93; transform-origin: top; transform: skewX(-9deg) rotate(var(--lanyard-angle, 0deg)); }
+.contact-badge { display: block; padding: 0; border: 0; border-radius: .4rem; background: none; color: #25241f; width: min(72%, 13rem); aspect-ratio: .79; cursor: grab; touch-action: pan-y; user-select: none; transform: translate(var(--drag-x, 0px),var(--drag-y, 0px)) rotate(var(--drag-angle, -5deg)); }
 .contact-badge.is-dragging { cursor: grabbing; }
 .badge-body { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; }
 .contact-badge[aria-pressed=true] .badge-body { transform: rotateY(180deg); }
-.badge-front, .badge-back { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .27rem; padding: .8rem; background: #f7f6f1; color: #131722; border-radius: .38rem; box-shadow: 0 .85rem 1.3rem #111d7d77; backface-visibility: hidden; }
+.badge-front, .badge-back { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .27rem; padding: .8rem; background: #faf9f5; color: #25241f; border-radius: .38rem; box-shadow: 0 .85rem 1.3rem #18110d77; backface-visibility: hidden; }
 .badge-front img { height: 53%; width: 69%; object-fit: cover; object-position: center 36%; pointer-events: none; margin-bottom: .3rem; }
-.badge-front::before, .badge-back::before { content: ""; position: absolute; top: .6rem; width: 1.4rem; height: .2rem; background: #8190c7; border-radius: 1rem; }
+.badge-front::before, .badge-back::before { content: ""; position: absolute; top: .6rem; width: 1.4rem; height: .2rem; background: #997365; border-radius: 1rem; }
 .badge-front strong, .badge-back strong { font-size: clamp(1.4rem, 3vw, 2.65rem); line-height: 1; letter-spacing: -.07em; }
 .badge-front > span, .badge-back > span { font-size: .73rem; overflow-wrap: anywhere; }
 .badge-back { transform: rotateY(180deg); }
@@ -158,14 +189,14 @@ button { cursor: pointer; }
 .site-footer div a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 #note-dialog { color: var(--ink); background: var(--paper); border: 1px solid var(--rule); max-height: 86dvh; width: min(92vw, 36rem); padding: 0; }
-#note-dialog::backdrop { background: #131722b8; }
+#note-dialog::backdrop { background: #25241fb8; }
 #note-dialog header, #note-dialog footer, .dialog-text { padding: .8rem 1.2rem; }
 #note-dialog header, #note-dialog footer { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
 #note-dialog button { border: 1px solid var(--rule); background: transparent; padding: .35rem .65rem; min-height: 2.75rem; }
 #note-dialog button:disabled { background: var(--panel); color: var(--muted); cursor: default; }
 #preview-image { width: 100%; max-height: 36vh; object-fit: cover; }
 #preview-title { margin-block: .25rem; font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.2; }
-#preview-meta { color: var(--muted); font-size: .86rem; }
+#preview-meta { color: var(--muted); font-size: .75rem; }
 #preview-read { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .35rem; color: var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -179,12 +210,11 @@ button { cursor: pointer; }
   #mainnav { gap: 0 .9rem; }
   #mainnav a, .language { font-size: .8rem; }
   .language { padding-inline-start: .5rem; }
-  .hero { grid-template-columns: minmax(0,1fr); gap: 1.4rem; padding-block: 2.6rem 1.1rem; }
+  .hero { grid-template-columns: minmax(0,1fr); gap: 1.4rem; padding-block: 2rem 0; }
   .hero h1 { font-size: clamp(5rem, 20vw, 8rem); }
-  .portrait { justify-self: start; max-width: 100%; }
-  .portrait-frame { aspect-ratio: 6 / 4.8; object-position: center 31%; }
-  .project:first-child a { display: block; }
-  .project:first-child .project-copy { margin-top: .95rem; }
+  .hero-copy { padding: 0; }
+  .portrait-frame { width: min(100%, 25rem); margin: auto; aspect-ratio: 1.32; }
+  .projects { grid-template-columns: 1fr; }
   .experience li a { grid-template-columns: minmax(0,1fr) auto; gap: .28rem .6rem; }
   .experience-topic { grid-column: 1 / -1; color: var(--accent); font-size: .81rem; }
   .journal-heading { align-items: stretch; flex-direction: column; }
@@ -199,8 +229,7 @@ button { cursor: pointer; }
 @media (max-width: 430px) {
   #mainnav { gap: 0 .63rem; }
   #mainnav a, .language { font-size: .77rem; }
-  .projects, .article-list.archive { grid-template-columns: minmax(0,1fr); }
-  .note-card img { aspect-ratio: 2; }
+  .article-list.archive { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 445px) {
   :root:lang(en) .mast { flex-wrap: wrap; gap: 0 .65rem; align-content: center; }
@@ -217,27 +246,33 @@ button { cursor: pointer; }
 <main id="main" tabindex="-1">
 <section class="hero frame" aria-labelledby="hero-title">
   <div class="hero-copy">
+    <p data-zh="你好，我是" data-en="Hi, I’m" >你好，我是</p>
     <h1 id="hero-title">Young<span>.</span></h1>
-    <p data-zh="电气工程 · AI 实践 · 写作" data-en="Electrical engineering · AI practice · Writing" >电气工程 · AI 实践 · 写作</p>
-    <p data-zh="我在学电气工程，也做网站、试 AI 工具。这里放我做过的项目，以及从中学到的东西。" data-en="I study electrical engineering, build websites, and try out AI tools. This is where I share what I’ve made and what I’ve learned along the way." >我在学电气工程，也做网站、试 AI 工具。这里放我做过的项目，以及从中学到的东西。</p>
-    <a class="action" href="#work"><span data-zh="查看项目" data-en="View work" >查看项目</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    <p data-zh="我学电气工程，课余折腾 AI、搭网站、剪视频。这里记录我做过的项目，和一路踩过的坑。" data-en="I study electrical engineering, experiment with AI, build websites and edit films. I write about what worked and what tripped me up." >我学电气工程，课余折腾 AI、搭网站、剪视频。这里记录我做过的项目，和一路踩过的坑。</p>
+    <div class="hero-links">
+      <a class="action" href="#writing"><span data-zh="读文章" data-en="Read articles" >读文章</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <a href="#work"><span data-zh="查看项目" data-en="View work" >查看项目</span></a>
+    </div>
   </div>
   <figure class="portrait">
     <div class="portrait-frame">
-      <img class="portrait-base" src="/assets/portrait/young-540.webp" srcset="/assets/portrait/young-540.webp 540w, /assets/portrait/young-1080.webp 1080w" sizes="(max-width: 700px) 90vw, 35vw" width="540" height="960" fetchpriority="high" alt="Young 的肖像" data-zh-alt="Young 的肖像" data-en-alt="Portrait of Young">
+      <svg class="signal" viewBox="0 0 600 160" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="M0 80 c33 -90 67 -90 100 0 s67 90 100 0 c33 -90 67 -90 100 0 s67 90 100 0 c33 -90 67 -90 100 0 s67 90 100 0"/>
+      </svg>
+      <img class="portrait-base" src="/assets/portrait/young-wide-768.webp" srcset="/assets/portrait/young-wide-768.webp 768w, /assets/portrait/young-wide-1440.webp 1440w" sizes="(max-width: 700px) 125vw, 65vw" width="768" height="432" fetchpriority="high" alt="Young 的肖像" data-zh-alt="Young 的肖像" data-en-alt="Portrait of Young">
     </div>
   </figure>
 </section>
 <section class="work frame section" id="work" aria-labelledby="work-title">
   <h2 id="work-title"><span data-zh="项目" data-en="Work" >项目</span></h2>
   <ul class="projects" id="explore"><li class="project"><a href="/posts/website-build.html">
-        <img src="/assets/night-prints/2026-12/website-build-960.webp" srcset="/assets/night-prints/2026-12/website-build-960.webp 960w, /assets/night-prints/2026-12/website-build-1536.webp 1536w" sizes="(max-width: 700px) 92vw, 53vw" width="960" height="640" loading="lazy" decoding="async" alt="">
+        <img src="/assets/night-prints/2026-12/website-build-960.webp" srcset="/assets/night-prints/2026-12/website-build-960.webp 960w, /assets/night-prints/2026-12/website-build-1536.webp 1536w" sizes="(max-width: 700px) 92vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
         <div class="project-copy"><h3><span data-zh="个人网站" data-en="Personal website" >个人网站</span></h3><p data-zh="从建站到改版，我把写过的文章和做过的项目整理到一个地方。" data-en="Building and revising a home for my writing and projects." >从建站到改版，我把写过的文章和做过的项目整理到一个地方。</p>
         <span class="project-more"><span data-zh="查看项目" data-en="View project" >查看项目</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></a></li><li class="project"><a href="/posts/vps-review.html">
-        <img src="/assets/night-prints/2026-12/vps-review-960.webp" srcset="/assets/night-prints/2026-12/vps-review-960.webp 960w, /assets/night-prints/2026-12/vps-review-1536.webp 1536w" sizes="(max-width: 700px) 92vw, 43vw" width="960" height="640" loading="lazy" decoding="async" alt="">
+        <img src="/assets/night-prints/2026-12/vps-review-960.webp" srcset="/assets/night-prints/2026-12/vps-review-960.webp 960w, /assets/night-prints/2026-12/vps-review-1536.webp 1536w" sizes="(max-width: 700px) 92vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
         <div class="project-copy"><h3><span data-zh="VPS 部署与维护" data-en="VPS setup and maintenance" >VPS 部署与维护</span></h3><p data-zh="从选机器、排查连接，到后来把它用顺手。" data-en="Choosing a server, tracing connection failures and making it useful day to day." >从选机器、排查连接，到后来把它用顺手。</p>
         <span class="project-more"><span data-zh="查看项目" data-en="View project" >查看项目</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></a></li><li class="project"><a href="/posts/briefing-process.html">
-        <img src="/assets/night-prints/2026-12/briefing-process-960.webp" srcset="/assets/night-prints/2026-12/briefing-process-960.webp 960w, /assets/night-prints/2026-12/briefing-process-1536.webp 1536w" sizes="(max-width: 700px) 92vw, 43vw" width="960" height="640" loading="lazy" decoding="async" alt="">
+        <img src="/assets/night-prints/2026-12/briefing-process-960.webp" srcset="/assets/night-prints/2026-12/briefing-process-960.webp 960w, /assets/night-prints/2026-12/briefing-process-1536.webp 1536w" sizes="(max-width: 700px) 92vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt="">
         <div class="project-copy"><h3><span data-zh="AI 晨间简报" data-en="AI morning briefing" >AI 晨间简报</span></h3><p data-zh="整理每天的新闻和邮件，把需要确认的事情留在台面上。" data-en="Sorting the news and mail, with unresolved items kept in view." >整理每天的新闻和邮件，把需要确认的事情留在台面上。</p>
         <span class="project-more"><span data-zh="查看项目" data-en="View project" >查看项目</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></a></li></ul>
 </section>

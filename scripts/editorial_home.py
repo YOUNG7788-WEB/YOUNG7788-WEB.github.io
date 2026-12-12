@@ -61,7 +61,7 @@ def render(data, root, out):
     ]
     work = []
     for ident, zh, en, desc, desc_en in projects:
-        sizes = '(max-width: 700px) 92vw, 53vw' if ident == 'website-build' else '(max-width: 700px) 92vw, 43vw'
+        sizes = "(max-width: 700px) 92vw, 29vw"
         work.append(f'''<li class="project"><a href="{link(ident)}">
         <img {cover_sources(ident, sizes)} width="960" height="640" loading="lazy" decoding="async" alt="">
         <div class="project-copy"><h3>{tr('span', zh, en)}</h3>{tr('p', desc, desc_en)}
@@ -89,7 +89,7 @@ def render(data, root, out):
                  arrow=ARROW, search_icon=SEARCH)
     html = re.sub(r'\{\{(\w+)\}\}',lambda m: slots[m[1]],template)
     (out/'index.html').write_text(html)
-    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#2145ed"/><path d="M13 15h10l10 16 10-16h10L38 40v12H28V40z" fill="#fff"/><circle cx="51" cy="48" r="4" fill="#fff"/></svg>')
+    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#a34529"/><path d="M13 15h10l10 16 10-16h10L38 40v12H28V40z" fill="#fff"/><circle cx="51" cy="48" r="4" fill="#fff"/></svg>')
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
     origin = 'https://young7788-web.github.io'
