@@ -4,9 +4,9 @@ from html import escape
 from pathlib import Path
 
 CARD_SIZES = '(max-width: 800px) 50vw, (max-width: 1280px) 31vw, 390px'
-ARTICLE_SIZES = '(max-width: 46rem) 93vw, min(93vw, 90rem)'
+ARTICLE_SIZES = '(max-width: 46rem) 93vw, min(41vw, 39rem)'
 PREVIEW_SIZES = '(max-width: 680px) calc(100vw - 34px), 440px'
-COVER_DIRECTORY = 'assets/night-prints/2026-12'
+COVER_DIRECTORY = 'assets/night-prints/paper-20261212'
 SITE_ROOT = Path(__file__).resolve().parents[1]
 
 

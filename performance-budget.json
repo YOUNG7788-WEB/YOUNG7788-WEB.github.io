@@ -6,100 +6,100 @@
   "lite_index_html_bytes": 7816,
   "homepage_blocking_external_files": 0,
   "article_html_bytes": {
-    "a-share-quant-research": 25158,
-    "garden-origin": 14465,
-    "x-notes": 14309,
-    "my-path": 14251,
-    "night-talk": 15658,
-    "engineering-study": 14320,
-    "study-rhythm": 14246,
-    "vps-review": 32852,
-    "touchpad-review": 14456,
-    "system-maintenance": 14483,
-    "ai-workflow": 14370,
-    "website-build": 14524,
-    "briefing-process": 14416,
-    "night-video": 14273,
-    "creative-reading": 14254,
-    "network-life": 14246,
-    "f1-business": 16058,
-    "contact-me": 14153
+    "a-share-quant-research": 25324,
+    "garden-origin": 14631,
+    "x-notes": 14475,
+    "my-path": 14377,
+    "night-talk": 15784,
+    "engineering-study": 14446,
+    "study-rhythm": 14372,
+    "vps-review": 32978,
+    "touchpad-review": 14582,
+    "system-maintenance": 14609,
+    "ai-workflow": 14496,
+    "website-build": 14650,
+    "briefing-process": 14542,
+    "night-video": 14399,
+    "creative-reading": 14380,
+    "network-life": 14372,
+    "f1-business": 16184,
+    "contact-me": 14279
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 71703,
-  "homepage_gzip_bytes_for_comparison": 16727,
+  "homepage_required_html_bytes": 72241,
+  "homepage_gzip_bytes_for_comparison": 16747,
   "responsive_covers": {
     "a-share-quant-research": {
-      "webp_960_bytes": 48770,
-      "webp_1536_bytes": 120492
+      "webp_960_bytes": 50060,
+      "webp_1536_bytes": 90726
     },
     "garden-origin": {
-      "webp_960_bytes": 23566,
-      "webp_1536_bytes": 47056
+      "webp_960_bytes": 41806,
+      "webp_1536_bytes": 78422
     },
     "x-notes": {
-      "webp_960_bytes": 26050,
-      "webp_1536_bytes": 48658
+      "webp_960_bytes": 45160,
+      "webp_1536_bytes": 81656
     },
     "my-path": {
-      "webp_960_bytes": 93018,
-      "webp_1536_bytes": 234976
+      "webp_960_bytes": 41214,
+      "webp_1536_bytes": 76864
     },
     "night-talk": {
-      "webp_960_bytes": 152884,
-      "webp_1536_bytes": 343874
+      "webp_960_bytes": 56406,
+      "webp_1536_bytes": 98910
     },
     "engineering-study": {
-      "webp_960_bytes": 84432,
-      "webp_1536_bytes": 209090
+      "webp_960_bytes": 36806,
+      "webp_1536_bytes": 70172
     },
     "study-rhythm": {
-      "webp_960_bytes": 93012,
-      "webp_1536_bytes": 224054
+      "webp_960_bytes": 68892,
+      "webp_1536_bytes": 118142
     },
     "vps-review": {
-      "webp_960_bytes": 64512,
-      "webp_1536_bytes": 185712
+      "webp_960_bytes": 45194,
+      "webp_1536_bytes": 80474
     },
     "touchpad-review": {
-      "webp_960_bytes": 74926,
-      "webp_1536_bytes": 199256
+      "webp_960_bytes": 42454,
+      "webp_1536_bytes": 76564
     },
     "system-maintenance": {
-      "webp_960_bytes": 91624,
-      "webp_1536_bytes": 247204
+      "webp_960_bytes": 40066,
+      "webp_1536_bytes": 73594
     },
     "ai-workflow": {
-      "webp_960_bytes": 75960,
-      "webp_1536_bytes": 215710
+      "webp_960_bytes": 34694,
+      "webp_1536_bytes": 62046
     },
     "website-build": {
-      "webp_960_bytes": 63236,
-      "webp_1536_bytes": 175720
+      "webp_960_bytes": 40670,
+      "webp_1536_bytes": 73574
     },
     "briefing-process": {
-      "webp_960_bytes": 92718,
-      "webp_1536_bytes": 252290
+      "webp_960_bytes": 49062,
+      "webp_1536_bytes": 86676
     },
     "night-video": {
-      "webp_960_bytes": 101210,
-      "webp_1536_bytes": 265922
+      "webp_960_bytes": 65364,
+      "webp_1536_bytes": 110752
     },
     "creative-reading": {
-      "webp_960_bytes": 114370,
-      "webp_1536_bytes": 298694
+      "webp_960_bytes": 57496,
+      "webp_1536_bytes": 104978
     },
     "network-life": {
-      "webp_960_bytes": 132558,
-      "webp_1536_bytes": 316240
+      "webp_960_bytes": 65154,
+      "webp_1536_bytes": 113172
     },
     "f1-business": {
-      "webp_960_bytes": 89274,
-      "webp_1536_bytes": 225036
+      "webp_960_bytes": 59492,
+      "webp_1536_bytes": 101432
     },
     "contact-me": {
-      "webp_960_bytes": 52310,
-      "webp_1536_bytes": 151034
+      "webp_960_bytes": 34338,
+      "webp_1536_bytes": 64264
     }
   },
   "external_runtime_dependencies": 0,

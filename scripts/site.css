@@ -49,7 +49,11 @@ button { color: inherit; background: var(--panel); border: 1px solid var(--edge)
 .article-cover h1 { font: 800 clamp(2.2rem, 5.2vw, 5.25rem)/1.09 var(--display); letter-spacing: -.052em; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
 .article-deck { margin: 1.05rem 0 0; max-width: 60ch; color: var(--dim); font-size: clamp(1rem, 1.75vw, 1.32rem); }
 .article-figure { margin: 0; }
-.article-art { display: block; width: 100%; height: auto; aspect-ratio: 4.2 / 1; object-fit: cover; object-position: center; }
+.article-art { display: block; width: 100%; height: auto; border-radius: .8rem; }
+@media (min-width: 46.01rem) {
+  .article-cover { grid-template-columns: minmax(0, 1fr) 43%; align-items: center; }
+  .article-cover h1 { font-size: clamp(2rem, 3.8vw, 4rem); }
+}
 .article-figure figcaption { text-align: right; margin-top: .35rem; font-size: .88rem; }
 .reading-layout { padding-block: 1.5rem 3.5rem; border-top: 3px solid var(--accent); display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr); gap: clamp(1rem, 4vw, 4.25rem); align-items: start; }
 .toc { position: sticky; top: 1rem; max-height: 80vh; overflow: auto; color: var(--dim); font-size: .9rem; }
@@ -98,7 +102,6 @@ footer a, .article-figure a { display: inline-flex; align-items: center; min-hei
 @media (max-width: 46rem) {
   .article-cover h1 { font-size: clamp(1.95rem, 7.25vw, 3rem); letter-spacing: -.024em; }
   .article-cover { grid-template-columns: minmax(0,1fr); }
-  .article-art { aspect-ratio: 16 / 9; }
   .article-cover, .reading-layout { padding-block: 1.25rem; }
   .story { font-size: 1.075rem; line-height: 1.82; }
   .story:lang(zh-CN) { line-break: strict; }
