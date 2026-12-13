@@ -1,34 +1,39 @@
 {
   "design": "Young · Portfolio and writing",
-  "content_latest_date": "2026-11-14",
-  "articles": 18,
-  "unique_covers": 18,
-  "lite_index_html_bytes": 7769,
+  "content_latest_date": "2026-12-13",
+  "articles": 19,
+  "unique_covers": 19,
+  "lite_index_html_bytes": 8173,
   "homepage_blocking_external_files": 0,
   "article_html_bytes": {
-    "a-share-quant-research": 25273,
-    "garden-origin": 14582,
-    "x-notes": 14426,
-    "my-path": 14328,
-    "night-talk": 15735,
-    "engineering-study": 14397,
-    "study-rhythm": 14323,
-    "vps-review": 32883,
-    "touchpad-review": 14533,
-    "system-maintenance": 14560,
-    "ai-workflow": 14447,
-    "website-build": 14601,
-    "briefing-process": 14493,
-    "night-video": 18258,
-    "creative-reading": 14331,
-    "network-life": 14323,
-    "f1-business": 16135,
-    "contact-me": 14230
+    "google-cloud-vps": 32621,
+    "a-share-quant-research": 25345,
+    "garden-origin": 14631,
+    "x-notes": 14475,
+    "my-path": 14377,
+    "night-talk": 15784,
+    "engineering-study": 14446,
+    "study-rhythm": 14372,
+    "vps-review": 32999,
+    "touchpad-review": 14616,
+    "system-maintenance": 14643,
+    "ai-workflow": 14496,
+    "website-build": 14650,
+    "briefing-process": 14542,
+    "night-video": 18340,
+    "creative-reading": 14380,
+    "network-life": 14372,
+    "f1-business": 16184,
+    "contact-me": 14320
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 71539,
-  "homepage_gzip_bytes_for_comparison": 16715,
+  "homepage_required_html_bytes": 74322,
+  "homepage_gzip_bytes_for_comparison": 17193,
   "responsive_covers": {
+    "google-cloud-vps": {
+      "webp_960_bytes": 79492,
+      "webp_1536_bytes": 176282
+    },
     "a-share-quant-research": {
       "webp_960_bytes": 50060,
       "webp_1536_bytes": 90726
@@ -113,5 +118,5 @@
     "Covers offer 960w and 1536w WebP; localized titles remain in HTML.",
     "No mainland availability assertion without actual mainland-node evidence."
   ],
-  "csp_protected_pages": 41
+  "csp_protected_pages": 43
 }

@@ -229,3 +229,5 @@ button { cursor: pointer; }
   :root:lang(en) #mainnav { order: 3; flex-basis: 100%; margin-inline-start: 0; }
   :root:lang(en) .language { margin-inline-start: auto; }
 }
+
+.note-card[data-id="google-cloud-vps"] img { object-fit: contain; background: #fff0d5; }

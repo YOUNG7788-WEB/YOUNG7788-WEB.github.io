@@ -41,7 +41,7 @@ def render(data, root, out):
     items = [i for i in data['items'] if i.get('status') == 'published' and not i.get('placeholder')]
     cats = sorted(data['categories'], key=lambda c: c['order'])
     labels = {c['id']: c for c in cats}
-    featured = ('engineering-study', 'ai-workflow', 'night-video')
+    featured = ('google-cloud-vps', 'engineering-study', 'ai-workflow', 'night-video')
     priority = {ident: index for index, ident in enumerate(featured)}
     journal = sorted(items, key=lambda item: priority.get(item['id'], len(priority)))
     entries = ''.join(note_entry(i, labels[i['category']]) for i in journal)
