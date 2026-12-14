@@ -10,6 +10,7 @@
   const articleList = one('#article-list');
   const initialNotes = 3;
   const theme = one('#theme');
+  const themeMeta = one('meta[name="theme-color"]');
   root.classList.add('js');
   all('#theme, #language, .search-label, .journal-controls').forEach(control => { control.hidden = false; });
   let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
@@ -23,8 +24,9 @@
   } catch {}
   function themeLabel() {
     const dark = root.classList.contains('dark');
-    theme.textContent = lang === 'zh' ? (dark ? '浅色' : '深色') : (dark ? 'Light' : 'Dark');
+    theme.textContent = lang === 'zh' ? (dark ? '☀ 浅色' : '☾ 深色') : (dark ? '☀ Light' : '☾ Dark');
     theme.setAttribute('aria-pressed', String(dark));
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#191816' : '#faf8f3');
   }
   function display() {
     const query = normalize(search.value);
@@ -69,9 +71,11 @@
   });
   one('#language').addEventListener('click', () => {
     lang = lang === 'en' ? 'zh' : 'en';
-    const url = new URL(location.href);
-    url.searchParams.set('lang',lang);
-    history.replaceState(null,'',url);
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url);
+    } catch {}
     translate();
     scheduleSearch();
   });
