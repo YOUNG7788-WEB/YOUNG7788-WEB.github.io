@@ -8,7 +8,7 @@
   const views = all('[data-view]');
   const root = document.documentElement;
   const articleList = one('#article-list');
-  const initialNotes = 3;
+  const initialNotes = 6;
   const theme = one('#theme');
   root.classList.add('js');
   all('#theme, #language, .search-label, .journal-controls').forEach(control => { control.hidden = false; });
@@ -21,10 +21,16 @@
   try {
     root.classList.toggle('dark', localStorage.getItem('young-theme') === 'dark');
   } catch {}
+  function syncThemeMeta() {
+    const dark = root.classList.contains('dark');
+    one('meta[name="theme-color"]')?.setAttribute('content', dark ? '#161513' : '#faf8f4');
+  }
   function themeLabel() {
     const dark = root.classList.contains('dark');
     theme.textContent = lang === 'zh' ? (dark ? '浅色' : '深色') : (dark ? 'Light' : 'Dark');
     theme.setAttribute('aria-pressed', String(dark));
+    theme.setAttribute('aria-label', lang === 'zh' ? (dark ? '切换到浅色模式' : '切换到深色模式') : (dark ? 'Switch to light mode' : 'Switch to dark mode'));
+    syncThemeMeta();
   }
   function display() {
     const query = normalize(search.value);
@@ -41,7 +47,7 @@
     one('#result-count').textContent = lang === 'zh' ? '已显示 ' + visible + ' / ' + found + ' 篇' : visible + ' of ' + found + ' articles';
     more.hidden = category !== 'all' || Boolean(query) || found <= initialNotes;
     more.setAttribute('aria-expanded', String(expanded));
-    more.textContent = lang === 'zh' ? (expanded ? '收起' : '显示全部') : (expanded ? 'Show fewer' : 'Show all');
+    more.textContent = lang === 'zh' ? (expanded ? '收起部分' : '显示全部 (' + found + ')') : (expanded ? 'Show fewer' : 'Show all (' + found + ')');
   }
   function translate() {
     root.lang = lang === 'en' ? 'en' : 'zh-CN';
@@ -137,5 +143,18 @@
     display();
     if (!expanded) one('#writing').scrollIntoView();
   });
+  if ('IntersectionObserver' in window) {
+    const navLinks = all('#mainnav a');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          if (link.getAttribute('href') === '#' + entry.target.id) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, {rootMargin: '-22% 0px -62% 0px'});
+    all('main > section[id]').forEach(sec => spy.observe(sec));
+  }
   translate();
 })();

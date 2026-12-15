@@ -111,7 +111,7 @@ def head(title, description, path, alternate, lang, image=''):
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-        '<meta name="theme-color" content="#faf9f5">'
+        '<meta name="theme-color" content="#faf8f4">'
         f'<meta name="description" content="{escape(description)}"><title>{escape(title)}</title>'
         f'<link rel="canonical" href="{root+path}">'
         f'<link rel="alternate" hreflang="{lang}" href="{root+path}">'
@@ -176,10 +176,10 @@ def render_article(item, language):
     article_head = head(title + ' · ' + brand, summary, path, alternate, lang, art_url)
     html = article_head.replace('</head>', night_styles + '</head>') + f"""
 <body class="article-page"><a class="skip" href="#body">{label('跳到正文', 'Skip to article')}</a>
-<div class="shell"><header class="topbar article-header"><a class="brand" href="{home}">Young<span aria-hidden="true">.</span></a>
+<div class="topbar-wrap"><div class="shell"><header class="topbar article-header"><a class="brand" href="{home}">Young<span aria-hidden="true">.</span></a>
 <nav class="main-nav" aria-label="{label('主导航', 'Main navigation')}">
-<a href="{home}#writing">{label('文章', 'Writing')}</a>{contents_link}{switch}
-</nav></header></div>
+<a href="{home}#writing">{label('文章', 'Writing')}</a>{contents_link}{switch}<button id="theme" class="theme-toggle" type="button" hidden></button>
+</nav></header></div></div>
 <main id="main"><header class="shell article-cover">
 <div class="article-cover-inner">
 
@@ -211,7 +211,7 @@ for item in items:
     article_sizes[item['id']] = (out / 'posts' / f"{item['id']}.html").stat().st_size
 
 ids=[i['id'] for i in items]
-legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · Young</title><style>body{background:#f5f3ed;color:#12241e;font:16px/1.7 system-ui;margin:0;padding:24px}main{max-width:540px;margin:13vh auto;background:#e4ebe2;color:#12241e;border-left:2px solid #a83a17;padding:clamp(24px,6vw,60px)}a{color:#255846}</style></head><body><main><h1>正在打开文章</h1><p><a href="/index.html#writing">返回文章目录</a></p></main><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids)+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
+legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · Young</title><style>body{background:#faf8f4;color:#1e1d1a;font:16px/1.7 system-ui;margin:0;padding:24px}main{max-width:540px;margin:13vh auto;background:#f1ede4;color:#1e1d1a;border-top:4px solid #9e4125;border-radius:14px;padding:clamp(24px,6vw,56px)}a{color:#9e4125}@media(prefers-color-scheme:dark){body{background:#161513;color:#f4f2ec}main{background:#201e1b;color:#f4f2ec;border-top-color:#f2a183}a{color:#f2a183}}</style></head><body><main><h1>正在打开文章</h1><p><a href="/index.html#writing">返回文章目录</a></p></main><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids)+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
 write('article.html',legacy)
 lite_css = (Path(__file__).with_name('lite.css')).read_text()
 for lang, prefix in [('zh', ''), ('en', 'en/')]:

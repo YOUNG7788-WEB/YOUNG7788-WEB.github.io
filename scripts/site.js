@@ -1,11 +1,29 @@
 (() => {
 'use strict';
-try{if(localStorage.getItem('young-theme')==='dark')document.documentElement.classList.add('dark')}catch{}
-const english=document.documentElement.lang==='en';
+const root=document.documentElement;
+try{if(localStorage.getItem('young-theme')==='dark')root.classList.add('dark')}catch{}
+const english=root.lang==='en';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-document.documentElement.classList.add('js');
+root.classList.add('js');
+const themeBtn=$('#theme');
+function updateTheme(){
+  const dark=root.classList.contains('dark');
+  $('meta[name="theme-color"]')?.setAttribute('content',dark?'#161513':'#faf8f4');
+  if(themeBtn){
+    themeBtn.hidden=false;
+    themeBtn.textContent=english?(dark?'Light':'Dark'):(dark?'浅色':'深色');
+    themeBtn.setAttribute('aria-pressed',String(dark));
+    themeBtn.setAttribute('aria-label',english?(dark?'Switch to light mode':'Switch to dark mode'):(dark?'切换到浅色模式':'切换到深色模式'));
+  }
+}
+updateTheme();
+themeBtn?.addEventListener('click',()=>{
+  const dark=root.classList.toggle('dark');
+  try{localStorage.setItem('young-theme',dark?'dark':'light')}catch{}
+  updateTheme();
+});
 const progress=$('.progress'),back=$('.back-top');let queued=false;
-function track(){const range=document.documentElement.scrollHeight-innerHeight;if(progress)progress.style.transform='scaleX('+Math.max(0,Math.min(1,range>0?scrollY/range:0))+')';if(back)back.hidden=scrollY<650;queued=false;}
+function track(){const range=root.scrollHeight-innerHeight;if(progress)progress.style.transform='scaleX('+Math.max(0,Math.min(1,range>0?scrollY/range:0))+')';if(back)back.hidden=scrollY<520;queued=false;}
 addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(track);}},{passive:true});addEventListener('resize',track,{passive:true});track();
 back?.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 function imageState(img){if(img.complete&&img.currentSrc&&img.naturalWidth===0)img.hidden=true;}
@@ -22,6 +40,5 @@ if (toc) {
   });
 }
 $$('.copy-code').forEach(button=>button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(button.parentElement.querySelector('code').textContent);button.textContent=english?'Copied':'已复制';}catch{button.textContent=english?'Select the code to copy it':'请长按代码复制';}setTimeout(()=>button.textContent=english?'Copy':'复制',1800);}));
-if(toc&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;$$('.toc a').forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});});},{rootMargin:'-5% 0px -65% 0px'});$$('.story h2').forEach(h=>observer.observe(h));}
+if(toc&&'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;$$('.toc a').forEach(a=>{if(a.hash==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});});},{rootMargin:'-8% 0px -65% 0px'});$$('.story h2').forEach(h=>observer.observe(h));}
 })();
-

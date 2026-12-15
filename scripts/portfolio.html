@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#faf9f5"><meta name="description" content="Young 的个人网站。这里有电气工程学习、AI 实践、项目和文章。">
+<meta name="theme-color" content="#faf8f4"><meta name="description" content="Young 的个人网站。这里有电气工程学习、AI 实践、项目和文章。">
 <title>Young · 个人网站</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
 <meta property="og:title" content="Young · 个人网站"><meta property="og:description" content="电气工程、AI 实践、项目和文章。">
@@ -8,10 +8,15 @@
 <style>{{css}}</style></head>
 <body id="home">
 <a class="skip" href="#main">{%span|跳到正文|Skip to content%}</a>
-<header class="mast frame"><a class="brand" href="#home" aria-label="Young">Young<span aria-hidden="true">.</span></a>
-  <nav id="mainnav" aria-label="主导航">{{nav}}</nav>
-  <button id="language" class="language" type="button" hidden>EN</button>
-</header>
+<div class="mast-wrap">
+  <header class="mast frame"><a class="brand" href="#home" aria-label="Young">Young<span aria-hidden="true">.</span></a>
+    <nav id="mainnav" aria-label="主导航">{{nav}}</nav>
+    <div class="mast-actions">
+      <button id="theme" class="glass-pill" type="button" hidden></button>
+      <button id="language" class="language glass-pill" type="button" hidden>EN</button>
+    </div>
+  </header>
+</div>
 <main id="main" tabindex="-1">
 <section class="hero frame" aria-labelledby="hero-title">
   <div class="hero-copy">
@@ -20,15 +25,15 @@
     {%p|我学电气工程，课余折腾 AI、搭网站、剪视频。这里记录我做过的项目，和一路踩过的坑。|I study electrical engineering, experiment with AI, build websites and edit films. I write about what worked and what tripped me up.%}
     <div class="hero-links">
       <a class="action" href="#writing">{%span|读文章|Read articles%}{{arrow}}</a>
-      <a href="#work">{%span|查看项目|View work%}</a>
+      <a class="action-ghost" href="#work">{%span|查看项目|View work%}</a>
     </div>
   </div>
   <figure class="portrait">
     <div class="portrait-frame">
-      <svg class="signal" viewBox="0 0 600 160" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <svg class="signal" viewBox="0 0 600 160" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
         <path d="M0 80 c33 -90 67 -90 100 0 s67 90 100 0 c33 -90 67 -90 100 0 s67 90 100 0 c33 -90 67 -90 100 0 s67 90 100 0"/>
       </svg>
-      <img class="portrait-base" src="/assets/portrait/young-wide-768.webp" srcset="/assets/portrait/young-wide-768.webp 768w, /assets/portrait/young-wide-1440.webp 1440w" sizes="(max-width: 700px) 125vw, 65vw" width="768" height="432" fetchpriority="high" alt="Young 的肖像" data-zh-alt="Young 的肖像" data-en-alt="Portrait of Young">
+      <img class="portrait-base" src="/assets/portrait/young-wide-768.webp" srcset="/assets/portrait/young-wide-768.webp 768w, /assets/portrait/young-wide-1440.webp 1440w" sizes="(max-width: 700px) 115vw, 58vw" width="768" height="432" fetchpriority="high" alt="Young 的肖像" data-zh-alt="Young 的肖像" data-en-alt="Portrait of Young">
     </div>
   </figure>
 </section>
@@ -87,10 +92,10 @@
 </main>
 <footer class="frame site-footer">
   <a class="brand" href="#home">Young<span aria-hidden="true">.</span></a>
-  <div><a href="https://github.com/YOUNG7788-WEB">GitHub</a><a href="/lite.html">{%span|纯文字目录|Text-only%}</a><a href="/feed.xml">RSS</a>
-  <button id="theme" type="button" hidden></button><a href="#home">{%span|回到顶部|Back to top%}</a></div>
+  <div><a href="https://github.com/YOUNG7788-WEB" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/lite.html">{%span|纯文字目录|Text-only%}</a><a href="/feed.xml">RSS</a>
+  <a href="#home">{%span|回到顶部|Back to top%}</a></div>
 </footer>
 <dialog id="note-dialog" aria-labelledby="preview-title"><header><output id="preview-position"></output><button type="button" id="preview-close" autofocus>{%span|关闭|Close%}</button></header>
-<img id="preview-image" src="{{preview_cover}}" loading="lazy" width="960" height="640" sizes="{{preview_sizes}}" alt=""><div class="dialog-text"><p id="preview-meta"></p><h2 id="preview-title"></h2><p id="preview-summary"></p><a id="preview-read" href="/lite.html">{%span|阅读全文|Read article%}</a></div>
+<div class="preview-media"><img id="preview-image" src="{{preview_cover}}" loading="lazy" width="960" height="640" sizes="{{preview_sizes}}" alt=""></div><div class="dialog-text"><p id="preview-meta"></p><h2 id="preview-title"></h2><p id="preview-summary"></p><a id="preview-read" href="/lite.html">{%span|阅读全文|Read article%}{{arrow}}</a></div>
 <footer><button type="button" id="preview-previous">{%span|上一篇|Previous%}</button><button type="button" id="preview-next">{%span|下一篇|Next%}</button></footer></dialog>
 <script>{{js}}</script></body></html>

@@ -31,10 +31,10 @@ def note_entry(item, category):
     title, summary = item['title'], item['summary']
     keywords = escape(' '.join([*title.values(), *summary.values(), category['zh'], category['en']]), quote=True)
     return f'''<article class="note-card" data-id="{ident}" data-category="{category['id']}" data-search="{keywords}">
-      <a href="{link(ident)}"><img {cover_sources(ident, '(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw')} width="960" height="640" loading="lazy" decoding="async" alt="">
+      <a href="{link(ident)}"><div class="card-media"><img {cover_sources(ident, '(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw')} width="960" height="640" loading="lazy" decoding="async" alt=""></div>
       <div class="note-info"><div class="byline">{tr('span', category['zh'], category['en'], 'class="cat"')}<time datetime="{item['date']}">{item['date']}</time></div>
       {tr('h3', title['zh'], title['en'])}{tr('p', summary['zh'], summary['en'], 'class="row-summary"')}</div></a>
-      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog">{tr('span','速览','Preview')}</button></article>'''
+      <div class="note-actions"><button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog">{tr('span','速览','Preview')}</button></div></article>'''
 
 
 def render(data, root, out):
@@ -63,7 +63,7 @@ def render(data, root, out):
     for ident, zh, en, desc, desc_en in projects:
         sizes = "(max-width: 700px) 92vw, 29vw"
         work.append(f'''<li class="project"><a href="{link(ident)}">
-        <img {cover_sources(ident, sizes)} width="960" height="640" loading="lazy" decoding="async" alt="">
+        <div class="card-media"><img {cover_sources(ident, sizes)} width="960" height="640" loading="lazy" decoding="async" alt=""></div>
         <div class="project-copy"><h3>{tr('span', zh, en)}</h3>{tr('p', desc, desc_en)}
         <span class="project-more">{tr('span','查看项目','View project')}{ARROW}</span></div></a></li>''')
     experience = []
@@ -77,9 +77,9 @@ def render(data, root, out):
         {tr('p',item['summary']['zh'],item['summary']['en'])}</div>
         {ARROW}</a></li>''')
     mail = escape(data['site']['contact']['zh'], quote=True)
-    template = (root/'scripts/portfolio.html').read_text()
-    css = (root/'scripts/editorial.css').read_text()
-    js = '\n'.join((root/'scripts'/name).read_text() for name in [
+    template = (root/'scripts/portfolio.html').read_text(encoding='utf-8')
+    css = (root/'scripts/type.css').read_text(encoding='utf-8') + '\n' + (root/'scripts/editorial.css').read_text(encoding='utf-8')
+    js = '\n'.join((root/'scripts'/name).read_text(encoding='utf-8') for name in [
         'editorial.js', 'note_preview.js', 'portfolio.js',
     ])
     template = re.sub(r'\{%([^|]+)\|([^|]+)\|(.+?)%\}', lambda m: tr(*m.groups()), template)
@@ -88,8 +88,8 @@ def render(data, root, out):
                  preview_cover='/' + cover_files('vps-review')[0],
                  arrow=ARROW, search_icon=SEARCH)
     html = re.sub(r'\{\{(\w+)\}\}',lambda m: slots[m[1]],template)
-    (out/'index.html').write_text(html)
-    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#a34529"/><path d="M13 15h10l10 16 10-16h10L38 40v12H28V40z" fill="#fff"/><circle cx="51" cy="48" r="4" fill="#fff"/></svg>')
+    (out/'index.html').write_text(html, encoding='utf-8')
+    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#a34529"/><path d="M13 15h10l10 16 10-16h10L38 40v12H28V40z" fill="#fff"/><circle cx="51" cy="48" r="4" fill="#fff"/></svg>', encoding='utf-8')
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
     origin = 'https://young7788-web.github.io'
