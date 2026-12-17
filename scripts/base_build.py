@@ -156,6 +156,8 @@ def render_article(item, language):
     summary = item['summary'][language]
     text = item['body'][language]
     body, toc = markdown(text, label('复制', 'Copy'))
+    if item['id'] == 'contact-me':
+        body += '<p>'+label('AI 助理邮箱：', 'AI assistant email: ')+'<a href="mailto:joe.zhang@dotmail.com">joe.zhang@dotmail.com</a></p>'
     toc_links = ''.join(f'<a href="#{ident}">{escape(name)}</a>' for ident, name in toc)
 
     contents = ''
@@ -246,7 +248,7 @@ for lang, prefix in [('zh', ''), ('en', 'en/')]:
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>{lite_css}</style></head>
 <body><header><nav aria-label="{brand}"><a href="{home}">{back}</a><a href="{alternate}" lang="{other_lang}">{switch_label}</a></nav>
 <h1>{title}</h1></header><div class="layout"><aside><nav aria-label="{topic_label}">{links}</nav></aside>
-<main>{"".join(sections)}</main></div><footer><a href="{home}">{brand}</a><a href="mailto:{email}">{email}</a></footer></body></html>"""
+<main>{"".join(sections)}</main></div><footer><a href="{home}">{brand}</a><a href="mailto:{email}">{email}</a><a href="mailto:joe.zhang@dotmail.com">{("AI assistant" if english else "AI 助理")} · joe.zhang@dotmail.com</a></footer></body></html>"""
     write(path, lite)
     if not english:
         lite_bytes = len(lite.encode())

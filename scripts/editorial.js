@@ -18,12 +18,13 @@
   const stories = new Map();
   let hintRequest, searchTimer, revision = 0;
   const normalize = text => text.toLowerCase().replace(/\s+/gu, ' ').trim();
-  try {
-    root.classList.toggle('dark', localStorage.getItem('young-theme') === 'dark');
-  } catch {}
+  const scheme = matchMedia('(prefers-color-scheme: dark)');
+  let pref; try { pref = localStorage.getItem('young-theme'); } catch {}
+  root.classList.toggle('dark', pref ? pref === 'dark' : scheme.matches);
+  scheme.addEventListener('change', e => { if (!pref) { root.classList.toggle('dark', e.matches); themeLabel(); } });
   function syncThemeMeta() {
     const dark = root.classList.contains('dark');
-    one('meta[name="theme-color"]')?.setAttribute('content', dark ? '#161513' : '#faf8f4');
+    one('meta[name="theme-color"]')?.setAttribute('content', dark ? '#131c24' : '#f7f6ef');
   }
   function themeLabel() {
     const dark = root.classList.contains('dark');
@@ -51,14 +52,15 @@
   }
   function translate() {
     root.lang = lang === 'en' ? 'en' : 'zh-CN';
+    one('#second-title').lang = lang === 'en' ? 'zh-CN' : 'en';
     all('[data-zh][data-en]').forEach(node => {node.textContent = node.dataset[lang]});
     all('a[href]').forEach(anchor => {
       const path = anchor.getAttribute('href');
-      if (/^\/(?:en\/)?(?:posts\/[a-z0-9-]+\.html|lite\.html)$/.test(path)) {
+      if (/^\/(?:en\/)?(?:posts\/[a-z0-9-]+\.html|lite\.html)(?:#[a-z0-9-]+)?$/.test(path)) {
         anchor.setAttribute('href', (lang === 'en' ? '/en' : '') + path.replace(/^\/en\//, '/'));
       }
     });
-    document.title = lang === 'en' ? 'Young · Personal website' : 'Young · 个人网站';
+    document.title = lang === 'en' ? 'Night Flight · Young' : '夜航手记 · Young';
     one('#mainnav').setAttribute('aria-label', lang === 'en' ? 'Navigation' : '导航');
     one('#language').textContent = lang === 'en' ? '中文' : 'EN';
     one('#language').setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
@@ -69,7 +71,7 @@
     display();
   }
   theme.addEventListener('click', () => {
-    const dark = root.classList.toggle('dark');
+    const dark = root.classList.toggle('dark'); pref = dark ? 'dark' : 'light';
     try { localStorage.setItem('young-theme', dark ? 'dark' : 'light'); } catch {}
     themeLabel();
   });

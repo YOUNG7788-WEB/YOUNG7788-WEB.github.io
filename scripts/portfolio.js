@@ -1,20 +1,5 @@
 (() => {
-  const portrait = document.querySelector('.portrait');
-  const photo = portrait.querySelector('.portrait-frame');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-
-  function ripple(event) {
-    if (reduced.matches) return;
-    const rect = photo.getBoundingClientRect();
-    photo.style.setProperty('--x', (event.clientX - rect.left) + 'px');
-    photo.style.setProperty('--y', (event.clientY - rect.top) + 'px');
-    portrait.classList.add('is-exploring');
-  }
-  photo.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') ripple(event); });
-  photo.addEventListener('pointerdown', event => { if (event.pointerType === 'touch') ripple(event); });
-  photo.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') portrait.classList.remove('is-exploring'); });
-  photo.addEventListener('animationend', () => portrait.classList.remove('is-exploring'));
-
   const stage = document.querySelector('.badge-stage');
   const badge = stage.querySelector('.contact-badge');
   stage.hidden = false;

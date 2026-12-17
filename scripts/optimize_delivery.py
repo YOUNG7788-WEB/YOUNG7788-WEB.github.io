@@ -26,16 +26,16 @@ def optimize(data,out,source_root=None):
  html=(out/'index.html').read_text()
  portraits = root/'assets/portrait'
  budget.update(
-  design='Young · Portfolio and writing',
+  design='Night Flight · Independent journal',
   homepage_required_html_bytes=len(html.encode()),
   homepage_gzip_bytes_for_comparison=len(gzip.compress(html.encode())),
   responsive_covers=reports, external_runtime_dependencies=0, homepage_eager_images=1,
-  homepage_image_bytes=(portraits/'young-540.webp').stat().st_size,
-  homepage_large_image_bytes=(portraits/'young-1080.webp').stat().st_size,
+  homepage_image_bytes=(root/cover_files('night-video')[0]).stat().st_size,
+  homepage_large_image_bytes=(root/cover_files('night-video')[1]).stat().st_size,
   delivery_notes=[
    'HTML contains all article titles and summaries; article bodies are static HTML.',
    'System fonts and no external font or script CDN.',
-   'The hero uses one responsive WebP portrait. Project, article and contact images load lazily.',
+   'The hero presents one responsive WebP film illustration. Project, article and contact images load lazily.',
    'Covers offer 960w and 1536w WebP; localized titles remain in HTML.',
    'No mainland availability assertion without actual mainland-node evidence.',
   ],

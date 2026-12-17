@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-gpxVB3v8zwD/IB0Ds2VdsBH+L87imOmj2pwnHl7ZovQ=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#faf8f4"><meta name="description" content="Young 的个人网站。这里有电气工程学习、AI 实践、项目和文章。">
-<title>Young · 个人网站</title><link rel="canonical" href="https://young7788-web.github.io/">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-AkIWJhDp5qHQwbAi7da4J0nn95lY4Xp9gAuO+2cvOvo=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f6ef"><meta name="description" content="Young 的个人网站。这里有电气工程学习、AI 实践、项目和文章。">
+<title>夜航手记 · Young</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
-<meta property="og:title" content="Young · 个人网站"><meta property="og:description" content="电气工程、AI 实践、项目和文章。">
-<meta property="og:image" content="https://young7788-web.github.io/assets/portrait/young-540.webp">
+<meta property="og:title" content="夜航手记 · Night Flight"><meta property="og:description" content="电气工程、AI 实践、项目和文章。">
+<meta property="og:image" content="https://young7788-web.github.io/assets/night-prints/paper-20261212/night-video-960.webp">
 <style>@font-face {
   font-family: "Instrument Serif";
   src: url("/assets/type/instrument-serif-regular.woff2") format("woff2");
@@ -804,12 +804,63 @@ button { cursor: pointer; }
 }
 
 .note-card[data-id="google-cloud-vps"] img { object-fit: contain; background: #fff0d5; }
+
+/* Night Flight: a field journal, with an illustrated screening programme. */
+:root{--paper:#f7f6ef;--ink:#172830;--muted:#43545a;--surface:#edece3;--panel:#e8e7df;--card:#fffef8;--rule:#c0c2b8;--rule-strong:#858f8c;--accent:#8d3325;--accent-hover:#652319;--accent-soft:#eaddd2;--glass-bg:var(--paper);--glass-edge:transparent;--gutter:clamp(1rem,5vw,5rem);--folio-type:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+:root.dark{--paper:#131c24;--ink:#faf6e9;--muted:#b8c5c3;--surface:#1c2932;--panel:#29353b;--card:#23313a;--rule:#485957;--rule-strong:#82918c;--accent:#f3aa89;--accent-hover:#ffcfad;--accent-soft:#3b302e;--glass-bg:var(--paper);--glass-edge:transparent}
+@media(prefers-color-scheme:dark){:root:not(.js){color-scheme:dark;--paper:#131c24;--ink:#faf6e9;--muted:#b8c5c3;--surface:#1c2932;--panel:#29353b;--card:#23313a;--rule:#485957;--rule-strong:#82918c;--accent:#f3aa89;--accent-hover:#ffcfad;--accent-soft:#3b302e}}
+.frame{width:min(calc(100% - max(var(--gutter),env(safe-area-inset-left)) - max(var(--gutter),env(safe-area-inset-right))),76rem)}
+.mast-wrap{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.mast{min-height:4.25rem}.mast .brand{font-size:2.35rem}.mast-actions .glass-pill{border-radius:.4rem;background:transparent;box-shadow:none;font-size:.9rem;min-width:2.75rem}
+#mainnav a{font-size:.95rem;border-radius:.3rem}#mainnav a[aria-current=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:.14em;text-underline-offset:.38em;background:none}
+.hero{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);align-items:center;gap:clamp(2rem,5vw,6.2rem);padding-block:clamp(2.8rem,6vw,6.5rem) clamp(3rem,5vw,5rem)}
+.hero-copy{min-width:0;padding:0;animation:none}.hero-copy .flight-eyebrow{color:var(--accent);font:650 .93rem/1.5 var(--sans);display:flex;align-items:center;gap:.55rem;letter-spacing:.02em}
+.route-mark{font-family:var(--folio-type);font-size:1.1rem}.hero h1{font:600 clamp(2.7rem,5vw,4.65rem)/1.22 "Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;letter-spacing:.025em;margin:.85rem 0 0}
+.hero-copy .hero-signature{font:italic 400 clamp(2.55rem,5vw,4.6rem)/.97 var(--display);letter-spacing:-.045em;color:var(--muted);margin:.08rem 0 0}.hero-signature span{color:var(--accent)}
+.hero-copy .hero-signature+p{font-size:clamp(1.02rem,1.35vw,1.2rem);max-width:29em;line-height:1.85;margin-top:1.65rem;color:var(--ink)}
+.hero-links{margin-top:1.45rem;gap:.6rem 1.3rem}.hero-links a{flex:none;min-height:2.75rem;border-radius:.25rem;transition:color .16s;background:none;color:var(--ink);padding:.35rem 0;border:none}
+.hero-links .action{color:var(--accent);font-weight:700;box-shadow:none}.hero-links a:hover,.hero-links .action:hover,:root.dark .hero-links .action,:root.dark .hero-links .action:hover{background:none;color:var(--accent);transform:none;text-decoration:underline;text-underline-offset:.35em}
+.hero-links .action-ghost{color:var(--muted);font-weight:450}
+.feature-print{min-width:0}.feature-link{display:block;text-decoration:none;color:var(--ink)}.feature-image{background:var(--panel);border:1px solid var(--rule);overflow:hidden;border-radius:.2rem}
+.feature-image img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:contain}
+.feature-caption{display:flex;justify-content:space-between;align-items:center;gap:.65rem;margin-top:.85rem}
+.feature-kicker{font:600 .82rem/1.5 var(--folio-type),var(--sans);color:var(--muted);letter-spacing:.09em;font-variant-numeric:tabular-nums}.feature-caption h2{font:600 clamp(1.32rem,2vw,1.85rem)/1.38 var(--sans);margin:.22rem 0;color:var(--ink)}
+.feature-play{height:2.75rem;width:2.75rem;display:grid;place-items:center;flex:none;border:1px solid var(--rule-strong);border-radius:50%;font-size:1.25rem;color:var(--accent)}
+.feature-link:is(:hover,:focus-visible) h2{text-decoration:underline;text-decoration-thickness:.06em}.feature-print figcaption{font-size:.95rem;line-height:1.65;color:var(--muted);max-width:46em}
+.section{padding-block:clamp(2.55rem,5vw,4.8rem);border-top:1px solid var(--rule-strong)}
+.section h2,.contact h2{font:600 clamp(1.7rem,3.4vw,2.8rem)/1.25 var(--sans);letter-spacing:-.025em}.folio{display:inline-block;color:var(--accent);font:550 .86rem/1.5 var(--folio-type);margin-right:.85rem;vertical-align:middle;letter-spacing:.045em;font-variant-numeric:tabular-nums}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.6vw,2.35rem);margin-top:1.65rem}.project,.note-card,.project:hover,.note-card:hover{border:0;border-radius:0;box-shadow:none;transform:none;background:none}
+.project .card-media,.article-list.archive .card-media{border:1px solid var(--rule);border-radius:.15rem}.project-copy,.article-list.archive .note-info{padding:.8rem 0 0}.project p,.experience p,.row-summary{font-size:1rem}.project-more{color:var(--accent);padding-top:.4rem}
+.article-list.archive{gap:2.3rem 1.65rem}.article-list.archive .note-actions{padding:.4rem 0 0}.note-preview,.filters button,.modes button{min-width:2.75rem;min-height:2.75rem}
+.filters button{border:0;background:transparent;border-radius:.25rem;padding:.25rem .65rem;box-shadow:none;font-size:.92rem}.filters button[aria-pressed=true]{color:var(--ink);background:var(--surface);text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.29em}.modes,.modes button{border-radius:.35rem}.modes button{font-size:.87rem}
+.byline,.experience-topic{font-size:.89rem}.note-preview{border-color:transparent;background:none;color:var(--accent);padding-inline:.1rem;font-size:.9rem}.note-preview:hover{background:none;text-decoration:underline;border-color:transparent}
+#search::placeholder{opacity:1}#result-count,#preview-meta,.project-more,.site-footer div,.badge-caption{font-size:.9rem}
+.contact{background:#213037;color:#fffaf0;border-top:1px solid var(--rule-strong)}.contact::before,.contact::after{content:none!important;animation:none!important}
+.contact h2 .folio{color:#f3aa89}.contact-copy>p{color:#d9ded8}.contact .dotmail-line{display:flex;flex-wrap:wrap;align-items:center;gap:0 .75rem;margin:.25rem 0;font-size:.96rem;color:#e0e8e2}.dotmail-line a{display:inline-flex;align-items:center;min-height:2.75rem;color:#fffaf0}.contact .copy-status{color:#ffd1b5}.badge-caption{color:#e0e8e2}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#note-dialog button:disabled{opacity:1}
+@media(max-width:760px){
+ .mast{min-height:3.6rem}.hero{grid-template-columns:minmax(0,1fr);padding-block:2rem 2.4rem;gap:1.8rem}
+ .hero h1{font-size:clamp(2.65rem,10.2vw,4.2rem)}.hero-copy .hero-signature{font-size:clamp(2.5rem,10vw,4.1rem)}
+ .hero-copy .hero-signature+p{margin-top:1rem}.hero-links{margin-top:.75rem}.feature-caption{margin-top:.55rem}
+ .projects{grid-template-columns:minmax(0,1fr);gap:0}.project{border-top:1px solid var(--rule);padding-block:1.05rem}
+ .project a{display:grid;grid-template-columns:clamp(5.25rem,23vw,8.5rem) 1fr;gap:1rem;align-items:start}.project-copy{padding:0}.project .card-media{margin-top:.15rem}
+ .project h3{font-size:1.16rem}.project p,.project-more{margin-top:.18rem}.journal-controls .filters{display:flex;max-width:100%;flex-wrap:wrap;overflow:visible;gap:.1rem .25rem}.filters button{font-size:.91rem}
+ .folio{margin-right:.55rem}.article-list.archive .note-actions{padding-top:0}.site-footer{padding-bottom:max(1.2rem,env(safe-area-inset-bottom))}}
+@media(max-width:420px){#mainnav{justify-content:space-between;gap:0}#mainnav a{font-size:.89rem;padding-inline:.25rem;min-width:2.75rem;justify-content:center}.hero-links{gap:.5rem 1.05rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+.hero-signature i{color:inherit;font-style:inherit}
+html:lang(en) .hero h1{font:400 clamp(3.5rem,6.6vw,6rem)/1 var(--display);letter-spacing:-.03em}
+html:lang(en) .hero-signature{font:600 clamp(1.65rem,3vw,2.75rem)/1.4 "Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.04em}
+html:lang(en) .hero-signature>span{display:none}
+@media(max-width:760px){html:lang(en) .hero h1{font-size:clamp(3.2rem,13vw,4.8rem)}}
 </style></head>
 <body id="home">
 <a class="skip" href="#main"><span data-zh="跳到正文" data-en="Skip to content" >跳到正文</span></a>
 <div class="mast-wrap">
   <header class="mast frame"><a class="brand" href="#home" aria-label="Young">Young<span aria-hidden="true">.</span></a>
-    <nav id="mainnav" aria-label="主导航"><a data-zh="项目" data-en="Work" href="#work">项目</a><a data-zh="经历" data-en="Experience" href="#experience">经历</a><a data-zh="文章" data-en="Writing" href="#writing">文章</a><a data-zh="联系" data-en="Contact" href="#about">联系</a></nav>
+    <nav id="mainnav" aria-label="主导航"><a data-zh="工作台" data-en="Work" href="#work">工作台</a><a data-zh="记录" data-en="Notes" href="#experience">记录</a><a data-zh="文章" data-en="Writing" href="#writing">文章</a><a data-zh="联系" data-en="Contact" href="#about">联系</a></nav>
     <div class="mast-actions">
       <button id="theme" class="glass-pill" type="button" hidden></button>
       <button id="language" class="language glass-pill" type="button" hidden>EN</button>
@@ -819,25 +870,22 @@ button { cursor: pointer; }
 <main id="main" tabindex="-1">
 <section class="hero frame" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p data-zh="你好，我是" data-en="Hi, I’m" >你好，我是</p>
-    <h1 id="hero-title">Young<span>.</span></h1>
-    <p data-zh="我学电气工程，课余折腾 AI、搭网站、剪视频。这里记录我做过的项目，和一路踩过的坑。" data-en="I study electrical engineering, experiment with AI, build websites and edit films. I write about what worked and what tripped me up." >我学电气工程，课余折腾 AI、搭网站、剪视频。这里记录我做过的项目，和一路踩过的坑。</p>
-    <div class="hero-links">
-      <a class="action" href="#writing"><span data-zh="读文章" data-en="Read articles" >读文章</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-      <a class="action-ghost" href="#work"><span data-zh="查看项目" data-en="View work" >查看项目</span></a>
-    </div>
+    <p class="flight-eyebrow"><span class="route-mark" aria-hidden="true">↗</span> <span data-zh="Young 的个人刊物" data-en="A journal by Young" >Young 的个人刊物</span></p>
+    <h1 id="hero-title" data-zh="夜航手记" data-en="Night Flight">夜航手记</h1>
+    <p class="hero-signature"><i id="second-title" lang="en" data-zh="Night Flight" data-en="夜航手记">Night Flight</i><span aria-hidden="true">.</span></p>
+    <p data-zh="我是 Young。我学电气工程，也剪片、搭站。这里留下的，是作品和做它们时没舍得丢的笔记。" data-en="I’m Young. I study electrical engineering, cut films and build websites. These are the things I’ve made and the notes I kept along the way." >我是 Young。我学电气工程，也剪片、搭站。这里留下的，是作品和做它们时没舍得丢的笔记。</p>
+    <div class="hero-links"><a class="action" href="#writing"><span data-zh="翻阅手记" data-en="Read the journal" >翻阅手记</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="action-ghost" href="/lite.html"><span data-zh="纯文字版" data-en="Text-only edition" >纯文字版</span></a></div>
   </div>
-  <figure class="portrait">
-    <div class="portrait-frame">
-      <svg class="signal" viewBox="0 0 600 160" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-        <path d="M0 80 c33 -90 67 -90 100 0 s67 90 100 0 c33 -90 67 -90 100 0 s67 90 100 0 c33 -90 67 -90 100 0 s67 90 100 0"/>
-      </svg>
-      <img class="portrait-base" src="/assets/portrait/young-wide-768.webp" srcset="/assets/portrait/young-wide-768.webp 768w, /assets/portrait/young-wide-1440.webp 1440w" sizes="(max-width: 700px) 115vw, 58vw" width="768" height="432" fetchpriority="high" alt="Young 的肖像" data-zh-alt="Young 的肖像" data-en-alt="Portrait of Young">
-    </div>
+  <figure class="feature-print">
+    <a href="/posts/night-video.html#watch" class="feature-link">
+      <div class="feature-image"><img src="/assets/night-prints/paper-20261212/night-video-960.webp" srcset="/assets/night-prints/paper-20261212/night-video-960.webp 960w, /assets/night-prints/paper-20261212/night-video-1536.webp 1536w" sizes="(max-width: 760px) 92vw, 52vw" alt="" width="960" height="640" fetchpriority="high"></div>
+      <div class="feature-caption"><div><p class="feature-kicker"><span data-zh="放映室" data-en="Screening room" >放映室</span><span aria-hidden="true"> / </span><span>14:15</span></p><h2><span data-zh="追夜 · 世界亮灯了" data-en="Chasing the Night" >追夜 · 世界亮灯了</span></h2></div><span class="feature-play" aria-hidden="true">▷</span></div>
+    </a>
+    <figcaption><span data-zh="巴黎、伦敦、纽约、东京、上海。跟着五座城市，一路看灯亮起来。" data-en="From Paris to Shanghai, watch the lights come on across five cities." >巴黎、伦敦、纽约、东京、上海。跟着五座城市，一路看灯亮起来。</span></figcaption>
   </figure>
 </section>
 <section class="work frame section" id="work" aria-labelledby="work-title">
-  <h2 id="work-title"><span data-zh="项目" data-en="Work" >项目</span></h2>
+  <h2 id="work-title"><span aria-hidden="true" class="folio">01 /</span><span data-zh="工作台" data-en="Workbench" >工作台</span></h2>
   <ul class="projects" id="explore"><li class="project"><a href="/posts/website-build.html">
         <div class="card-media"><img src="/assets/night-prints/paper-20261212/website-build-960.webp" srcset="/assets/night-prints/paper-20261212/website-build-960.webp 960w, /assets/night-prints/paper-20261212/website-build-1536.webp 1536w" sizes="(max-width: 700px) 92vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt=""></div>
         <div class="project-copy"><h3><span data-zh="个人网站" data-en="Personal website" >个人网站</span></h3><p data-zh="从建站到改版，我把写过的文章和做过的项目整理到一个地方。" data-en="Building and revising a home for my writing and projects." >从建站到改版，我把写过的文章和做过的项目整理到一个地方。</p>
@@ -850,7 +898,7 @@ button { cursor: pointer; }
         <span class="project-more"><span data-zh="查看项目" data-en="View project" >查看项目</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></a></li></ul>
 </section>
 <section class="experience frame section" id="experience" aria-labelledby="experience-title">
-  <h2 id="experience-title"><span data-zh="经历" data-en="Experience" >经历</span></h2>
+  <h2 id="experience-title"><span aria-hidden="true" class="folio">02 /</span><span data-zh="沿途记录" data-en="Field notes" >沿途记录</span></h2>
   <ul><li><a href="/posts/engineering-study.html">
         <span data-zh="电气工程学习" data-en="Electrical engineering" class="experience-topic">电气工程学习</span>
         <div><h3 data-zh="错两遍，再算给自己看" data-en="I got it wrong twice" >错两遍，再算给自己看</h3>
@@ -867,7 +915,7 @@ button { cursor: pointer; }
 </section>
 <section class="journal frame section" id="writing" aria-labelledby="journal-title">
   <div class="journal-heading" id="collection">
-    <h2 id="journal-title"><span data-zh="文章" data-en="Writing" >文章</span></h2>
+    <h2 id="journal-title"><span aria-hidden="true" class="folio">03 /</span><span data-zh="文章索引" data-en="Article index" >文章索引</span></h2>
     <label class="search-label" for="search" hidden><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.75" cy="10.75" r="5.75"/><path d="m15 15 4.5 4.5"/></svg><span class="visually-hidden"><span data-zh="搜索文章" data-en="Search articles" >搜索文章</span></span>
       <input type="search" id="search" placeholder="搜索文章"></label>
   </div>
@@ -878,10 +926,10 @@ button { cursor: pointer; }
       <button type="button" data-view="list" aria-pressed="false"><span data-zh="列表" data-en="List" >列表</span></button>
     </div>
   </div>
-  <div id="article-list" class="article-list archive"><article class="note-card" data-id="google-cloud-vps" data-category="study_review" data-search="Google Cloud 的「永久免费 VPS」，我搭完算了笔账 I tried Google Cloud’s “forever free” VPS. Then I did the math. 用中行万事达借记卡开通试用后，我在俄勒冈和东京各搭了一台 VPS。最后删了东京，留下美国这台，连 IP 都没换。 I tried Oregon and Tokyo, kept one VM, and timed the same 500 KB download before and after switching protocols. 学习复盘 Study Review">
+  <div id="article-list" class="article-list archive"><article class="note-card" data-id="google-cloud-vps" data-category="study_review" data-search="Google Cloud 的「永久免费 VPS」，我搭完算了笔账 I tried Google Cloud’s “forever free” VPS. Then I did the math. 记录我怎样比较试用与长期成本，以及如何判断远程服务是临时掉线还是持续不可用。 How I compared trial and ongoing costs, and distinguished a temporary interruption from an ongoing outage. 学习复盘 Study Review">
       <a href="/posts/google-cloud-vps.html"><div class="card-media"><img src="/assets/night-prints/paper-20261212/google-cloud-vps-960.webp" srcset="/assets/night-prints/paper-20261212/google-cloud-vps-960.webp 960w, /assets/night-prints/paper-20261212/google-cloud-vps-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt=""></div>
       <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-12-13">2026-12-13</time></div>
-      <h3 data-zh="Google Cloud 的「永久免费 VPS」，我搭完算了笔账" data-en="I tried Google Cloud’s “forever free” VPS. Then I did the math." >Google Cloud 的「永久免费 VPS」，我搭完算了笔账</h3><p data-zh="用中行万事达借记卡开通试用后，我在俄勒冈和东京各搭了一台 VPS。最后删了东京，留下美国这台，连 IP 都没换。" data-en="I tried Oregon and Tokyo, kept one VM, and timed the same 500 KB download before and after switching protocols." class="row-summary">用中行万事达借记卡开通试用后，我在俄勒冈和东京各搭了一台 VPS。最后删了东京，留下美国这台，连 IP 都没换。</p></div></a>
+      <h3 data-zh="Google Cloud 的「永久免费 VPS」，我搭完算了笔账" data-en="I tried Google Cloud’s “forever free” VPS. Then I did the math." >Google Cloud 的「永久免费 VPS」，我搭完算了笔账</h3><p data-zh="记录我怎样比较试用与长期成本，以及如何判断远程服务是临时掉线还是持续不可用。" data-en="How I compared trial and ongoing costs, and distinguished a temporary interruption from an ongoing outage." class="row-summary">记录我怎样比较试用与长期成本，以及如何判断远程服务是临时掉线还是持续不可用。</p></div></a>
       <div class="note-actions"><button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></div></article><article class="note-card" data-id="engineering-study" data-category="study_feelings" data-search="错两遍，再算给自己看 I got it wrong twice 从分部积分到逆矩阵，我给自己留了一步复核。 From integration by parts to matrix inverses, I leave a step for checking. 学习感受 Study Reflections">
       <a href="/posts/engineering-study.html"><div class="card-media"><img src="/assets/night-prints/paper-20261212/engineering-study-960.webp" srcset="/assets/night-prints/paper-20261212/engineering-study-960.webp 960w, /assets/night-prints/paper-20261212/engineering-study-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt=""></div>
       <div class="note-info"><div class="byline"><span data-zh="学习感受" data-en="Study Reflections" class="cat">学习感受</span><time datetime="2026-11-14">2026-11-14</time></div>
@@ -918,10 +966,10 @@ button { cursor: pointer; }
       <a href="/posts/study-rhythm.html"><div class="card-media"><img src="/assets/night-prints/paper-20261212/study-rhythm-960.webp" srcset="/assets/night-prints/paper-20261212/study-rhythm-960.webp 960w, /assets/night-prints/paper-20261212/study-rhythm-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt=""></div>
       <div class="note-info"><div class="byline"><span data-zh="学习感受" data-en="Study Reflections" class="cat">学习感受</span><time datetime="2026-11-14">2026-11-14</time></div>
       <h3 data-zh="跑慢了，也算出门了" data-en="A slow run still counts" >跑慢了，也算出门了</h3><p data-zh="把一天安排松一点，先做完最要紧的一两件事。" data-en="I make a little room in the day and start with the one or two things that matter." class="row-summary">把一天安排松一点，先做完最要紧的一两件事。</p></div></a>
-      <div class="note-actions"><button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></div></article><article class="note-card" data-id="vps-review" data-category="study_review" data-search="两台 VPS，从能连到能维护 Keeping two VPSs running 从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。 From choosing, deploying and backing up two machines to tracing a Windows connection problem on a Sydney node. 学习复盘 Study Review">
+      <div class="note-actions"><button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></div></article><article class="note-card" data-id="vps-review" data-category="study_review" data-search="两台 VPS，从能连到能维护 Keeping two VPSs running 记录我怎样比较试用与长期成本，以及如何判断远程服务是临时掉线还是持续不可用。 How I compared trial and ongoing costs, and distinguished a temporary interruption from an ongoing outage. 学习复盘 Study Review">
       <a href="/posts/vps-review.html"><div class="card-media"><img src="/assets/night-prints/paper-20261212/vps-review-960.webp" srcset="/assets/night-prints/paper-20261212/vps-review-960.webp 960w, /assets/night-prints/paper-20261212/vps-review-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt=""></div>
       <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-11-14">2026-11-14</time></div>
-      <h3 data-zh="两台 VPS，从能连到能维护" data-en="Keeping two VPSs running" >两台 VPS，从能连到能维护</h3><p data-zh="从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。" data-en="From choosing, deploying and backing up two machines to tracing a Windows connection problem on a Sydney node." class="row-summary">从选机、部署、备份到排错，再记一次悉尼节点的 Windows 连接问题。</p></div></a>
+      <h3 data-zh="两台 VPS，从能连到能维护" data-en="Keeping two VPSs running" >两台 VPS，从能连到能维护</h3><p data-zh="记录我怎样比较试用与长期成本，以及如何判断远程服务是临时掉线还是持续不可用。" data-en="How I compared trial and ongoing costs, and distinguished a temporary interruption from an ongoing outage." class="row-summary">记录我怎样比较试用与长期成本，以及如何判断远程服务是临时掉线还是持续不可用。</p></div></a>
       <div class="note-actions"><button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog"><span data-zh="速览" data-en="Preview" >速览</span></button></div></article><article class="note-card" data-id="touchpad-review" data-category="study_review" data-search="触控板的「正常」查到了哪一步 What did the touchpad’s status actually check? 设备状态写着正常，手指划过去，光标却纹丝不动。 The status said healthy. Moving a finger did nothing. 学习复盘 Study Review">
       <a href="/posts/touchpad-review.html"><div class="card-media"><img src="/assets/night-prints/paper-20261212/touchpad-review-960.webp" srcset="/assets/night-prints/paper-20261212/touchpad-review-960.webp 960w, /assets/night-prints/paper-20261212/touchpad-review-1536.webp 1536w" sizes="(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw" width="960" height="640" loading="lazy" decoding="async" alt=""></div>
       <div class="note-info"><div class="byline"><span data-zh="学习复盘" data-en="Study Review" class="cat">学习复盘</span><time datetime="2026-11-14">2026-11-14</time></div>
@@ -961,12 +1009,11 @@ button { cursor: pointer; }
 <section class="contact" id="about" aria-labelledby="about-title">
   <div class="frame contact-layout" id="contact">
     <div class="contact-copy">
-      <h2 id="about-title"><span data-zh="联系" data-en="Contact" >联系</span></h2>
+      <h2 id="about-title"><span aria-hidden="true" class="folio">04 /</span><span data-zh="联系" data-en="Contact" >联系</span></h2>
       <p data-zh="如果你也在做类似的项目，或者想聊某篇文章，欢迎写信给我。" data-en="If you’re working on something similar or want to talk about an article, I’d love to hear from you." >如果你也在做类似的项目，或者想聊某篇文章，欢迎写信给我。</p>
       <div class="email-row"><a id="contact-email" href="mailto:1809039935@qq.com">1809039935@qq.com</a>
         <button class="copy-email" type="button" hidden><span data-zh="复制邮箱" data-en="Copy email" >复制邮箱</span></button></div>
-      <p class="copy-status" role="status"></p>
-      <div class="email-row"><a href="mailto:joe.zhang@dotmail.com"><span data-zh="AI 助理邮箱" data-en="AI assistant email">AI 助理邮箱</span> · joe.zhang@dotmail.com</a></div>
+      <p class="dotmail-line"><span><span data-zh="AI 助理邮箱" data-en="AI assistant email" >AI 助理邮箱</span></span> <a href="mailto:joe.zhang@dotmail.com">joe.zhang@dotmail.com</a></p><p class="copy-status" role="status"></p>
       <a id="now" href="/posts/my-path.html"><span data-zh="我的学习记录" data-en="What I’m learning" >我的学习记录</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
     </div>
     <div class="badge-stage" hidden>
@@ -1015,12 +1062,13 @@ button { cursor: pointer; }
   const stories = new Map();
   let hintRequest, searchTimer, revision = 0;
   const normalize = text => text.toLowerCase().replace(/\s+/gu, ' ').trim();
-  try {
-    root.classList.toggle('dark', localStorage.getItem('young-theme') === 'dark');
-  } catch {}
+  const scheme = matchMedia('(prefers-color-scheme: dark)');
+  let pref; try { pref = localStorage.getItem('young-theme'); } catch {}
+  root.classList.toggle('dark', pref ? pref === 'dark' : scheme.matches);
+  scheme.addEventListener('change', e => { if (!pref) { root.classList.toggle('dark', e.matches); themeLabel(); } });
   function syncThemeMeta() {
     const dark = root.classList.contains('dark');
-    one('meta[name="theme-color"]')?.setAttribute('content', dark ? '#161513' : '#faf8f4');
+    one('meta[name="theme-color"]')?.setAttribute('content', dark ? '#131c24' : '#f7f6ef');
   }
   function themeLabel() {
     const dark = root.classList.contains('dark');
@@ -1048,14 +1096,15 @@ button { cursor: pointer; }
   }
   function translate() {
     root.lang = lang === 'en' ? 'en' : 'zh-CN';
+    one('#second-title').lang = lang === 'en' ? 'zh-CN' : 'en';
     all('[data-zh][data-en]').forEach(node => {node.textContent = node.dataset[lang]});
     all('a[href]').forEach(anchor => {
       const path = anchor.getAttribute('href');
-      if (/^\/(?:en\/)?(?:posts\/[a-z0-9-]+\.html|lite\.html)$/.test(path)) {
+      if (/^\/(?:en\/)?(?:posts\/[a-z0-9-]+\.html|lite\.html)(?:#[a-z0-9-]+)?$/.test(path)) {
         anchor.setAttribute('href', (lang === 'en' ? '/en' : '') + path.replace(/^\/en\//, '/'));
       }
     });
-    document.title = lang === 'en' ? 'Young · Personal website' : 'Young · 个人网站';
+    document.title = lang === 'en' ? 'Night Flight · Young' : '夜航手记 · Young';
     one('#mainnav').setAttribute('aria-label', lang === 'en' ? 'Navigation' : '导航');
     one('#language').textContent = lang === 'en' ? '中文' : 'EN';
     one('#language').setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');
@@ -1066,7 +1115,7 @@ button { cursor: pointer; }
     display();
   }
   theme.addEventListener('click', () => {
-    const dark = root.classList.toggle('dark');
+    const dark = root.classList.toggle('dark'); pref = dark ? 'dark' : 'light';
     try { localStorage.setItem('young-theme', dark ? 'dark' : 'light'); } catch {}
     themeLabel();
   });
@@ -1222,22 +1271,7 @@ button { cursor: pointer; }
 })();
 
 (() => {
-  const portrait = document.querySelector('.portrait');
-  const photo = portrait.querySelector('.portrait-frame');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-
-  function ripple(event) {
-    if (reduced.matches) return;
-    const rect = photo.getBoundingClientRect();
-    photo.style.setProperty('--x', (event.clientX - rect.left) + 'px');
-    photo.style.setProperty('--y', (event.clientY - rect.top) + 'px');
-    portrait.classList.add('is-exploring');
-  }
-  photo.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') ripple(event); });
-  photo.addEventListener('pointerdown', event => { if (event.pointerType === 'touch') ripple(event); });
-  photo.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') portrait.classList.remove('is-exploring'); });
-  photo.addEventListener('animationend', () => portrait.classList.remove('is-exploring'));
-
   const stage = document.querySelector('.badge-stage');
   const badge = stage.querySelector('.contact-badge');
   stage.hidden = false;
