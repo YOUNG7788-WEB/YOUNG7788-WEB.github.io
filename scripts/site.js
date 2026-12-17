@@ -1,14 +1,14 @@
 (() => {
 'use strict';
 const root=document.documentElement;
-const scheme=matchMedia('(prefers-color-scheme: dark)');let pref;try{pref=localStorage.getItem('young-theme')}catch{} root.classList.toggle('dark',pref?pref==='dark':scheme.matches);scheme.addEventListener('change',e=>{if(!pref){root.classList.toggle('dark',e.matches);updateTheme()}});
+try{if(localStorage.getItem('young-theme')==='dark')root.classList.add('dark')}catch{}
 const english=root.lang==='en';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 root.classList.add('js');
 const themeBtn=$('#theme');
 function updateTheme(){
   const dark=root.classList.contains('dark');
-  $('meta[name="theme-color"]')?.setAttribute('content',dark?'#131c24':'#f7f6ef');
+  $('meta[name="theme-color"]')?.setAttribute('content',dark?'#161513':'#faf8f4');
   if(themeBtn){
     themeBtn.hidden=false;
     themeBtn.textContent=english?(dark?'Light':'Dark'):(dark?'浅色':'深色');
@@ -18,7 +18,7 @@ function updateTheme(){
 }
 updateTheme();
 themeBtn?.addEventListener('click',()=>{
-  const dark=root.classList.toggle('dark');pref=dark?'dark':'light';
+  const dark=root.classList.toggle('dark');
   try{localStorage.setItem('young-theme',dark?'dark':'light')}catch{}
   updateTheme();
 });

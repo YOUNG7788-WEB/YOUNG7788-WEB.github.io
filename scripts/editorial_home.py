@@ -48,7 +48,7 @@ def render(data, root, out):
     filters = tr('button', '全部', 'All', 'type="button" data-filter="all" aria-pressed="true"')
     for cat in cats:
         filters += tr('button', cat['zh'], cat['en'], f'type="button" data-filter="{cat["id"]}" aria-pressed="false"')
-    sections = [('work', '工作台', 'Work'), ('experience', '记录', 'Notes'),
+    sections = [('work', '项目', 'Work'), ('experience', '经历', 'Experience'),
                 ('writing', '文章', 'Writing'), ('about', '联系', 'Contact')]
     nav = ''.join(tr('a', zh, en, f'href="#{ident}"') for ident, zh, en in sections)
     projects = [
