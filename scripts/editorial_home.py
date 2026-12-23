@@ -55,8 +55,8 @@ def render(data, root, out):
         <div class="pick-copy"><small>{tr('span',tag,tag_en)} <i aria-hidden="true">/</i> {n:02d}</small>{tr('h3',i['title']['zh'],i['title']['en'])}{tr('p',i['summary']['zh'],i['summary']['en'])}<span class="go" aria-hidden="true">↗</span></div></a></article>''')
     template=(root/'scripts/portfolio.html').read_text(encoding='utf-8')
     scripts=root/'scripts'
-    css='\n'.join((scripts/name).read_text(encoding='utf-8') for name in ('type.css','editorial.css'))+'\n'+(root/'assets/film/film.css').read_text(encoding='utf-8')
-    js='\n'.join((scripts/name).read_text(encoding='utf-8') for name in ('editorial.js','note_preview.js','portfolio.js'))+'\n'+(root/'assets/film/film.js').read_text(encoding='utf-8')
+    css='\n'.join((scripts/name).read_text(encoding='utf-8') for name in ('type.css','editorial.css','portrait.css'))+'\n'+(root/'assets/film/film.css').read_text(encoding='utf-8')
+    js='\n'.join((scripts/name).read_text(encoding='utf-8') for name in ('editorial.js','note_preview.js','portfolio.js','portrait.js'))+'\n'+(root/'assets/film/film.js').read_text(encoding='utf-8')
     template=re.sub(r'\{%([^|]+)\|([^|]+)\|(.+?)%\}',lambda m:tr(*m.groups()),template)
     slots=dict(css=css, js=js, entries=entries, count=str(len(journal)), filters=filters, work=''.join(features),
                mail=escape(data['site']['contact']['zh'],quote=True), arrow=ARROW, search_icon=SEARCH,

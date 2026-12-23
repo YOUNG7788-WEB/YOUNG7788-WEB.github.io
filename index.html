@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-s9IbRPbicfUoWJjQYxlPLbFpW8B43GmUuFTaYFZcXUY=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;sha256-Mi9nVmHhw4PmGSPXeH5/+f+zZ8jQwF5djzcdFfLIdw8=&#x27;; script-src-attr &#x27;none&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; frame-src &#x27;none&#x27;; worker-src &#x27;none&#x27;; manifest-src &#x27;self&#x27;; upgrade-insecure-requests"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f3eb"><meta name="description" content="Young 的工作手记。电气工程的错题、电脑上的实验，还有剪辑台前记下的事。">
 <title>Young · 工作手记</title><link rel="canonical" href="https://young7788-web.github.io/">
 <link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="Young · RSS" href="/feed.xml">
@@ -130,6 +130,31 @@ dialog button{min-height:44px;font-size:.9rem}dialog button:disabled{opacity:.45
  .hero.is-wide .film-unit>figcaption{width:min(100%,90rem);margin-inline:auto}
 }
 
+/* Portrait in light. Golden-section layout; the illustration is never stretched. */
+@media(min-width:43.01rem){.hero:not(.is-wide){grid-template-columns:minmax(0,1fr) minmax(0,1.618034fr)}}
+.hero:not(.is-wide) .film-mount{aspect-ratio:1.618034}
+.portrait-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;container-type:size}
+.portrait-layer[hidden]{display:none!important}
+#portrait-source{
+  position:absolute;
+  height:112%;width:auto;max-width:none;max-height:none;
+  left:61.8%;top:0;transform:translateX(-50%);
+  /* The edge of the illustration dissolves into the film field. */
+  clip-path:polygon(0% 100%,0% 63%,3% 60%,12% 58%,20% 56%,22% 52%,23% 48%,20% 44%,18% 40%,18% 33%,16% 29%,15% 24%,15% 21%,14% 18%,17% 15%,15% 13%,20% 11%,18% 10%,23% 8%,25% 6%,31% 5%,35% 4%,39% 4%,43% 2%,46% 5%,51% 3%,55% 5%,60% 5%,65% 6%,70% 7%,75% 10%,79% 12%,81% 15%,84% 19%,85% 24%,85% 28%,84% 31%,86% 33%,86% 37%,83% 42%,80% 44%,79% 46%,82% 49%,87% 52%,91% 55%,95% 58%,100% 62%,100% 100%);
+  mask-image:linear-gradient(to bottom,#000 0 83%,transparent 98%);
+  opacity:1;
+}
+#portrait-particles{position:absolute;width:100%;height:100%;inset:0;display:none}
+.portrait-layer.is-forming #portrait-particles{display:block}
+.portrait-layer.is-forming #portrait-source{opacity:0}
+.projection-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .7rem;justify-content:flex-end}
+.projection-actions #portrait-toggle[aria-pressed="true"]{text-decoration:underline;text-underline-offset:.24em}
+.projection-actions #portrait-replay:disabled{opacity:.55;cursor:default}
+@media(max-width:43rem){.hero:not(.is-wide) .film-mount{aspect-ratio:1.24}.hero:not(.is-wide) #portrait-source{left:59%;height:108%;top:0}}
+@media(max-width:43rem){.hero.is-wide #portrait-source{left:50%;height:100%;top:0}}
+@media(min-width:100rem){.hero.is-wide #portrait-source{left:67%}}
+@media(prefers-reduced-motion:reduce){#portrait-particles{display:none!important}.portrait-layer.is-forming #portrait-source{opacity:1!important}}
+
 /* Self-contained proof-strip controls. The host owns placement and dimensions. */
 [data-film-stage] {
   --film-1:#f8f2ec;--film-2:#d6a4a8;--film-3:#5e758e;--film-4:#171c24;
@@ -191,8 +216,8 @@ dialog button{min-height:44px;font-size:.9rem}dialog button:disabled{opacity:.45
 <p class="intro"><span data-zh="我读电气工程，也剪片子。这里放我算错过的电路、折腾过的服务器，还有剪片时舍不得删掉的几秒。" data-en="I study electrical engineering and edit films. These are my notes on circuits I got wrong, servers I’ve tinkered with, and a few seconds of footage I couldn’t bear to cut." >我读电气工程，也剪片子。这里放我算错过的电路、折腾过的服务器，还有剪片时舍不得删掉的几秒。</span></p>
 <a class="jump" href="#writing"><span data-zh="翻开文章目录" data-en="Browse the index" >翻开文章目录</span><span aria-hidden="true">↓</span></a>
 </div>
-<figure class="film-unit"><div class="film-mount"><div id="film-background" data-film-stage aria-hidden="true"></div></div>
-<figcaption><div class="strip-caption"><span><span data-zh="光色习作" data-en="Light studies" >光色习作</span></span><span class="projection-actions"><button id="widescreen" hidden type="button" aria-pressed="false" aria-controls="film-background"><span aria-hidden="true">⤢</span> <span id="widescreen-label" data-zh="全幅放映" data-en="Wide view">全幅放映</span></button></span></div><div data-film-controls></div></figcaption></figure>
+<figure class="film-unit"><div class="film-mount"><div id="film-background" data-film-stage aria-hidden="true"></div><div class="portrait-layer" id="portrait-layer" aria-hidden="true"><img id="portrait-source" src="/assets/portrait/scarf-illustration.webp" width="864" height="1536" alt="" decoding="async"><canvas id="portrait-particles"></canvas></div></div>
+<figcaption><div class="strip-caption"><span><span data-zh="光色习作" data-en="Light studies" >光色习作</span></span><span class="projection-actions"><button id="portrait-toggle" hidden type="button" aria-pressed="true" aria-controls="portrait-layer"><span data-zh="肖像" data-en="Portrait" >肖像</span></button><button id="portrait-replay" hidden type="button" aria-controls="portrait-layer"><span data-zh="重映" data-en="Replay" >重映</span></button><button id="widescreen" hidden type="button" aria-pressed="false" aria-controls="film-background"><span aria-hidden="true">⤢</span> <span id="widescreen-label" data-zh="全幅放映" data-en="Wide view">全幅放映</span></button></span></div><div data-film-controls></div></figcaption></figure>
 </section>
 <section id="projects" class="selection band frame" aria-labelledby="picks-title"><span class="anchor" id="work"></span><span class="anchor" id="explore"></span><span class="anchor" id="experience"></span>
 <div class="section-head"><h2 id="picks-title"><span data-zh="从这三篇读起" data-en="Three to start with" >从这三篇读起</span></h2></div>
@@ -548,6 +573,75 @@ dialog button{min-height:44px;font-size:.9rem}dialog button:disabled{opacity:.45
       status.textContent = english ? 'Email selected. You can copy it now.' : '已选中邮箱，可以手动复制。';
     }
   });
+})();
+
+(() => {
+  const layer=document.querySelector('#portrait-layer'),img=document.querySelector('#portrait-source');
+  if(!layer||!img)return;
+  const canvas=layer.querySelector('canvas'),toggle=document.querySelector('#portrait-toggle'),replay=document.querySelector('#portrait-replay');
+  const ctx=canvas.getContext('2d',{alpha:true}),motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const shape=[[0,100],[0,63],[3,60],[12,58],[20,56],[22,52],[23,48],[20,44],[18,40],[18,33],[16,29],[15,24],[15,21],[14,18],[17,15],[15,13],[20,11],[18,10],[23,8],[25,6],[31,5],[35,4],[39,4],[43,2],[46,5],[51,3],[55,5],[60,5],[65,6],[70,7],[75,10],[79,12],[81,15],[84,19],[85,24],[85,28],[84,31],[86,33],[86,37],[83,42],[80,44],[79,46],[82,49],[87,52],[91,55],[95,58],[100,62],[100,100]];
+  let points=[],frame=0,start=0,elapsed=0,visible=true,enabled=true,finished=true,paused=false;
+  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-clamp(x),3);
+  const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+  // A deterministic, stratified sample of the actual illustration; not generative facial replacement.
+  let seed=18731;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  function sample(){
+    if(points.length||!ctx)return;
+    const tmp=document.createElement('canvas');tmp.width=86;tmp.height=153;
+    const a=tmp.getContext('2d',{willReadFrequently:true});a.save();a.beginPath();
+    shape.forEach(([x,y],i)=>a[i?'lineTo':'moveTo'](x*.86,y*1.53));a.closePath();a.clip();a.drawImage(img,0,0,86,153);a.restore();
+    const pixels=a.getImageData(0,0,86,153).data;
+    seed=18731;
+    for(let y=0;y<153;y++)for(let x=0;x<86;x++){
+      const i=4*(y*86+x),alpha=pixels[i+3]/255;if(alpha<.5)continue;
+      const fx=(x+.5+(random()-.5)*.55)/86,fy=(y+.5+(random()-.5)*.55)/153;
+      const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+      points.push({x:fx,y:fy,c:'rgb('+r+','+g+','+b+')',angle:random()*Math.PI*2,dist:.12+random()*.51,
+        trail:random(),delay:.05+random()*.24,alpha:alpha*(1-smooth((fy-.83)/.17))});
+    }
+  }
+  function finish(){cancelAnimationFrame(frame);frame=0;finished=true;layer.classList.remove('is-forming');img.style.opacity='';replay.disabled=!enabled||motion.matches;ctx?.clearRect(0,0,canvas.width,canvas.height)}
+  function paint(t){
+    const rect=layer.getBoundingClientRect(),ir=img.getBoundingClientRect();if(!rect.width||!rect.height)return;
+    const d=window.devicePixelRatio||1,w=rect.width,h=rect.height;
+    const cw=Math.round(w*d),ch=Math.round(h*d);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+    ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+    const ix=ir.left-rect.left,iy=ir.top-rect.top,scale=ir.width/86;
+    const solid=smooth((t-2.0)/.85);img.style.opacity=String(solid);
+    for(const p of points){
+      const q=ease((t-p.delay*2.4)/2.2),rem=1-q;
+      const arc=p.angle+rem*(.55+p.trail*.8);
+      const x=ix+p.x*ir.width+Math.cos(arc)*p.dist*w*rem;
+      const y=iy+p.y*ir.height+Math.sin(arc)*p.dist*h*rem+(rem*.08*h);
+      const size=Math.max(.65,scale*(.40+.65*q))*(.78+p.trail*.44);
+      ctx.globalAlpha=clamp(p.alpha*smooth(t/.28)*(1-solid*.95)*(.45+.55*q));
+      ctx.fillStyle=p.c;ctx.fillRect(x-size/2,y-size/2,size,size);
+    }
+    ctx.globalAlpha=1;
+  }
+  function loop(now){frame=0;if(finished||!enabled||!visible||document.hidden||paused)return;
+    if(!start)start=now;const t=elapsed+(now-start)/1000;paint(t);
+    if(t>=2.9)finish();else frame=requestAnimationFrame(loop)
+  }
+  function suspend(){if(start){elapsed+=(performance.now()-start)/1000;start=0}cancelAnimationFrame(frame);frame=0}
+  function resume(){if(!frame&&!finished&&enabled&&visible&&!document.hidden&&!paused)frame=requestAnimationFrame(loop)}
+  function play(){
+    if(!enabled)return;
+    if(motion.matches||paused||!ctx||!img.complete||!img.naturalWidth){finish();return}
+    try{sample()}catch{finish();return}
+    if(!points.length){finish();return}
+    suspend();finished=false;elapsed=0;start=0;layer.classList.add('is-forming');img.style.opacity='0';paint(0);resume()
+  }
+  toggle.hidden=false;replay.hidden=false;
+  toggle.addEventListener('click',()=>{enabled=!enabled;layer.hidden=!enabled;toggle.setAttribute('aria-pressed',String(enabled));replay.disabled=!enabled||motion.matches;if(!enabled)finish();else if(!motion.matches)play()});
+  replay.addEventListener('click',()=>{if(enabled){if(paused&&!motion.matches)window.FilmBackground?.play();play()}});
+  window.addEventListener('filmchange',e=>{paused=e.detail.paused;if(paused){if(!finished&&elapsed===0&&!start)finish();else suspend()}else resume()});
+  document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume());
+  if('IntersectionObserver'in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;visible?resume():suspend()},{threshold:.02}).observe(layer);
+  motion.addEventListener?.('change',()=>{if(motion.matches)finish();replay.disabled=!enabled||motion.matches});
+  if(motion.matches)finish();else if(img.complete&&img.naturalWidth)play();else img.addEventListener('load',play,{once:true});
+  img.addEventListener('error',()=>{layer.hidden=true;toggle.hidden=true;replay.hidden=true;finish()},{once:true});
 })();
 
 /* Light studies. Rebuilt from measured display colours and moving contours.

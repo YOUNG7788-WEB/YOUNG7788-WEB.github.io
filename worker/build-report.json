@@ -1,7 +1,7 @@
 {
-  "bundled_runtime_files": 73,
+  "bundled_runtime_files": 74,
   "original_artwork_fallbacks": 306,
-  "worker_bytes": 1579727,
-  "worker_gzip_bytes": 515945,
+  "worker_bytes": 1863895,
+  "worker_gzip_bytes": 728212,
   "contains_authoring_json": false
 }

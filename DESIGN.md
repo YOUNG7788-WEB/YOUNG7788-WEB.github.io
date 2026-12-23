@@ -8,3 +8,14 @@
 - 19 套新画板为手绘几何构图与纸面纹理的自包含 SVG，不依赖远程图片、字体或素材库。原有 960/1536 WebP 网址兼容；SVG 为默认显示与完整封面链接。
 - 设计规范、来源与实际测试方法见 `scripts/design-review-20261224.md`；封面见 `scripts/print-edition-covers.md`。
 - 公开路径由 `python scripts/sync_site.py` 从模板、内容和组件生成，提交前再运行 `python scripts/sync_site.py --check` 和 `node scripts/test_secure_runtime.mjs`。保持 noindex 和 CSP、匿名学校信息、不在公开仓库存入私人信息。
+
+### Portrait in light
+The opening uses the previously selected scarf illustration, rather than a new
+face. The desktop copy-to-picture columns are 1:1.618034; the picture stage
+uses the same golden rectangle, with the portrait centred at 61.8%. Narrow
+screens recompose the image so the entire hairstyle and scarf stay legible.
+The first 2.9 seconds assemble deterministic, colour-sampled particles along
+curved paths, settling into the original illustration. A separate portrait
+toggle and replay preserve the ten existing film studies; motion preferences,
+pause, visibility and offscreen handling prevent unnecessary rendering. The
+source is a metadata-free WebP at its native dimensions, served locally.

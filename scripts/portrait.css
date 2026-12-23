@@ -1,0 +1,24 @@
+/* Portrait in light. Golden-section layout; the illustration is never stretched. */
+@media(min-width:43.01rem){.hero:not(.is-wide){grid-template-columns:minmax(0,1fr) minmax(0,1.618034fr)}}
+.hero:not(.is-wide) .film-mount{aspect-ratio:1.618034}
+.portrait-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;container-type:size}
+.portrait-layer[hidden]{display:none!important}
+#portrait-source{
+  position:absolute;
+  height:112%;width:auto;max-width:none;max-height:none;
+  left:61.8%;top:0;transform:translateX(-50%);
+  /* The edge of the illustration dissolves into the film field. */
+  clip-path:polygon(0% 100%,0% 63%,3% 60%,12% 58%,20% 56%,22% 52%,23% 48%,20% 44%,18% 40%,18% 33%,16% 29%,15% 24%,15% 21%,14% 18%,17% 15%,15% 13%,20% 11%,18% 10%,23% 8%,25% 6%,31% 5%,35% 4%,39% 4%,43% 2%,46% 5%,51% 3%,55% 5%,60% 5%,65% 6%,70% 7%,75% 10%,79% 12%,81% 15%,84% 19%,85% 24%,85% 28%,84% 31%,86% 33%,86% 37%,83% 42%,80% 44%,79% 46%,82% 49%,87% 52%,91% 55%,95% 58%,100% 62%,100% 100%);
+  mask-image:linear-gradient(to bottom,#000 0 83%,transparent 98%);
+  opacity:1;
+}
+#portrait-particles{position:absolute;width:100%;height:100%;inset:0;display:none}
+.portrait-layer.is-forming #portrait-particles{display:block}
+.portrait-layer.is-forming #portrait-source{opacity:0}
+.projection-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.1rem .7rem;justify-content:flex-end}
+.projection-actions #portrait-toggle[aria-pressed="true"]{text-decoration:underline;text-underline-offset:.24em}
+.projection-actions #portrait-replay:disabled{opacity:.55;cursor:default}
+@media(max-width:43rem){.hero:not(.is-wide) .film-mount{aspect-ratio:1.24}.hero:not(.is-wide) #portrait-source{left:59%;height:108%;top:0}}
+@media(max-width:43rem){.hero.is-wide #portrait-source{left:50%;height:100%;top:0}}
+@media(min-width:100rem){.hero.is-wide #portrait-source{left:67%}}
+@media(prefers-reduced-motion:reduce){#portrait-particles{display:none!important}.portrait-layer.is-forming #portrait-source{opacity:1!important}}
