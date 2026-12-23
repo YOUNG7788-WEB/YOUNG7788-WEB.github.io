@@ -19,6 +19,12 @@ const home=await call('/');assert.equal(home.headers.get('cache-control'),'priva
 const cached=await call('/',{headers:{'if-none-match':etag}});assert.equal(cached.status,304);assert.equal(await cached.text(),'');protectedResponse(cached);
 const head=await call('/',{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');protectedResponse(head);
 const post=await call('/',{method:'POST',body:'test'});assert.equal(post.status,405);protectedResponse(post);
+for(const [old,target] of Object.entries({'google-cloud-vps':'vps-review','garden-origin':'website-build','my-path':'engineering-study','network-life':'study-rhythm','creative-reading':'night-video'})){
+ for(const prefix of ['/','/en/']){
+  const res=await call(prefix+'posts/'+old+'.html');assert.equal(res.status,200);protectedResponse(res);
+  const html=await res.text();assert.ok(html.includes('url='+prefix+'posts/'+target+'.html'));
+ }
+}
 const redirect=await call('/article.html?id=garden-origin');assert.equal(redirect.status,302);assert.equal(redirect.headers.get('location'),'/posts/garden-origin.html');protectedResponse(redirect);
 for(const id of ['https://evil.example/','//evil.example/','../content.json']){
  const response=await call('/article.html?id='+encodeURIComponent(id));assert.equal(response.status,200);assert.equal(response.headers.get('location'),null);protectedResponse(response);

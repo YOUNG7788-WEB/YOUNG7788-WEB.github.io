@@ -3,11 +3,11 @@
 正式公开站：https://young7788-web.github.io/  
 带安全响应头的私人版本：https://young.zzm77088.chatgpt.site/
 
-记录电气工程学习、AI 与网站实践、服务器折腾及生活。保留 18 篇独立文章、新封面与旧文章链接。网站使用静态 HTML、系统字体与原生 JavaScript，不依赖外部字体或脚本 CDN。
+记录电气工程学习、AI 与网站实践、服务器折腾及生活。保留 13 篇独立文章及联系页；合并重复主题，旧文章链接仍可访问。网站使用静态 HTML、系统字体与原生 JavaScript，不依赖外部字体或脚本 CDN。
 
 ## 设计与内容
 
-首页按自我介绍、项目、经历、文章和联系组织。首屏肖像保持彩色，鼠标移入或触摸时可见轻微波纹。联系区提供邮箱、复制和可拖动翻面的工牌。正文使用衬线阅读字体、章节目录和阅读进度。全部 18 篇文章提供中英文全文。
+首页包含电影渐变与循环粒子肖像、自选文章、分类索引和联系区；联系方式支持复制。正文使用衬线阅读字体、章节目录和阅读进度。全部 13 篇独立文章及联系页提供中英文版本。
 
 首页由 `scripts/editorial_home.py` 读取 `scripts/portfolio.html` 生成。样式与交互位于 `scripts/editorial.css`、`scripts/editorial.js`、`scripts/note_preview.js` 和 `scripts/portfolio.js`。文章数据在 `content.json`，封面在 `assets/night-prints/`。改版范围、内容来源与验收标准见 [PRD.md](PRD.md)。
 

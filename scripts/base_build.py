@@ -212,19 +212,22 @@ for item in items:
     article_sizes[item['id']] = (out / 'posts' / f"{item['id']}.html").stat().st_size
 
 ids=[i['id'] for i in items]
-legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · Young</title><style>body{background:#f5f3eb;color:#1e1d1a;font:16px/1.7 system-ui;margin:0;padding:24px}main{max-width:540px;margin:13vh auto;background:#f1ede4;color:#1e1d1a;border-top:4px solid #9e4125;border-radius:14px;padding:clamp(24px,6vw,56px)}a{color:#9e4125}@media(prefers-color-scheme:dark){body{background:#161513;color:#f4f2ec}main{background:#201e1b;color:#f4f2ec;border-top-color:#f2a183}a{color:#f2a183}}</style></head><body><main><h1>正在打开文章</h1><p><a href="/index.html#writing">返回文章目录</a></p></main><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids+['google-cloud-vps'])+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
+merged={'google-cloud-vps':'vps-review','garden-origin':'website-build','my-path':'engineering-study','network-life':'study-rhythm','creative-reading':'night-video'}
+legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · Young</title><style>body{background:#f5f3eb;color:#1e1d1a;font:16px/1.7 system-ui;margin:0;padding:24px}main{max-width:540px;margin:13vh auto;background:#f1ede4;color:#1e1d1a;border-top:4px solid #9e4125;border-radius:14px;padding:clamp(24px,6vw,56px)}a{color:#9e4125}@media(prefers-color-scheme:dark){body{background:#161513;color:#f4f2ec}main{background:#201e1b;color:#f4f2ec;border-top-color:#f2a183}a{color:#f2a183}}</style></head><body><main><h1>正在打开文章</h1><p><a href="/index.html#writing">返回文章目录</a></p></main><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids+list(merged))+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
 write('article.html',legacy)
-# Preserve both old Google Cloud note URLs as generated, hardened aliases.
-for prefix, locale, title, summary, action in [
-    ('', 'zh-CN', '原谷歌云笔记已合并', '谷歌云和东京服务器的测试记录现合并为一篇。', '阅读双云复盘'),
-    ('en/', 'en', 'This Google Cloud note has moved', 'The original Google Cloud and Tokyo server notes are now in one article.', 'Read the combined note'),
-]:
-    target=f'/{prefix}posts/vps-review.html'
-    alias=f"""<!doctype html><html lang="{locale}"><head><meta charset="utf-8">
+# Preserve retired article URLs as hardened aliases, without repeating their content.
+for old, new in merged.items():
+    for prefix, locale, lang, title, summary, action in [
+        ('', 'zh-CN', 'zh', '这篇文章已合并', '原文的有效内容已整理进相关主题的新版文章。', '阅读新版'),
+        ('en/', 'en', 'en', 'This note has been consolidated', 'The useful material from this note is now part of the revised article on the same topic.', 'Read the revised article'),
+    ]:
+        target=f'/{prefix}posts/{new}.html'
+        name=escape(next(i['title'][lang] for i in items if i['id']==new))
+        alias=f"""<!doctype html><html lang="{locale}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url={target}">
 <link rel="canonical" href="{root.rstrip('/')}{target}"><title>{title} · Young</title>
-<style>body{{margin:0;padding:2rem;background:#f5f3eb;color:#202320;font:16px/1.8 system-ui}}main{{max-width:38rem;margin:12vh auto;padding:1.5rem;border-top:2px solid #a24e35}}h1{{font:400 2rem/1.4 Georgia,serif}}a{{color:#8b412d;display:inline-flex;min-height:44px;align-items:center}}</style></head><body><main><h1>{title}</h1><p>{summary}</p><a href="{target}">{action} ↗</a></main></body></html>"""
-    write(f'{prefix}posts/google-cloud-vps.html',alias)
+<style>body{{margin:0;padding:2rem;background:#f5f3eb;color:#202320;font:16px/1.8 system-ui}}main{{max-width:38rem;margin:12vh auto;padding:1.5rem;border-top:2px solid #a24e35}}h1{{font:400 2rem/1.4 Georgia,serif}}a{{color:#8b412d;display:inline-flex;min-height:44px;align-items:center}}</style></head><body><main><h1>{title}</h1><p>{summary}</p><a href="{target}">{action}：{name} ↗</a></main></body></html>"""
+        write(f'{prefix}posts/{old}.html',alias)
 
 lite_css = (Path(__file__).with_name('lite.css')).read_text()
 for lang, prefix in [('zh', ''), ('en', 'en/')]:

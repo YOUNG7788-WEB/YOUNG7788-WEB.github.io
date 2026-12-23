@@ -1,33 +1,29 @@
 {
   "design": "Young · Light studies and field notes",
-  "content_latest_date": "2026-12-23",
-  "articles": 18,
-  "unique_covers": 18,
-  "lite_index_html_bytes": 8314,
+  "content_latest_date": "2026-12-24",
+  "articles": 14,
+  "unique_covers": 14,
+  "lite_index_html_bytes": 7743,
   "homepage_blocking_external_files": 0,
   "article_html_bytes": {
-    "vps-review": 18153,
-    "a-share-quant-research": 26000,
-    "garden-origin": 16054,
-    "x-notes": 15854,
-    "my-path": 15711,
-    "night-talk": 16750,
-    "engineering-study": 15878,
-    "study-rhythm": 15812,
-    "touchpad-review": 16010,
-    "system-maintenance": 16034,
-    "ai-workflow": 15916,
-    "website-build": 15969,
-    "briefing-process": 15834,
-    "night-video": 19766,
-    "creative-reading": 15747,
-    "network-life": 15749,
-    "f1-business": 17263,
-    "contact-me": 15731
+    "vps-review": 25704,
+    "a-share-quant-research": 25853,
+    "x-notes": 15909,
+    "night-talk": 16240,
+    "engineering-study": 17065,
+    "study-rhythm": 16056,
+    "touchpad-review": 16344,
+    "system-maintenance": 16311,
+    "ai-workflow": 16452,
+    "website-build": 16672,
+    "briefing-process": 16468,
+    "night-video": 20721,
+    "f1-business": 16746,
+    "contact-me": 15614
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 118918,
-  "homepage_gzip_bytes_for_comparison": 37614,
+  "homepage_required_html_bytes": 114995,
+  "homepage_gzip_bytes_for_comparison": 37213,
   "responsive_covers": {
     "vps-review": {
       "webp_960_bytes": 62286,
@@ -39,20 +35,10 @@
       "webp_1536_bytes": 127564,
       "vector_bytes": 11486
     },
-    "garden-origin": {
-      "webp_960_bytes": 40924,
-      "webp_1536_bytes": 94720,
-      "vector_bytes": 7715
-    },
     "x-notes": {
       "webp_960_bytes": 52476,
       "webp_1536_bytes": 101806,
       "vector_bytes": 13859
-    },
-    "my-path": {
-      "webp_960_bytes": 45006,
-      "webp_1536_bytes": 97650,
-      "vector_bytes": 7761
     },
     "night-talk": {
       "webp_960_bytes": 25078,
@@ -98,16 +84,6 @@
       "webp_960_bytes": 34680,
       "webp_1536_bytes": 60172,
       "vector_bytes": 21363
-    },
-    "creative-reading": {
-      "webp_960_bytes": 31166,
-      "webp_1536_bytes": 64032,
-      "vector_bytes": 11599
-    },
-    "network-life": {
-      "webp_960_bytes": 26642,
-      "webp_1536_bytes": 58834,
-      "vector_bytes": 7263
     },
     "f1-business": {
       "webp_960_bytes": 50802,
