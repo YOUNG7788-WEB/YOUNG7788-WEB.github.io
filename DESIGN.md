@@ -19,3 +19,5 @@ curved paths, settling into the original illustration. A separate portrait
 toggle and replay preserve the ten existing film studies; motion preferences,
 pause, visibility and offscreen handling prevent unnecessary rendering. The
 source is a metadata-free WebP at its native dimensions, served locally.
+
+The portrait now loops: 2.9 seconds gather, 4.4 seconds settled, then 2.2 seconds dissolve. The colour-swatch row is omitted, retaining background transport and sequence.

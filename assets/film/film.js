@@ -208,7 +208,7 @@ void main(){
     }
     for(const host of slots){
       const cap=btn('div','film-desk__caption'),idx=btn('span','film-desk__index'),title=btn('span','film-desk__title'),tr=btn('div','film-desk__transport');
-      const play=btn('button','film-desk__play'),cycle=btn('button','film-desk__auto'),g=btn('div','film-desk__swatches');play.type=cycle.type='button';g.setAttribute('role','group');tr.append(play,cycle);cap.append(idx,title,tr);host.replaceChildren(cap,g);
+      const play=btn('button','film-desk__play'),cycle=btn('button','film-desk__auto'),g=btn('div','film-desk__swatches');play.type=cycle.type='button';g.setAttribute('role','group');tr.append(play,cycle);cap.append(idx,title,tr);host.replaceChildren(cap); // Keep the transport, but omit the colour-swatch row.
       const chips=data.map((s,k)=>{const b=btn('button','film-chip');b.type='button';b.dataset.index=String(k);b.setAttribute('dir','ltr');const sample=btn('span','film-chip__sample');sample.setAttribute('aria-hidden','true');const seq=btn('span','film-chip__number');seq.textContent=num(k);b.append(sample,seq);g.append(b);b.onclick=()=>choose(k);
         b.onkeydown=e=>{const cmd={'ArrowRight':(k+1)%n,'ArrowLeft':(k+n-1)%n,Home:0,End:n-1}[e.key];if(cmd===undefined)return;e.preventDefault();choose(cmd);chips[cmd].focus();};return b;});
       play.onclick=()=>setPaused(!paused);
