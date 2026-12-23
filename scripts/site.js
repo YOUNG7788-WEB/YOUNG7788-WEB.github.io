@@ -8,7 +8,7 @@ root.classList.add('js');
 const themeBtn=$('#theme');
 function updateTheme(){
   const dark=root.classList.contains('dark');
-  $('meta[name="theme-color"]')?.setAttribute('content',dark?'#161513':'#faf8f4');
+  $('meta[name="theme-color"]')?.setAttribute('content',dark?'#20221e':'#f5f3eb');
   if(themeBtn){
     themeBtn.hidden=false;
     themeBtn.textContent=english?(dark?'Light':'Dark'):(dark?'浅色':'深色');

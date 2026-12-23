@@ -33,6 +33,7 @@ def build(output_root=ROOT):
   if not parser.policy:raise ValueError('Missing prevalidated CSP: '+str(p))
   resources.update(parser.urls);add(p,parser.policy)
  for font in sorted((ROOT/'assets/type').glob('instrument-serif-*.woff2')):add(font)
+ for font in sorted((ROOT/'assets/ocean').glob('noto-*.woff2')):add(font)
  add(ROOT/'assets/type/OFL-Instrument-Serif.txt')
  for name in ['app.js','article.js','search-index.json','favicon.svg','feed.xml','robots.txt']:add(ROOT/name)
  # These large photographs are already available at the public origin.
@@ -52,7 +53,7 @@ def build(output_root=ROOT):
  for p in sorted((ROOT/'assets').rglob('*')):
   if not p.is_file():continue
   name='/'+p.relative_to(ROOT).as_posix()
-  if name not in assets and p.suffix in ['.webp','.png','.jpg','.jpeg','.gif','.json']:original.append(name)
+  if name not in assets and p.suffix in ['.webp','.png','.jpg','.jpeg','.gif','.json','.svg']:original.append(name)
  runtime=(ROOT/'worker/runtime.mjs').read_text()
  code=runtime+'\nconst publicAssets='+json.dumps(assets,ensure_ascii=False,separators=(',',':'))+';\nconst legacyAssets='+json.dumps(original,separators=(',',':'))+';\nexport default createWorker(publicAssets,legacyAssets);\n'
  (output_root/'worker').mkdir(parents=True,exist_ok=True)

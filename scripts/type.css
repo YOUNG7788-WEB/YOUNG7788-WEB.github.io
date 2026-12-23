@@ -12,3 +12,5 @@
   font-weight: 400;
   font-display: swap;
 }
+/* Local Chinese masthead subset. Missing glyphs fall through to installed type. */
+@font-face{font-family:"Young Song";src:url("/assets/ocean/noto-serif-sc.woff2") format("woff2");font-weight:400 700;font-display:swap}

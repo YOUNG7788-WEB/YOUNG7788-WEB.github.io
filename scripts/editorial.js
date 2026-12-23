@@ -23,7 +23,7 @@
   } catch {}
   function syncThemeMeta() {
     const dark = root.classList.contains('dark');
-    one('meta[name="theme-color"]')?.setAttribute('content', dark ? '#161513' : '#faf8f4');
+    one('meta[name="theme-color"]')?.setAttribute('content', dark ? '#20221e' : '#f5f3eb');
   }
   function themeLabel() {
     const dark = root.classList.contains('dark');
@@ -58,7 +58,7 @@
         anchor.setAttribute('href', (lang === 'en' ? '/en' : '') + path.replace(/^\/en\//, '/'));
       }
     });
-    document.title = lang === 'en' ? 'Young · Personal website' : 'Young · 个人网站';
+    document.title = lang === 'en' ? 'Young · Field Notes' : 'Young · 工作手记';
     one('#mainnav').setAttribute('aria-label', lang === 'en' ? 'Navigation' : '导航');
     one('#language').textContent = lang === 'en' ? '中文' : 'EN';
     one('#language').setAttribute('aria-label', lang === 'en' ? '切换到中文' : 'Switch to English');

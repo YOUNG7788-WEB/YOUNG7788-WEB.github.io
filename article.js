@@ -2,7 +2,7 @@
 (() => {
   const ids = new Set([
     'a-share-quant-research', 'garden-origin', 'x-notes', 'my-path',
-    'night-talk', 'engineering-study', 'study-rhythm', 'vps-review',
+    'night-talk', 'engineering-study', 'study-rhythm', 'google-cloud-vps', 'vps-review',
     'touchpad-review', 'system-maintenance', 'ai-workflow', 'website-build',
     'briefing-process', 'night-video', 'creative-reading',
     'network-life', 'f1-business', 'contact-me'

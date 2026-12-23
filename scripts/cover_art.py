@@ -17,6 +17,16 @@ def cover_files(article_id):
     return f'{prefix}-960.webp', f'{prefix}-1536.webp'
 
 
+def cover_vector(article_id):
+    name = f'assets/night-prints/plates/{article_id}.svg'
+    return name if (SITE_ROOT / name).is_file() else cover_files(article_id)[1]
+
+
 def cover_sources(article_id, sizes):
     compact, large = cover_files(article_id)
+    vector = cover_vector(article_id)
+    if vector.endswith('.svg'):
+        # Direct vector illustration: resolution-independent and much smaller
+        # than either backwards-compatible raster rendition.
+        return f'src="/{vector}" srcset="/{vector} 3840w" sizes="{escape(sizes, quote=True)}"'
     return f'src="/{compact}" srcset="/{compact} 960w, /{large} 1536w" sizes="{escape(sizes, quote=True)}"'

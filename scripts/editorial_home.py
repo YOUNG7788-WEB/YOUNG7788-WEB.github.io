@@ -26,70 +26,44 @@ def link(ident):
     return f'/posts/{ident}.html'
 
 
-def note_entry(item, category):
+def note_entry(item, category, ordinal):
     ident = item['id']
     title, summary = item['title'], item['summary']
     keywords = escape(' '.join([*title.values(), *summary.values(), category['zh'], category['en']]), quote=True)
     return f'''<article class="note-card" data-id="{ident}" data-category="{category['id']}" data-search="{keywords}">
-      <a href="{link(ident)}"><div class="card-media"><img {cover_sources(ident, '(max-width: 464px) 90vw, (max-width: 700px) 44vw, 29vw')} width="960" height="640" loading="lazy" decoding="async" alt=""></div>
-      <div class="note-info"><div class="byline">{tr('span', category['zh'], category['en'], 'class="cat"')}<time datetime="{item['date']}">{item['date']}</time></div>
-      {tr('h3', title['zh'], title['en'])}{tr('p', summary['zh'], summary['en'], 'class="row-summary"')}</div></a>
-      <div class="note-actions"><button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog">{tr('span','速览','Preview')}</button></div></article>'''
+      <a href="{link(ident)}"><span class="folio" aria-hidden="true">{ordinal:02d}</span><span class="card-media"><img {cover_sources(ident, '(max-width: 650px) 92vw, 24vw')} width="960" height="640" loading="lazy" decoding="async" alt=""></span>
+      <div class="note-info"><div class="byline"><time datetime="{item['date']}">{item['date']}</time>{tr('span',category['zh'],category['en'],'class="cat"')}</div>
+      {tr('h3', title['zh'], title['en'], f'id="note-title-{ident}"')}{tr('p', summary['zh'], summary['en'], 'class="row-summary"')}</div></a>
+      <button hidden type="button" class="note-preview" aria-haspopup="dialog" aria-controls="note-dialog" aria-labelledby="preview-label-{ident} note-title-{ident}">{tr('span','速览','Preview', f'id="preview-label-{ident}"')}</button></article>'''
 
 
 def render(data, root, out):
     items = [i for i in data['items'] if i.get('status') == 'published' and not i.get('placeholder')]
     cats = sorted(data['categories'], key=lambda c: c['order'])
     labels = {c['id']: c for c in cats}
-    featured = ('google-cloud-vps', 'engineering-study', 'ai-workflow', 'night-video')
-    priority = {ident: index for index, ident in enumerate(featured)}
-    journal = sorted(items, key=lambda item: priority.get(item['id'], len(priority)))
-    entries = ''.join(note_entry(i, labels[i['category']]) for i in journal)
-    filters = tr('button', '全部', 'All', 'type="button" data-filter="all" aria-pressed="true"')
+    journal = sorted((i for i in items if i['category'] != 'contact'), key=lambda i:i['date'], reverse=True)
+    entries = ''.join(note_entry(i, labels[i['category']], n) for n,i in enumerate(journal,1))
+    filters = tr('button','全部','All','type="button" data-filter="all" aria-pressed="true"')
     for cat in cats:
-        filters += tr('button', cat['zh'], cat['en'], f'type="button" data-filter="{cat["id"]}" aria-pressed="false"')
-    sections = [('work', '项目', 'Work'), ('experience', '经历', 'Experience'),
-                ('writing', '文章', 'Writing'), ('about', '联系', 'Contact')]
-    nav = ''.join(tr('a', zh, en, f'href="#{ident}"') for ident, zh, en in sections)
-    projects = [
-        ('website-build', '个人网站', 'Personal website',
-         '从建站到改版，我把写过的文章和做过的项目整理到一个地方。', 'Building and revising a home for my writing and projects.'),
-        ('vps-review', 'VPS 部署与维护', 'VPS setup and maintenance',
-         '从选机器、排查连接，到后来把它用顺手。', 'Choosing a server, tracing connection failures and making it useful day to day.'),
-        ('briefing-process', 'AI 晨间简报', 'AI morning briefing',
-         '整理每天的新闻和邮件，把需要确认的事情留在台面上。', 'Sorting the news and mail, with unresolved items kept in view.'),
-    ]
-    work = []
-    for ident, zh, en, desc, desc_en in projects:
-        sizes = "(max-width: 700px) 92vw, 29vw"
-        work.append(f'''<li class="project"><a href="{link(ident)}">
-        <div class="card-media"><img {cover_sources(ident, sizes)} width="960" height="640" loading="lazy" decoding="async" alt=""></div>
-        <div class="project-copy"><h3>{tr('span', zh, en)}</h3>{tr('p', desc, desc_en)}
-        <span class="project-more">{tr('span','查看项目','View project')}{ARROW}</span></div></a></li>''')
-    experience = []
-    for ident, zh, en in [('engineering-study','电气工程学习','Electrical engineering'),
-                          ('ai-workflow','AI 工作流','AI workflows'),
-                          ('night-video','影像剪辑','Film editing')]:
-        item = next(note for note in items if note['id'] == ident)
-        experience.append(f'''<li><a href="{link(ident)}">
-        {tr('span',zh,en,'class="experience-topic"')}
-        <div>{tr('h3',item['title']['zh'],item['title']['en'])}
-        {tr('p',item['summary']['zh'],item['summary']['en'])}</div>
-        {ARROW}</a></li>''')
-    mail = escape(data['site']['contact']['zh'], quote=True)
-    template = (root/'scripts/portfolio.html').read_text(encoding='utf-8')
-    css = (root/'scripts/type.css').read_text(encoding='utf-8') + '\n' + (root/'scripts/editorial.css').read_text(encoding='utf-8')
-    js = '\n'.join((root/'scripts'/name).read_text(encoding='utf-8') for name in [
-        'editorial.js', 'note_preview.js', 'portfolio.js',
-    ])
-    template = re.sub(r'\{%([^|]+)\|([^|]+)\|(.+?)%\}', lambda m: tr(*m.groups()), template)
-    slots = dict(css=css, js=js, nav=nav, entries=entries, filters=filters,
-                 work=''.join(work), experience=''.join(experience), mail=mail, preview_sizes=PREVIEW_SIZES,
-                 preview_cover='/' + cover_files('vps-review')[0],
-                 arrow=ARROW, search_icon=SEARCH)
-    html = re.sub(r'\{\{(\w+)\}\}',lambda m: slots[m[1]],template)
-    (out/'index.html').write_text(html, encoding='utf-8')
-    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#a34529"/><path d="M13 15h10l10 16 10-16h10L38 40v12H28V40z" fill="#fff"/><circle cx="51" cy="48" r="4" fill="#fff"/></svg>', encoding='utf-8')
+        if any(i['category']==cat['id'] for i in journal):
+            filters += tr('button', cat['zh'], cat['en'], f'type="button" data-filter="{cat["id"]}" aria-pressed="false"')
+    features = []
+    for n,(ident, tag, tag_en) in enumerate([('night-video','影像','Film'),('engineering-study','课堂','Study'),('website-build','网页','Web')],1):
+        i=next(x for x in journal if x['id']==ident)
+        features.append(f'''<article class="pick pick-{n}"><a href="{link(ident)}">
+        <div class="pick-media"><img {cover_sources(ident, '(max-width:650px) 92vw, (max-width:1000px) 45vw, 38vw')} alt="" loading="lazy" decoding="async" width="960" height="640"></div>
+        <div class="pick-copy"><small>{tr('span',tag,tag_en)} <i aria-hidden="true">/</i> {n:02d}</small>{tr('h3',i['title']['zh'],i['title']['en'])}{tr('p',i['summary']['zh'],i['summary']['en'])}<span class="go" aria-hidden="true">↗</span></div></a></article>''')
+    template=(root/'scripts/portfolio.html').read_text(encoding='utf-8')
+    scripts=root/'scripts'
+    css='\n'.join((scripts/name).read_text(encoding='utf-8') for name in ('type.css','editorial.css'))+'\n'+(root/'assets/film/film.css').read_text(encoding='utf-8')
+    js='\n'.join((scripts/name).read_text(encoding='utf-8') for name in ('editorial.js','note_preview.js','portfolio.js'))+'\n'+(root/'assets/film/film.js').read_text(encoding='utf-8')
+    template=re.sub(r'\{%([^|]+)\|([^|]+)\|(.+?)%\}',lambda m:tr(*m.groups()),template)
+    slots=dict(css=css, js=js, entries=entries, count=str(len(journal)), filters=filters, work=''.join(features),
+               mail=escape(data['site']['contact']['zh'],quote=True), arrow=ARROW, search_icon=SEARCH,
+               preview_sizes=PREVIEW_SIZES, latest=max(i['date'] for i in journal), share=escape('/'+cover_files('night-video')[1]))
+    html=re.sub(r'\{\{(\w+)\}\}',lambda m:slots[m[1]],template)
+    (out/'index.html').write_text(html,encoding='utf-8')
+    (out/'favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#292b26"/><path d="M10 12h8l14 19 14-19h7L35 38v14h-7V38z" fill="#f6f2e7"/><path d="M49 46h5v6h-5z" fill="#ed7957"/></svg>',encoding='utf-8')
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
     origin = 'https://young7788-web.github.io'

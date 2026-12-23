@@ -7,7 +7,7 @@ from html import escape
 import argparse, base64, hashlib, json, re
 from html.parser import HTMLParser
 from PIL import Image
-from cover_art import ARTICLE_SIZES, cover_files, cover_sources
+from cover_art import ARTICLE_SIZES, cover_files, cover_sources, cover_vector
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--data', required=True)
@@ -86,7 +86,7 @@ def markdown(text, copy_label):
             html.append(
                 '<figure style="margin:1.5rem 0 2rem">'
                 f'<img src="{escape(src)}" width="{width}" height="{height}" alt="{escape(alt)}" '
-                'loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px"></figure>'
+                'loading="lazy" decoding="async" style="display:block;width:100%;height:auto"></figure>'
             )
             continue
         heading=re.match(r'^\*\*(.+?)\*\*\s*(.*)$',line)
@@ -111,7 +111,7 @@ def head(title, description, path, alternate, lang, image=''):
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-        '<meta name="theme-color" content="#faf8f4">'
+        '<meta name="theme-color" content="#f5f3eb">'
         f'<meta name="description" content="{escape(description)}"><title>{escape(title)}</title>'
         f'<link rel="canonical" href="{root+path}">'
         f'<link rel="alternate" hreflang="{lang}" href="{root+path}">'
@@ -156,8 +156,6 @@ def render_article(item, language):
     summary = item['summary'][language]
     text = item['body'][language]
     body, toc = markdown(text, label('复制', 'Copy'))
-    if item['id'] == 'contact-me':
-        body += '<p>'+label('AI 助理邮箱：', 'AI assistant email: ')+'<a href="mailto:joe.zhang@dotmail.com">joe.zhang@dotmail.com</a></p>'
     toc_links = ''.join(f'<a href="#{ident}">{escape(name)}</a>' for ident, name in toc)
 
     contents = ''
@@ -166,6 +164,7 @@ def render_article(item, language):
     contents_link = f'<a href="#contents">{label("目录", "Contents")}</a>' if toc_links else ''
     _, large = cover_files(item['id'])
     art_url = '/' + large
+    art_full_url = '/' + cover_vector(item['id'])
     sources = cover_sources(item['id'], ARTICLE_SIZES)
     category = next(c[language] for c in cats if c['id'] == item['category'])
     minutes = max(1, (len(text.split()) + 219) // 220 if english else (len(text) + 449) // 450)
@@ -178,20 +177,20 @@ def render_article(item, language):
     article_head = head(title + ' · ' + brand, summary, path, alternate, lang, art_url)
     html = article_head.replace('</head>', night_styles + '</head>') + f"""
 <body class="article-page"><a class="skip" href="#body">{label('跳到正文', 'Skip to article')}</a>
-<div class="topbar-wrap"><div class="shell"><header class="topbar article-header"><a class="brand" href="{home}">Young<span aria-hidden="true">.</span></a>
+<div class="topbar-wrap"><div class="shell"><header class="topbar article-header"><a class="brand" href="{home}"><em>Young</em><span aria-hidden="true">.</span></a>
 <nav class="main-nav" aria-label="{label('主导航', 'Main navigation')}">
 <a href="{home}#writing">{label('文章', 'Writing')}</a>{contents_link}{switch}<button id="theme" class="theme-toggle" type="button" hidden></button>
 </nav></header></div></div>
 <main id="main"><header class="shell article-cover">
 <div class="article-cover-inner">
-
+<p class="plate-index" aria-hidden="true">YOUNG <span>/</span> FIELD NOTES</p>
 <h1>{escape(title)}</h1>
 <p class="article-meta"><span class="article-category">{escape(category)}</span><time datetime="{escape(item.get('date', ''))}">{escape(item.get('date', ''))}</time><span>{duration}</span></p>
 <p class="article-deck">{escape(summary)}</p>
 </div>
 <figure class="article-figure">
 <img class="article-art" {sources} width="960" height="640" alt="" decoding="async" fetchpriority="high">
-<figcaption><a href="{art_url}">{label('查看高清封面', 'View full-size cover')}</a></figcaption>
+<figcaption><a href="{art_full_url}">{label('查看高清封面', 'View full-size cover')}</a></figcaption>
 </figure>
 </header>
 {player}<div class="shell reading-layout">{contents}
@@ -213,8 +212,20 @@ for item in items:
     article_sizes[item['id']] = (out / 'posts' / f"{item['id']}.html").stat().st_size
 
 ids=[i['id'] for i in items]
-legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · Young</title><style>body{background:#faf8f4;color:#1e1d1a;font:16px/1.7 system-ui;margin:0;padding:24px}main{max-width:540px;margin:13vh auto;background:#f1ede4;color:#1e1d1a;border-top:4px solid #9e4125;border-radius:14px;padding:clamp(24px,6vw,56px)}a{color:#9e4125}@media(prefers-color-scheme:dark){body{background:#161513;color:#f4f2ec}main{background:#201e1b;color:#f4f2ec;border-top-color:#f2a183}a{color:#f2a183}}</style></head><body><main><h1>正在打开文章</h1><p><a href="/index.html#writing">返回文章目录</a></p></main><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids)+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
+legacy='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>正在打开文章 · Young</title><style>body{background:#f5f3eb;color:#1e1d1a;font:16px/1.7 system-ui;margin:0;padding:24px}main{max-width:540px;margin:13vh auto;background:#f1ede4;color:#1e1d1a;border-top:4px solid #9e4125;border-radius:14px;padding:clamp(24px,6vw,56px)}a{color:#9e4125}@media(prefers-color-scheme:dark){body{background:#161513;color:#f4f2ec}main{background:#201e1b;color:#f4f2ec;border-top-color:#f2a183}a{color:#f2a183}}</style></head><body><main><h1>正在打开文章</h1><p><a href="/index.html#writing">返回文章目录</a></p></main><script>const id=new URLSearchParams(location.search).get("id");if('+json.dumps(ids+['google-cloud-vps'])+'.includes(id))location.replace("/posts/"+id+".html");</script></body></html>'
 write('article.html',legacy)
+# Preserve both old Google Cloud note URLs as generated, hardened aliases.
+for prefix, locale, title, summary, action in [
+    ('', 'zh-CN', '原谷歌云笔记已合并', '谷歌云和东京服务器的测试记录现合并为一篇。', '阅读双云复盘'),
+    ('en/', 'en', 'This Google Cloud note has moved', 'The original Google Cloud and Tokyo server notes are now in one article.', 'Read the combined note'),
+]:
+    target=f'/{prefix}posts/vps-review.html'
+    alias=f"""<!doctype html><html lang="{locale}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="{root.rstrip('/')}{target}"><title>{title} · Young</title>
+<style>body{{margin:0;padding:2rem;background:#f5f3eb;color:#202320;font:16px/1.8 system-ui}}main{{max-width:38rem;margin:12vh auto;padding:1.5rem;border-top:2px solid #a24e35}}h1{{font:400 2rem/1.4 Georgia,serif}}a{{color:#8b412d;display:inline-flex;min-height:44px;align-items:center}}</style></head><body><main><h1>{title}</h1><p>{summary}</p><a href="{target}">{action} ↗</a></main></body></html>"""
+    write(f'{prefix}posts/google-cloud-vps.html',alias)
+
 lite_css = (Path(__file__).with_name('lite.css')).read_text()
 for lang, prefix in [('zh', ''), ('en', 'en/')]:
     english = lang == 'en'
@@ -248,7 +259,7 @@ for lang, prefix in [('zh', ''), ('en', 'en/')]:
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><style>{lite_css}</style></head>
 <body><header><nav aria-label="{brand}"><a href="{home}">{back}</a><a href="{alternate}" lang="{other_lang}">{switch_label}</a></nav>
 <h1>{title}</h1></header><div class="layout"><aside><nav aria-label="{topic_label}">{links}</nav></aside>
-<main>{"".join(sections)}</main></div><footer><a href="{home}">{brand}</a><a href="mailto:{email}">{email}</a><a href="mailto:joe.zhang@dotmail.com">{("AI assistant" if english else "AI 助理")} · joe.zhang@dotmail.com</a></footer></body></html>"""
+<main>{"".join(sections)}</main></div><footer><a href="{home}">{brand}</a><a href="mailto:{email}">{email}</a></footer></body></html>"""
     write(path, lite)
     if not english:
         lite_bytes = len(lite.encode())
@@ -278,7 +289,11 @@ def search_hint(page):
 
 
 hints = {}
+# Keep contact and infrastructure notes searchable by their public titles and
+# summaries only; don't include their body-derived trigrams in the compact hint file.
 for ident in ids:
+    if ident in {'vps-review','contact-me'}:
+        continue
     hints[ident] = {lang: search_hint((out / prefix / 'posts' / (ident + '.html')).read_text())
                     for lang, prefix in [('zh', ''), ('en', 'en')]}
 write('search-index.json', json.dumps(hints, separators=(',', ':')))

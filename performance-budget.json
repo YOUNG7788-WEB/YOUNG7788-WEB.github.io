@@ -1,121 +1,134 @@
 {
-  "design": "Young · Portfolio and writing",
-  "content_latest_date": "2026-12-13",
-  "articles": 19,
-  "unique_covers": 19,
-  "lite_index_html_bytes": 8552,
+  "design": "Young · Light studies and field notes",
+  "content_latest_date": "2026-12-23",
+  "articles": 18,
+  "unique_covers": 18,
+  "lite_index_html_bytes": 8314,
   "homepage_blocking_external_files": 0,
   "article_html_bytes": {
-    "google-cloud-vps": 19452,
-    "a-share-quant-research": 29579,
-    "garden-origin": 18867,
-    "x-notes": 18711,
-    "my-path": 18613,
-    "night-talk": 20020,
-    "engineering-study": 18682,
-    "study-rhythm": 18608,
-    "vps-review": 19348,
-    "touchpad-review": 18852,
-    "system-maintenance": 18879,
-    "ai-workflow": 18732,
-    "website-build": 18886,
-    "briefing-process": 18778,
-    "night-video": 22543,
-    "creative-reading": 18616,
-    "network-life": 18608,
-    "f1-business": 20420,
-    "contact-me": 18645
+    "vps-review": 18153,
+    "a-share-quant-research": 26000,
+    "garden-origin": 16054,
+    "x-notes": 15854,
+    "my-path": 15711,
+    "night-talk": 16750,
+    "engineering-study": 15878,
+    "study-rhythm": 15812,
+    "touchpad-review": 16010,
+    "system-maintenance": 16034,
+    "ai-workflow": 15916,
+    "website-build": 15969,
+    "briefing-process": 15834,
+    "night-video": 19766,
+    "creative-reading": 15747,
+    "network-life": 15749,
+    "f1-business": 17263,
+    "contact-me": 15731
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 89295,
-  "homepage_gzip_bytes_for_comparison": 20192,
+  "homepage_required_html_bytes": 106993,
+  "homepage_gzip_bytes_for_comparison": 34134,
   "responsive_covers": {
-    "google-cloud-vps": {
-      "webp_960_bytes": 79492,
-      "webp_1536_bytes": 176282
+    "vps-review": {
+      "webp_960_bytes": 62286,
+      "webp_1536_bytes": 128450,
+      "vector_bytes": 10186
     },
     "a-share-quant-research": {
-      "webp_960_bytes": 50060,
-      "webp_1536_bytes": 90726
+      "webp_960_bytes": 62158,
+      "webp_1536_bytes": 127564,
+      "vector_bytes": 11486
     },
     "garden-origin": {
-      "webp_960_bytes": 41806,
-      "webp_1536_bytes": 78422
+      "webp_960_bytes": 40924,
+      "webp_1536_bytes": 94720,
+      "vector_bytes": 7715
     },
     "x-notes": {
-      "webp_960_bytes": 45160,
-      "webp_1536_bytes": 81656
+      "webp_960_bytes": 52476,
+      "webp_1536_bytes": 101806,
+      "vector_bytes": 13859
     },
     "my-path": {
-      "webp_960_bytes": 41214,
-      "webp_1536_bytes": 76864
+      "webp_960_bytes": 45006,
+      "webp_1536_bytes": 97650,
+      "vector_bytes": 7761
     },
     "night-talk": {
-      "webp_960_bytes": 56406,
-      "webp_1536_bytes": 98910
+      "webp_960_bytes": 25078,
+      "webp_1536_bytes": 52988,
+      "vector_bytes": 6733
     },
     "engineering-study": {
-      "webp_960_bytes": 36806,
-      "webp_1536_bytes": 70172
+      "webp_960_bytes": 50830,
+      "webp_1536_bytes": 103228,
+      "vector_bytes": 8992
     },
     "study-rhythm": {
-      "webp_960_bytes": 68892,
-      "webp_1536_bytes": 118142
-    },
-    "vps-review": {
-      "webp_960_bytes": 45194,
-      "webp_1536_bytes": 80474
+      "webp_960_bytes": 45544,
+      "webp_1536_bytes": 94752,
+      "vector_bytes": 7252
     },
     "touchpad-review": {
-      "webp_960_bytes": 42454,
-      "webp_1536_bytes": 76564
+      "webp_960_bytes": 79322,
+      "webp_1536_bytes": 158852,
+      "vector_bytes": 10658
     },
     "system-maintenance": {
-      "webp_960_bytes": 40066,
-      "webp_1536_bytes": 73594
+      "webp_960_bytes": 44152,
+      "webp_1536_bytes": 99926,
+      "vector_bytes": 7221
     },
     "ai-workflow": {
-      "webp_960_bytes": 34694,
-      "webp_1536_bytes": 62046
+      "webp_960_bytes": 22596,
+      "webp_1536_bytes": 42414,
+      "vector_bytes": 7635
     },
     "website-build": {
-      "webp_960_bytes": 40670,
-      "webp_1536_bytes": 73574
+      "webp_960_bytes": 57056,
+      "webp_1536_bytes": 115698,
+      "vector_bytes": 7247
     },
     "briefing-process": {
-      "webp_960_bytes": 49062,
-      "webp_1536_bytes": 86676
+      "webp_960_bytes": 38666,
+      "webp_1536_bytes": 90250,
+      "vector_bytes": 7937
     },
     "night-video": {
-      "webp_960_bytes": 65364,
-      "webp_1536_bytes": 110752
+      "webp_960_bytes": 34680,
+      "webp_1536_bytes": 60172,
+      "vector_bytes": 21363
     },
     "creative-reading": {
-      "webp_960_bytes": 57496,
-      "webp_1536_bytes": 104978
+      "webp_960_bytes": 31166,
+      "webp_1536_bytes": 64032,
+      "vector_bytes": 11599
     },
     "network-life": {
-      "webp_960_bytes": 65154,
-      "webp_1536_bytes": 113172
+      "webp_960_bytes": 26642,
+      "webp_1536_bytes": 58834,
+      "vector_bytes": 7263
     },
     "f1-business": {
-      "webp_960_bytes": 59492,
-      "webp_1536_bytes": 101432
+      "webp_960_bytes": 50802,
+      "webp_1536_bytes": 103086,
+      "vector_bytes": 8473
     },
     "contact-me": {
-      "webp_960_bytes": 34338,
-      "webp_1536_bytes": 64264
+      "webp_960_bytes": 36616,
+      "webp_1536_bytes": 89082,
+      "vector_bytes": 7585
     }
   },
   "external_runtime_dependencies": 0,
-  "homepage_eager_images": 1,
-  "homepage_image_bytes": 40228,
-  "homepage_large_image_bytes": 119008,
+  "homepage_eager_images": 0,
+  "homepage_image_bytes": 0,
+  "homepage_large_image_bytes": 0,
   "delivery_notes": [
     "HTML contains all article titles and summaries; article bodies are static HTML.",
-    "System fonts and no external font or script CDN.",
-    "The hero uses one responsive WebP portrait. Project, article and contact images load lazily.",
-    "Covers offer 960w and 1536w WebP; localized titles remain in HTML.",
+    "Local serif and system fonts; no external font or script CDN.",
+    "The hero draws light procedurally, without eager video or image downloads. Article and author illustrations load lazily.",
+    "Artwork is served as resolution-independent SVG; both 960w and 1536w WebP remain available at existing URLs. Localized titles remain in HTML.",
     "No mainland availability assertion without actual mainland-node evidence."
   ],
   "csp_protected_pages": 43

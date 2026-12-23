@@ -60,5 +60,8 @@
     event.preventDefault();
     flip(event.key === 'ArrowLeft' ? -1 : 1);
   });
-  dialog.addEventListener('close', () => opener?.focus());
+  dialog.addEventListener('close', () => {
+    // Native dialogs normally restore focus. Never steal it from a newly focused field.
+    if (document.activeElement === document.body || !document.activeElement) opener?.focus();
+  });
 })();
