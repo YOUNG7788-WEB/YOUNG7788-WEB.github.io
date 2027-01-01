@@ -141,6 +141,25 @@ def night_video_player(label, poster):
 </section>
 """
 
+def pelican_video_player(label, poster):
+    video = 'https://github.com/YOUNG7788-WEB/YOUNG7788-WEB.github.io/releases/download/pelican-evening-ride-2026/pelican-evening-ride-1080p.mp4'
+    shots = [
+        ("起步特写", "Opening crank", "00:00", 0),
+        ("长堤中景", "Causeway ride", "00:04", 3.8),
+        ("车铃与灯", "Bell & lamp", "00:09", 9.2),
+        ("湖岸溜车", "Lakeside coast", "00:13", 13.4),
+        ("暮色路灯", "Twilight lanterns", "00:18", 18.4),
+    ]
+    links = ''.join(f'<li><a href="{video}#t={s}" data-night-start="{s}"><strong>{label(zh,en)}</strong><time>{tc}</time></a></li>' for zh,en,tc,s in shots)
+    title = label('晚风长堤', "Pelican's Evening Ride")
+    return f"""
+<section class="shell night-screen" aria-labelledby="watch-title" id="watch">
+<div class="night-screen__frame"><video controls playsinline preload="metadata" width="1920" height="1080" poster="{escape(poster)}" aria-label="{title}"><source src="{video}" type="video/mp4">{label("此浏览器无法播放该影片。","Your browser cannot play this film.")}</video></div>
+<div class="night-screen__legend"><h2 id="watch-title">{title}</h2><span>{label("00:22 · 1080p 有声短片","00:22 · 1080p animated short with sound")}</span></div>
+<ol class="night-screen__stops" aria-label="{label("五个镜头","Five shots")}">{links}</ol>
+</section>
+"""
+
 def render_article(item, language):
     english = language == 'en'
     lang = 'en' if english else 'zh-CN'
@@ -171,9 +190,11 @@ def render_article(item, language):
     duration = label(f'约 {minutes} 分钟', f'{minutes} min read')
     switch = '<a href="/' + alternate + '" lang="' + label('en', 'zh-CN') + '">' + label('English', '中文') + '</a>'
     is_night = item['id'] == 'night-video'
-    player = night_video_player(label, art_url) if is_night else ''
-    night_styles = '<style>' + Path(__file__).with_name('night-video.css').read_text() + '</style>' if is_night else ''
-    night_script = '<script>' + Path(__file__).with_name('night-video.js').read_text() + '</script>' if is_night else ''
+    is_pelican = item['id'] == 'pelican-evening-ride'
+    has_video = is_night or is_pelican
+    player = night_video_player(label, art_url) if is_night else (pelican_video_player(label, art_url) if is_pelican else '')
+    night_styles = '<style>' + Path(__file__).with_name('night-video.css').read_text() + '</style>' if has_video else ''
+    night_script = '<script>' + Path(__file__).with_name('night-video.js').read_text() + '</script>' if has_video else ''
     article_head = head(title + ' · ' + brand, summary, path, alternate, lang, art_url)
     html = article_head.replace('</head>', night_styles + '</head>') + f"""
 <body class="article-page"><a class="skip" href="#body">{label('跳到正文', 'Skip to article')}</a>

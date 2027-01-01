@@ -13,7 +13,12 @@ def policy_for(html):
         value="'sha256-"+base64.b64encode(hashlib.sha256(code.encode('utf-8')).digest()).decode()+"'"
         if value not in hashes:hashes.append(value)
     scripts=' '.join(hashes) if hashes else "'none'"
-    media = ["media-src https://github.com/YOUNG7788-WEB/YOUNG7788-WEB.github.io/releases/download/chasing-the-night-2026/chasing-the-night-1080p.mp4 https://release-assets.githubusercontent.com https://objects.githubusercontent.com"] if '<video ' in html and '/releases/download/chasing-the-night-2026/chasing-the-night-1080p.mp4' in html else []
+    allowed_videos = [
+        "https://github.com/YOUNG7788-WEB/YOUNG7788-WEB.github.io/releases/download/chasing-the-night-2026/chasing-the-night-1080p.mp4",
+        "https://github.com/YOUNG7788-WEB/YOUNG7788-WEB.github.io/releases/download/pelican-evening-ride-2026/pelican-evening-ride-1080p.mp4",
+    ]
+    matched_videos = [u for u in allowed_videos if u in html] if '<video ' in html else []
+    media = ["media-src " + " ".join(matched_videos) + " https://release-assets.githubusercontent.com https://objects.githubusercontent.com"] if matched_videos else []
     return "; ".join([
         "default-src 'none'",'script-src '+scripts,"script-src-attr 'none'",
         "style-src 'self' 'unsafe-inline'","img-src 'self' data:",
