@@ -1,30 +1,60 @@
 {
   "design": "Young · Light studies and field notes",
-  "content_latest_date": "2026-12-24",
-  "articles": 14,
-  "unique_covers": 14,
-  "lite_index_html_bytes": 7743,
+  "content_latest_date": "2027-01-01",
+  "articles": 19,
+  "unique_covers": 19,
+  "lite_index_html_bytes": 9825,
   "homepage_blocking_external_files": 0,
   "article_html_bytes": {
-    "vps-review": 25704,
-    "a-share-quant-research": 25853,
-    "x-notes": 15909,
-    "night-talk": 16240,
-    "engineering-study": 17065,
-    "study-rhythm": 16056,
-    "touchpad-review": 16344,
-    "system-maintenance": 16311,
-    "ai-workflow": 16452,
-    "website-build": 16672,
-    "briefing-process": 16468,
-    "night-video": 20721,
-    "f1-business": 16746,
-    "contact-me": 15614
+    "altare-free-node": 20554,
+    "plc-twintank-framework": 19139,
+    "ai-memory-migration": 18802,
+    "daily-brief-cloud-edition": 18037,
+    "pelican-evening-ride": 18280,
+    "vps-review": 25830,
+    "a-share-quant-research": 26696,
+    "x-notes": 15976,
+    "night-talk": 16307,
+    "engineering-study": 17132,
+    "study-rhythm": 16123,
+    "touchpad-review": 17053,
+    "system-maintenance": 17032,
+    "ai-workflow": 16604,
+    "website-build": 16816,
+    "briefing-process": 16621,
+    "night-video": 20709,
+    "f1-business": 16862,
+    "contact-me": 15730
   },
   "notes": "Byte counts are not a mainland speed measurement. All article text is present in HTML; search index is fetched only on search intent. Full-size art is used on article pages.",
-  "homepage_required_html_bytes": 114995,
-  "homepage_gzip_bytes_for_comparison": 37213,
+  "homepage_required_html_bytes": 128464,
+  "homepage_gzip_bytes_for_comparison": 39731,
   "responsive_covers": {
+    "altare-free-node": {
+      "webp_960_bytes": 29110,
+      "webp_1536_bytes": 75122,
+      "vector_bytes": 75122
+    },
+    "plc-twintank-framework": {
+      "webp_960_bytes": 22606,
+      "webp_1536_bytes": 51780,
+      "vector_bytes": 51780
+    },
+    "ai-memory-migration": {
+      "webp_960_bytes": 44858,
+      "webp_1536_bytes": 92874,
+      "vector_bytes": 92874
+    },
+    "daily-brief-cloud-edition": {
+      "webp_960_bytes": 48698,
+      "webp_1536_bytes": 95980,
+      "vector_bytes": 95980
+    },
+    "pelican-evening-ride": {
+      "webp_960_bytes": 23442,
+      "webp_1536_bytes": 43392,
+      "vector_bytes": 43392
+    },
     "vps-review": {
       "webp_960_bytes": 62286,
       "webp_1536_bytes": 128450,
@@ -107,5 +137,5 @@
     "Artwork is served as resolution-independent SVG; both 960w and 1536w WebP remain available at existing URLs. Localized titles remain in HTML.",
     "No mainland availability assertion without actual mainland-node evidence."
   ],
-  "csp_protected_pages": 43
+  "csp_protected_pages": 53
 }
